@@ -1,30 +1,34 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SERVICES } from "@/data/services";
-import { Reveal, Spotlight } from "./ui/motion";
+import { Reveal } from "./ui/motion";
+import ServiceVisual from "./ServiceVisual";
 
-/** Service tiles with a cursor spotlight. Each links to Contact with the service preselected. */
+/** White service cards, each with its own illustrated scene. */
 export default function ServiceGrid() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((s, i) => (
         <Reveal key={s.title} delay={(i % 3) * 0.08} className="h-full">
-          <Link to={`/contact?service=${encodeURIComponent(s.title)}#brief`} className="group block h-full">
-            <Spotlight className="flex h-full min-h-[300px] flex-col rounded-[22px] border border-white/15 bg-white/[0.04] p-7 transition-colors duration-500 group-hover:border-white/40 sm:p-8">
-              <div className="relative flex items-start justify-between">
-                <span className="font-pixel text-[44px] font-bold leading-none text-white/90">0{i + 1}</span>
-                <span className="grid size-10 place-items-center rounded-full bg-white/10 transition-all duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-cobalt">
-                  <ArrowUpRight className="size-4" />
+          <Link
+            to={`/contact?service=${encodeURIComponent(s.title)}#brief`}
+            data-tone="light"
+            className="group flex h-full flex-col rounded-[26px] bg-white p-3 shadow-[0_20px_50px_-28px_rgba(3,8,69,0.6)] ring-1 ring-white/60 transition-transform duration-500 ease-out hover:-translate-y-1"
+          >
+            <ServiceVisual kind={s.visual} />
+            <div className="flex flex-1 flex-col px-3 pb-3 pt-6">
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-[23px] leading-tight tracking-tight">{s.title}</h3>
+                <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
+              </div>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{s.body}</p>
+              <div className="mt-auto flex items-center justify-between pt-6">
+                <span className="rounded-full bg-cobalt-soft px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-cobalt">{s.outcome}</span>
+                <span className="key key-white grid size-9 place-items-center !rounded-lg text-cobalt">
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
               </div>
-              <div className="relative mt-auto pt-14">
-                <h3 className="text-[26px] leading-tight tracking-tight">{s.title}</h3>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-white/70">{s.body}</p>
-                <p className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/90">
-                  <span className="size-1.5 bg-white" /> {s.outcome}
-                </p>
-              </div>
-            </Spotlight>
+            </div>
           </Link>
         </Reveal>
       ))}

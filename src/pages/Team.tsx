@@ -16,7 +16,7 @@ export default function Team() {
       <Seo title="Team" description="Meet the founders of Imaginum: Sarthak Krishak, Kamal Sinha, Anurag Adarsh and Utkarsh Raj." />
       <PageHero
         label="Team"
-        keys="TEAM"
+        icon="people"
         title="The *people* behind it."
         intro="Four founders who started building together in college and never stopped. Small team, full ownership, from the first call to the last deploy."
       />

@@ -72,31 +72,31 @@ html.lenis, html.lenis body { height: auto; }
    */
   .key {
     --edge: #b6bfe6;
-    --edge-h: 5px;
+    --edge-h: 3px;
     position: relative;
     border-radius: 12px;
     transform: translateY(0);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -2px 0 rgba(10, 26, 156, 0.08),
       0 var(--edge-h) 0 var(--edge),
-      0 calc(var(--edge-h) + 6px) 16px -6px rgba(6, 16, 110, 0.45);
+      0 calc(var(--edge-h) + 4px) 10px -6px rgba(6, 16, 110, 0.35);
+    /* Fast travel down, slightly slower spring back, like a real switch */
     transition:
-      transform 0.14s ease,
-      box-shadow 0.14s ease,
-      background-color 0.3s,
-      color 0.3s;
+      transform 0.12s cubic-bezier(0.3, 1.4, 0.5, 1),
+      box-shadow 0.12s ease,
+      filter 0.2s ease;
   }
   .key:hover {
-    transform: translateY(-1px);
+    filter: brightness(1.04);
   }
   .key:active,
   .key[data-pressed="true"] {
-    transform: translateY(calc(var(--edge-h) - 1px));
+    transform: translateY(var(--edge-h));
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
-      0 1px 0 var(--edge),
-      0 2px 6px -2px rgba(6, 16, 110, 0.4);
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 2px 4px rgba(6, 16, 110, 0.18),
+      0 0 0 var(--edge);
+    transition-duration: 0.05s;
   }
   .key-white {
     --edge: #b6bfe6;
@@ -110,7 +110,7 @@ html.lenis, html.lenis body { height: auto; }
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.25),
       0 var(--edge-h) 0 var(--edge),
-      0 calc(var(--edge-h) + 6px) 16px -6px rgba(6, 16, 110, 0.6);
+      0 calc(var(--edge-h) + 4px) 10px -6px rgba(6, 16, 110, 0.5);
   }
   .key-navy {
     --edge: #030845;
@@ -119,7 +119,7 @@ html.lenis, html.lenis body { height: auto; }
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.18),
       0 var(--edge-h) 0 var(--edge),
-      0 calc(var(--edge-h) + 6px) 16px -6px rgba(3, 8, 69, 0.6);
+      0 calc(var(--edge-h) + 4px) 10px -6px rgba(3, 8, 69, 0.5);
   }
   .key-glass {
     --edge: rgba(255, 255, 255, 0.22);

@@ -13,7 +13,7 @@ export default function Services() {
   return (
     <>
       <Seo title="Services" description="MVPs, AI-powered products, web platforms, mobile apps, automation and launch websites, built end to end by Imaginum." />
-      <PageHero label="Services" keys="⌘SHIP" title="We *build* products that ship." intro="One team from idea to launch. Pick what you need, or let us own it end to end.">
+      <PageHero label="Services" icon="sparkle" title="We *build* products that ship." intro="One team from idea to launch. Pick what you need, or let us own it end to end.">
         <Button to="/contact#book" variant="light" size="lg" arrow>Book a free call</Button>
         <Button to="/work" variant="outline" size="lg">See our work</Button>
       </PageHero>
@@ -65,7 +65,7 @@ export default function Services() {
 
       <Process index="02" lift />
 
-      <Section tone="light" lift>
+      <Section tone="cobalt" grid lift>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div>
             <Reveal><p className="eyebrow mb-6"><span className="mr-2 text-fg">(03)</span>FAQ</p></Reveal>

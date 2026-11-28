@@ -52,7 +52,7 @@ export default function CaseStudy() {
         </div>
         <div className="container-x pb-16">
           <Reveal delay={0.2}>
-            <ProjectMedia project={project} bubble={null} className="aspect-[4/3] md:aspect-[16/8]" />
+            <ProjectMedia project={project} className="aspect-[4/3] md:aspect-[16/8]" />
           </Reveal>
         </div>
       </header>
@@ -93,8 +93,8 @@ export default function CaseStudy() {
         </Section>
       )}
 
-      <section data-tone="light" className="border-t border-line">
-        <Link to={`/work/${next.slug}`} className="container-x group grid items-end gap-8 py-20 md:grid-cols-[1fr_auto]">
+      <section data-tone="cobalt" className="dot-grid relative z-[1] -mt-10 rounded-t-[36px] pb-20 md:-mt-14 md:rounded-t-[56px] md:pb-28">
+        <Link to={`/work/${next.slug}`} className="container-x group grid items-end gap-8 pb-16 pt-24 md:grid-cols-[1fr_auto]">
           <div>
             <p className="eyebrow">Next project</p>
             <p className="mt-5 text-[clamp(3rem,8vw,6.5rem)] font-medium leading-none tracking-[-0.035em] transition-transform duration-700 ease-out group-hover:translate-x-3">

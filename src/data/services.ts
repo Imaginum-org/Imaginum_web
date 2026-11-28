@@ -1,7 +1,10 @@
+export type ServiceVisual = "mvp" | "ai" | "platform" | "mobile" | "automation" | "website";
+
 export interface Service {
   title: string;
   body: string;
   outcome: string;
+  visual: ServiceVisual;
 }
 
 export const SERVICES: Service[] = [
@@ -9,31 +12,37 @@ export const SERVICES: Service[] = [
     title: "MVPs in weeks",
     body: "Go from idea to a product real users can sign up for, then learn fast and iterate.",
     outcome: "Launch in 4–8 weeks",
+    visual: "mvp",
   },
   {
     title: "AI-powered products",
     body: "Assistants, smart search and agents built into your product, useful rather than gimmicky.",
     outcome: "AI that does real work",
+    visual: "ai",
   },
   {
     title: "Web platforms & SaaS",
     body: "Marketplaces, dashboards, portals and subscription products, built to grow with you.",
     outcome: "Ready for real traffic",
+    visual: "platform",
   },
   {
     title: "Mobile apps",
     body: "iOS and Android apps that feel native, shipped from a single build.",
     outcome: "Both stores, one team",
+    visual: "mobile",
   },
   {
     title: "Automation & internal tools",
     body: "Replace spreadsheets, copy-paste and manual follow-ups with tools your team actually uses.",
     outcome: "Hours saved every week",
+    visual: "automation",
   },
   {
     title: "Launch websites",
     body: "Fast, search-friendly sites that explain what you do and turn visitors into leads.",
     outcome: "Live in 1–3 weeks",
+    visual: "website",
   },
 ];
 
@@ -60,8 +69,8 @@ export const ENGAGEMENTS = [
 ];
 
 export const PROCESS = [
-  { step: "01", title: "Free call", body: "30 minutes to understand your goals, users and constraints. No pitch, just questions.", time: "Day 1" },
-  { step: "02", title: "Scope & quote", body: "A written plan with milestones and a fixed price, so you know exactly what you're getting.", time: "Within 48h" },
-  { step: "03", title: "Weekly builds", body: "You get a working link every week. Feedback goes straight into the next build.", time: "Weeks 1–6" },
-  { step: "04", title: "Launch & grow", body: "We ship to production, hand everything over and stay on to fix and improve.", time: "Launch +" },
-];
+  { step: "01", icon: "phone", title: "Free call", body: "30 minutes to understand your goals, users and constraints. No pitch, just questions.", time: "Day 1" },
+  { step: "02", icon: "document", title: "Scope & quote", body: "A written plan with milestones and a fixed price, so you know exactly what you're getting.", time: "Within 48h" },
+  { step: "03", icon: "browser", title: "Weekly builds", body: "You get a working link every week. Feedback goes straight into the next build.", time: "Weeks 1–6" },
+  { step: "04", icon: "rocket", title: "Launch & grow", body: "We ship to production, hand everything over and stay on to fix and improve.", time: "Launch +" },
+] as const;

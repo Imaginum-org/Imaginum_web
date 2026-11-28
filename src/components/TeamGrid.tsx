@@ -21,11 +21,15 @@ export default function TeamGrid() {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {TEAM.map((m, i) => (
           <Reveal key={m.slug} delay={i * 0.08}>
-            <button onClick={() => setActive(m)} className="group block w-full text-left" aria-label={`About ${m.name}`}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[#e4e6ee]">
+            <button
+              onClick={() => setActive(m)}
+              className="group block w-full rounded-[26px] bg-white p-2.5 text-left shadow-[0_24px_60px_-32px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-transform duration-500 ease-out hover:-translate-y-1"
+              aria-label={`About ${m.name}`}
+            >
+              <div className="relative aspect-[4/4.4] overflow-hidden rounded-[19px] bg-cobalt-soft">
                 <div className="absolute inset-0 bg-cobalt opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
                 <img
                   src={m.image}
@@ -33,12 +37,16 @@ export default function TeamGrid() {
                   loading="lazy"
                   className="absolute inset-x-0 bottom-0 mx-auto h-[90%] w-auto object-contain grayscale transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
                 />
-                <span className="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full bg-white text-ink shadow-lg transition-transform duration-500 group-hover:rotate-90">
-                  <Plus className="size-5" strokeWidth={1.6} />
+              </div>
+              <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-4">
+                <div>
+                  <p className="text-[19px] font-medium tracking-tight">{m.name}</p>
+                  <p className="mt-0.5 text-[13.5px] text-muted">{m.role}</p>
+                </div>
+                <span className="key key-white grid size-9 shrink-0 place-items-center !rounded-lg text-cobalt">
+                  <Plus className="size-4 transition-transform duration-500 group-hover:rotate-90" strokeWidth={2} />
                 </span>
               </div>
-              <p className="mt-5 text-[20px] font-medium tracking-tight">{m.name}</p>
-              <p className="mt-1 text-[14px] text-muted">{m.role}</p>
             </button>
           </Reveal>
         ))}

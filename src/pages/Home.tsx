@@ -7,7 +7,7 @@ import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import ServiceGrid from "@/components/ServiceGrid";
 import Process from "@/components/Process";
-import { FloatingPixel, KeyCombo, Keycap, Pixel, SpinBadge } from "@/components/Decor";
+import { ICONS, PixelArt } from "@/components/Pixel";
 import { Counter, Reveal, Words } from "@/components/ui/motion";
 import { ArrowLink, Section, SectionHead, Seo } from "@/components/ui/primitives";
 import { PROJECTS } from "@/data/projects";
@@ -36,10 +36,8 @@ export default function Home() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[220px_1fr]">
           <div className="relative">
             <Reveal><p className="eyebrow pt-3">(About) Imaginum</p></Reveal>
-            <div className="relative mt-10 hidden h-56 lg:block">
-              <FloatingPixel name="cursor" size={64} className="left-2 top-2 text-cobalt" speed={40} />
-              <div className="absolute left-16 top-28 rotate-6"><Keycap label="I" size={60} tone="blue" /></div>
-              <FloatingPixel name="star" size={30} className="left-36 top-6 text-cobalt-sky" speed={70} delay={1} />
+            <div className="mt-10 hidden text-cobalt lg:block">
+              <PixelArt mask={ICONS.people} tile={7} />
             </div>
           </div>
           <div>
@@ -79,8 +77,6 @@ export default function Home() {
 
       {/* Services */}
       <Section id="services" tone="cobalt" grid lift>
-        <FloatingPixel name="plus" size={54} className="-top-4 right-0 hidden text-white/25 md:block" />
-        <FloatingPixel name="heart" size={40} className="-bottom-16 left-[38%] hidden text-white/20 md:block" speed={90} delay={2} />
         <SectionHead
           index="02"
           label="Services"
@@ -103,7 +99,7 @@ export default function Home() {
               </p>
             </Reveal>
             <Reveal delay={0.25}>
-              <KeyCombo keys={["⌘", "S"]} result="Shipped." className="mt-12" />
+              <WeeklyBuild />
             </Reveal>
           </div>
           <div className="border-t border-line">
@@ -147,11 +143,6 @@ export default function Home() {
                 Something else on your mind? <Link to="/contact" className="text-fg underline underline-offset-4">Ask us directly</Link>.
               </p>
             </Reveal>
-            <Reveal delay={0.25} className="mt-14 hidden lg:block">
-              <SpinBadge text="Ask us anything • Reply in 24h • " size={150} className="text-white">
-                <Pixel name="smile" size={34} className="text-white" />
-              </SpinBadge>
-            </Reveal>
           </div>
           <Faq items={FAQ} />
         </div>
@@ -159,5 +150,30 @@ export default function Home() {
 
       <CtaBand />
     </>
+  );
+}
+
+/** A "this week's build" card: what clients actually receive every week. */
+function WeeklyBuild() {
+  return (
+    <div className="mt-12 max-w-sm rounded-[22px] bg-white p-5 shadow-[0_24px_60px_-32px_rgba(10,26,156,0.5)] ring-1 ring-cobalt/[0.07]">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Weekly build #6</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[10px] uppercase text-emerald-700">
+          <span className="size-1.5 rounded-full bg-emerald-500" /> Live
+        </span>
+      </div>
+      <p className="mt-4 text-[17px] tracking-tight">staging.yourproduct.com</p>
+      <ul className="mt-4 space-y-2 border-t border-line pt-4 text-[14px] text-muted">
+        {["Checkout flow shipped", "Feedback from last call applied", "Next: onboarding emails"].map((t, i) => (
+          <li key={t} className="flex items-center gap-2.5">
+            <span className={`grid size-4 place-items-center rounded ${i < 2 ? "bg-cobalt text-white" : "border border-cobalt/30"}`}>
+              {i < 2 && <span className="text-[9px] leading-none">✓</span>}
+            </span>
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

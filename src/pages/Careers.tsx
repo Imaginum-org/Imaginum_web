@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import ApplyForm from "@/components/ApplyForm";
-import { Reveal, Spotlight, Words } from "@/components/ui/motion";
+import { Reveal, Words } from "@/components/ui/motion";
 import { ArrowDot, Button, PageHero, Section, SectionHead, Seo } from "@/components/ui/primitives";
 import { ROLES, type RoleType } from "@/data/roles";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ export default function Careers() {
       <Seo title="Careers" description="Join Imaginum. Internships, contract and part-time roles for builders who want to ship real products." />
       <PageHero
         label="Careers"
-        keys="JOIN"
+        icon="rocket"
         title="*Build* with us."
         intro="We're a young studio shipping real products. If you'd rather ship than just study, we'd love to hear from you."
       >
@@ -85,7 +85,7 @@ export default function Careers() {
           </div>
         ) : (
           <Reveal>
-            <Spotlight className="rounded-[24px] border border-dashed border-white/20 p-10 sm:p-14" color="rgba(143,157,255,0.15)">
+            <div className="dot-grid rounded-[24px] border border-dashed border-white/25 p-10 sm:p-14">
               <p className="relative font-pixel text-[clamp(1.75rem,4vw,2.75rem)] font-bold uppercase leading-tight">
                 No openings right now<span className="animate-blink">_</span>
               </p>
@@ -93,7 +93,7 @@ export default function Careers() {
                 We open internship and contract roles as projects come in. Send an open application and you'll be first in line when something fits.
               </p>
               <div className="relative mt-8"><Button to="/careers#apply" variant="light" size="lg" arrow>Send an open application</Button></div>
-            </Spotlight>
+            </div>
           </Reveal>
         )}
       </Section>

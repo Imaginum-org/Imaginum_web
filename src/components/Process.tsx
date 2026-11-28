@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { PROCESS } from "@/data/services";
 import { Reveal } from "./ui/motion";
 import { Section, SectionHead } from "./ui/primitives";
+import { ICONS, PixelArt } from "./Pixel";
 
 /** Deep-navy section: four steps joined by a line that fills as you scroll. */
 export default function Process({ index, lift }: { index?: string; lift?: boolean }) {
@@ -20,10 +21,10 @@ export default function Process({ index, lift }: { index?: string; lift?: boolea
           {PROCESS.map((p, i) => (
             <Reveal key={p.step} delay={i * 0.1}>
               <div className="group">
-                <span className="relative grid size-14 place-items-center key key-glass font-pixel text-[18px] font-bold group-hover:bg-white group-hover:text-cobalt">
-                  {p.step}
+                <span className="key key-white relative grid size-14 place-items-center text-cobalt">
+                  <PixelArt mask={ICONS[p.icon]} tile={p.icon === "browser" || p.icon === "rocket" ? 2.4 : 2.8} variant="solid" />
                 </span>
-                <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{p.time}</p>
+                <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{p.step} · {p.time}</p>
                 <h3 className="mt-3 text-[26px] tracking-tight">{p.title}</h3>
                 <p className="mt-3 max-w-xs text-[15.5px] leading-relaxed text-muted">{p.body}</p>
               </div>

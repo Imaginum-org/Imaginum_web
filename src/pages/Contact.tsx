@@ -26,7 +26,7 @@ export default function Contact() {
       <Seo title="Contact" description="Book a free 30-minute call with the Imaginum founders, or send a project brief. We reply within 24 hours." />
       <PageHero
         label="Contact"
-        keys="HELLO"
+        icon="chat"
         title="Let's *talk.*"
         intro="We're taking on our first founding clients, so you'll talk to a founder, not a sales team. Book a call, or send a brief if you prefer writing."
       />
@@ -120,8 +120,8 @@ export default function Contact() {
       </Section>
 
       {/* Direct channels */}
-      <Section tone="deep" lift>
-        <Reveal><p className="eyebrow mb-8">(03) Or reach us directly</p></Reveal>
+      <Section tone="light" lift>
+        <Reveal><p className="eyebrow mb-8"><span className="mr-2 text-fg">(03)</span>Or reach us directly</p></Reveal>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {direct.map((d, i) => (
             <Reveal key={d.label} delay={i * 0.06}>
@@ -129,9 +129,9 @@ export default function Contact() {
                 href={d.href}
                 target={d.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="group flex items-center gap-5 rounded-[22px] border border-line p-6 transition-colors duration-500 hover:border-white/40 hover:bg-white/[0.03]"
+                className="group flex items-center gap-5 rounded-[22px] bg-white p-5 shadow-[0_20px_50px_-30px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-transform duration-500 ease-out hover:-translate-y-1"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/[0.06] transition-colors duration-500 group-hover:bg-accent group-hover:text-ink">
+                <span className="key key-blue grid size-12 shrink-0 place-items-center">
                   <d.icon className="size-5" strokeWidth={1.6} />
                 </span>
                 <div className="min-w-0">

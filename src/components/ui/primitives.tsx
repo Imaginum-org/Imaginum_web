@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { ProjectStatus } from "@/data/projects";
 import { Reveal, Words } from "./motion";
-import { FloatingKeys, type FloatKey } from "../Decor";
+import { ICONS, PixelArt, type IconName } from "../Pixel";
 
 /* ---------- Buttons ---------- */
 
@@ -82,8 +82,7 @@ export function ArrowDot({ className, external }: { className?: string; external
   return (
     <span
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full border border-line transition-all duration-500 ease-out group-hover:-rotate-45 group-hover:border-transparent group-hover:bg-cobalt group-hover:text-white",
-        external && "group-hover:rotate-0",
+        "key key-white grid size-11 shrink-0 place-items-center text-cobalt",
         className,
       )}
     >
@@ -102,7 +101,7 @@ export function Section({ id, tone = "light", children, className, grid, lift }:
     <section
       id={id}
       data-tone={tone}
-      className={cn("relative py-24 md:py-32", grid && "dot-grid", lift && "z-[1] -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px]", className)}
+      className={cn("relative pb-36 pt-24 md:pb-48 md:pt-32", grid && "dot-grid", lift && "z-[1] -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px]", className)}
     >
       <div className="container-x relative">{children}</div>
     </section>
@@ -133,37 +132,29 @@ export function SectionHead({ index, label, title, intro, action, className }: {
 }
 
 /** Interior page hero, in the home hero's language. */
-/** Slots for the page-name keycaps in the empty lower-right of each page hero. */
-const HERO_SLOTS = [
-  { x: 58, y: 60, size: 70, rotate: -8 },
-  { x: 67, y: 50, size: 62, rotate: 6 },
-  { x: 76, y: 62, size: 74, rotate: -3 },
-  { x: 85, y: 49, size: 60, rotate: 10 },
-  { x: 92, y: 64, size: 56, rotate: -10 },
-  { x: 71, y: 76, size: 54, rotate: 12 },
-];
-const TONES = ["white", "glass", "white", "navy", "white", "glass"] as const;
-
-export function PageHero({ label, title, intro, children, keys }: { label: string; title: string; intro: string; children?: ReactNode; keys?: string }) {
-  const caps: FloatKey[] = [...(keys ?? label.toUpperCase().slice(0, 5))].map((c, i) => ({
-    label: c,
-    ...HERO_SLOTS[i % HERO_SLOTS.length],
-    tone: TONES[i % TONES.length],
-    hideOnMobile: true,
-  }));
+/** Interior page hero: text on the left, the page's pixel icon on the right. */
+export function PageHero({ label, title, intro, children, icon }: { label: string; title: string; intro: string; children?: ReactNode; icon?: IconName }) {
   return (
     <header data-tone="cobalt" className="dot-grid relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-20 size-[560px] rounded-full bg-[#3a55ff] opacity-40 blur-[140px]" />
-      <FloatingKeys keys={caps} className="inset-0 hidden lg:block" />
-      <div className="container-x relative pb-20 pt-40 md:pb-28 md:pt-52">
-        <Reveal y={10}>
-          <p className="eyebrow mb-8">{label} +</p>
-        </Reveal>
-        <Words as="h1" text={title} className="text-[clamp(3rem,8.5vw,7.5rem)] font-normal leading-[0.92] tracking-[-0.035em]" />
-        <Reveal delay={0.25}>
-          <p className="mt-8 max-w-xl text-[18px] leading-relaxed text-muted">{intro}</p>
-          {children && <div className="mt-10 flex flex-wrap gap-3">{children}</div>}
-        </Reveal>
+      <div className="container-x relative grid grid-cols-1 items-center gap-10 pb-24 pt-40 md:pb-32 md:pt-52 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <Reveal y={10}>
+            <p className="eyebrow mb-8">{label} +</p>
+          </Reveal>
+          <Words as="h1" text={title} className="text-[clamp(3rem,7vw,6.25rem)] font-normal leading-[0.95] tracking-[-0.035em]" />
+          <Reveal delay={0.25}>
+            <p className="mt-8 max-w-xl text-[18px] leading-relaxed text-muted">{intro}</p>
+            {children && <div className="mt-10 flex flex-wrap gap-4">{children}</div>}
+          </Reveal>
+        </div>
+        {icon && (
+          <div className="hidden justify-self-end text-white lg:block">
+            <div className="animate-floaty [animation-duration:9s]">
+              <PixelArt mask={ICONS[icon]} tile={26} />
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
