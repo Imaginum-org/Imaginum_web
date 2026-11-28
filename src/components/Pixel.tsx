@@ -211,3 +211,44 @@ export function PixelArt({
     </svg>
   );
 }
+
+/**
+ * The Imaginum "iM" mark, pixelated. The i's stem doubles as the M's left leg,
+ * the dot is slanted, and "o" pixels mark the folded face of the M's right leg.
+ */
+export const IM_MASK: string[] = [
+  "..XX............",
+  "XXXX............",
+  "XX..............",
+  "...............X",
+  "..XXX.........XX",
+  "XXXXXX.......XXX",
+  "XXXXXXX.....XXXX",
+  "XXXXXXXX...XXXXX",
+  "XXXX.XXXX.XXXXXX",
+  "XXXX..XXXXXXXXXX",
+  "XXXX...XXXXXXXXX",
+  "XXXX....XXX.oXXX",
+  "XXXX.....X..oXXX",
+  "XXXX........oXXX",
+  "XXXX........oXXX",
+  "XXXX........oXXX",
+  "XXXX........oXXX",
+  "XXXX........oXXX",
+];
+
+/** 5×7 pixel letters, used to build words out of tiles. */
+const GLYPHS: Record<string, string[]> = {
+  I: ["XXXXX", "..X..", "..X..", "..X..", "..X..", "..X..", "XXXXX"],
+  M: ["X...X", "XX.XX", "X.X.X", "X.X.X", "X...X", "X...X", "X...X"],
+  A: [".XXX.", "X...X", "X...X", "XXXXX", "X...X", "X...X", "X...X"],
+  G: [".XXXX", "X....", "X....", "X..XX", "X...X", "X...X", ".XXX."],
+  N: ["X...X", "XX..X", "X.X.X", "X..XX", "X...X", "X...X", "X...X"],
+  U: ["X...X", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
+};
+
+export function wordMask(word: string): string[] {
+  return Array.from({ length: 7 }, (_, y) =>
+    [...word.toUpperCase()].map((ch) => (GLYPHS[ch] ?? GLYPHS.I)[y]).join("."),
+  );
+}

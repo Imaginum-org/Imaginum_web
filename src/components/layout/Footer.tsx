@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { PROJECTS } from "@/data/projects";
 import { NAV, SITE } from "@/data/site";
 import { smooth } from "@/lib/smooth";
 import { LogoMark } from "./Navbar";
 import { Button } from "../ui/primitives";
+import { wordMask } from "../Pixel";
 
 export default function Footer() {
   return (
@@ -14,7 +15,7 @@ export default function Footer() {
         {/* Top row: brand + CTA, on the same grid as the rest of the site */}
         <div className="grid grid-cols-1 gap-10 border-b border-line pb-14 pt-20 md:pt-28 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Link to="/" className="flex items-center gap-2.5" style={{ ["--logo-ink" as string]: "#06106e" }}>
+            <Link to="/" className="flex items-center gap-2.5">
               <LogoMark className="text-white" />
               <span className="text-[24px] tracking-tight">Imaginum</span>
             </Link>
@@ -57,50 +58,37 @@ export default function Footer() {
 }
 
 /**
- * IMAGINUM in pixel type. Letters hop once in sequence when they scroll in;
- * hovering a letter bumps it like a ? block and pops a little pixel coin.
+ * IMAGINUM built from pixel tiles. When it scrolls in, the tiles drop into
+ * place column by column (left to right, like a build compiling); after that
+ * a soft "deploy" light sweeps across the word every few seconds.
  */
 function Wordmark() {
-  const letters = [..."IMAGINUM"];
+  const mask = wordMask("IMAGINUM");
+  const w = mask[0].length;
+  const h = mask.length;
+  const tiles: { x: number; y: number }[] = [];
+  mask.forEach((row, y) => [...row].forEach((c, x) => c === "X" && tiles.push({ x, y })));
   return (
-    <motion.div aria-label="Imaginum" className="flex select-none justify-between pb-6 pt-10" initial="rest" whileInView="hop" viewport={{ once: true, margin: "-40px" }}>
-      {letters.map((l, i) => (
-        <Letter key={i} l={l} i={i} />
-      ))}
-    </motion.div>
-  );
-}
-
-function Letter({ l, i }: { l: string; i: number }) {
-  const [coins, setCoins] = useState<number[]>([]);
-  const bump = () => setCoins((c) => [...c.slice(-2), Date.now()]);
-  return (
-    <span className="relative" onMouseEnter={bump}>
-      <motion.span
-        aria-hidden
-        className="block font-pixel text-[clamp(2.4rem,11.6vw,10.5rem)] font-bold uppercase leading-[0.85] text-white"
-        variants={{
-          rest: { y: 0 },
-          hop: { y: [0, -14, 0], transition: { delay: 0.3 + i * 0.07, duration: 0.5, ease: "easeOut" } },
-        }}
-        whileHover={{ y: [0, -12, 0], transition: { duration: 0.35, ease: "easeOut" } }}
-      >
-        {l}
-      </motion.span>
-      <AnimatePresence>
-        {coins.map((id) => (
-          <motion.span
-            key={id}
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-0 block size-3 -translate-x-1/2 bg-amber-300 shadow-[inset_-2px_-2px_0_#d97706] md:size-4"
-            initial={{ y: 0, opacity: 1 }}
-            animate={{ y: -60, opacity: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            onAnimationComplete={() => setCoins((c) => c.filter((x) => x !== id))}
+    <div className="pb-8 pt-10" aria-label="Imaginum">
+      <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full overflow-visible" aria-hidden>
+        {tiles.map(({ x, y }) => (
+          <motion.rect
+            key={`${x}-${y}`}
+            x={x + 0.06}
+            y={y + 0.06}
+            width={0.88}
+            height={0.88}
+            rx={0.08}
+            className="animate-deploy fill-white"
+            style={{ animationDelay: `${2.4 + x * 0.035}s` }}
+            initial={{ opacity: 0, y: -2.5 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: x * 0.03 + (h - y) * 0.015 }}
           />
         ))}
-      </AnimatePresence>
-    </span>
+      </svg>
+    </div>
   );
 }
 

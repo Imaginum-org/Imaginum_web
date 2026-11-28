@@ -54,6 +54,26 @@ html.lenis, html.lenis body { height: auto; }
     @apply bg-cobalt-deep font-sans antialiased;
     overflow-x: hidden;
   }
+  /* Scrollbar in the site's language: a blocky pixel thumb on a navy track */
+  html {
+    scrollbar-color: #9fb0ff #06106e;
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #06106e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c3ceff, #9fb0ff);
+    border: 3px solid #06106e;
+    border-radius: 0;
+    box-shadow: inset 0 -2px 0 #6f86ff;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+  }
   ::selection {
     background: #0a1a9c;
     color: #fff;

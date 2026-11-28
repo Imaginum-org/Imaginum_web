@@ -21,7 +21,6 @@ const WHY = [
 ];
 
 export default function Home() {
-  const [flagship, ...rest] = PROJECTS;
   return (
     <>
       <Seo
@@ -66,12 +65,11 @@ export default function Home() {
           intro="Products we've built and launched, for clients and for ourselves."
           action={<ArrowLink to="/work">View all work</ArrowLink>}
         />
-        <div className="flex flex-col gap-16 md:gap-20">
-          <ProjectCard project={flagship} size="lg" />
-          <div className="grid grid-cols-1 gap-x-6 gap-y-16 md:grid-cols-2 md:gap-y-20">
-            {rest.map((p, i) => <ProjectCard key={p.slug} project={p} delay={(i % 2) * 0.1} />)}
-            <IdeasCard delay={0.1} />
-          </div>
+        <div className="flex flex-col gap-8 md:gap-10">
+          {PROJECTS.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} index={i} reverse={i % 2 === 1} />
+          ))}
+          <IdeasCard />
         </div>
       </Section>
 

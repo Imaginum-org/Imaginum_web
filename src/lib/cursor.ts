@@ -1,37 +1,25 @@
 /**
- * Site-wide pixel cursor. "O" = outline, "F" = fill.
- * Default: cobalt arrow with a white outline (visible on blue and white).
- * Over links/buttons: inverted, a white arrow with a cobalt outline.
+ * Site-wide pixel cursor: the same chunky arrow used as an object on the page
+ * (7x9 big pixels), with a 1-pixel outline so it reads on blue and on white.
+ * Over links and buttons the colors invert.
  */
-const ARROW = [
-  "O...........",
-  "OO..........",
-  "OFO.........",
-  "OFFO........",
-  "OFFFO.......",
-  "OFFFFO......",
-  "OFFFFFO.....",
-  "OFFFFFFO....",
-  "OFFFFFFFO...",
-  "OFFFFFFFFO..",
-  "OFFFFFOOOOO.",
-  "OFFOFFO.....",
-  "OFO.OFFO....",
-  "OO..OFFO....",
-  "O....OFFO...",
-  ".....OFFO...",
-  "......OO....",
-];
+const SHAPE = ["1000000", "1100000", "1110000", "1111000", "1111100", "1111110", "1111000", "1001100", "0000110"];
 
 function svg(fill: string, outline: string) {
-  const scale = 1.75;
-  const rects = ARROW.flatMap((row, y) =>
-    [...row].map((c, x) => (c === "O" || c === "F" ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${c === "O" ? outline : fill}"/>` : "")),
-  ).join("");
-  const w = Math.round(12 * scale);
-  const h = Math.round(17 * scale);
-  const markup = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 12 17" shape-rendering="crispEdges">${rects}</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(markup)}") 0 0`;
+  const px = 3; // each big pixel = 3 screen px, crisp at any zoom
+  const w = SHAPE[0].length + 2;
+  const h = SHAPE.length + 2;
+  const on = (x: number, y: number) => SHAPE[y - 1]?.[x - 1] === "1";
+  const rect = (x: number, y: number, c: string) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+  let rects = "";
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (on(x, y)) rects += rect(x, y, fill);
+      else if ([-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => on(x + dx, y + dy)))) rects += rect(x, y, outline);
+    }
+  const markup = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * px}" height="${h * px}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${rects}</svg>`;
+  // Hotspot = tip of the arrow (first fill pixel, just inside the outline)
+  return `url("data:image/svg+xml,${encodeURIComponent(markup)}") ${px} ${px}`;
 }
 
 export function installPixelCursor() {

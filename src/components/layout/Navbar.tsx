@@ -5,19 +5,11 @@ import { NAV } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { smooth } from "@/lib/smooth";
 import { Button, type Tone } from "../ui/primitives";
+import { IM_MASK, PixelArt } from "../Pixel";
 
+/** The pixelated iM mark, drawn in currentColor. */
 export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={cn("size-8", className)} aria-hidden>
-      <rect width="32" height="32" rx="9" fill="currentColor" />
-      <g className="fill-[var(--logo-ink,#0a1a9c)]">
-        <rect x="13" y="6" width="6" height="5" />
-        <rect x="9" y="13" width="10" height="4" />
-        <rect x="13" y="17" width="6" height="6" />
-        <rect x="9" y="23" width="14" height="4" />
-      </g>
-    </svg>
-  );
+  return <PixelArt mask={IM_MASK} tile={1.6} variant="solid" className={cn("h-7 w-auto", className)} />;
 }
 
 /** Floating, centered navigation bar that adapts to the section beneath it. */
@@ -65,8 +57,8 @@ export default function Navbar() {
             : "border-white/15 bg-cobalt-deep/55 text-white shadow-[0_10px_40px_-18px_rgba(3,8,69,0.7)]",
         )}
       >
-        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Imaginum home" style={{ ["--logo-ink" as string]: light ? "#ffffff" : "#0a1a9c" }}>
-          <LogoMark className={cn("size-7", light ? "text-cobalt" : "text-white")} />
+        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Imaginum home">
+          <LogoMark className={light ? "text-cobalt" : "text-white"} />
           <span className="text-[19px] tracking-tight">Imaginum</span>
         </Link>
 
