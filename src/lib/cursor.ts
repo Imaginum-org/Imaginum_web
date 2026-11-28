@@ -58,7 +58,7 @@ function svg(grid: string[], palette: Record<string, string>, hotspot: [number, 
 }
 
 export function installPixelCursor() {
-  if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) return;
+  if (typeof window === "undefined" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const arrow = svg(ARROW, { O: "#ffffff", F: "#0a1a9c", H: "#3a55ff" }, [2, 2]);
   const hand = svg(HAND, { O: "#06106e", F: "#ffffff", H: "#ffffff", S: "#c9d2ff" }, [7, 1]);
   const style = document.createElement("style");

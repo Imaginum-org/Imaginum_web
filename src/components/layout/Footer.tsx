@@ -37,7 +37,7 @@ export default function Footer() {
           <Col title="Follow" className="md:col-span-3">
             {SITE.socials.map((s) => <FLink key={s.label} href={s.href}>{s.label} ↗</FLink>)}
           </Col>
-          <Col title="Say hello" className="md:col-span-3">
+          <Col title="Say hello" className="col-span-2 md:col-span-3">
             <FLink href={`mailto:${SITE.email}`}>{SITE.email}</FLink>
             <FLink to="/contact#book">Book a call</FLink>
             <FLink to="/careers">Join the team</FLink>

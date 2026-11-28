@@ -35,7 +35,7 @@ export default function TeamGrid() {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="swipe-row grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {TEAM.map((m, i) => (
           <Reveal key={m.slug} delay={(i % 4) * 0.07}>
             <MemberCard member={m} i={i} onOpen={() => setIndex(i)} />
@@ -215,7 +215,7 @@ function MemberModal({ index, onClose, onStep }: { index: number; onClose: () =>
 
         {/* Details */}
         <div className="no-scrollbar flex min-h-0 flex-col p-5 md:overflow-y-auto md:p-9">
-          <div className="flex items-center justify-between gap-3">
+          <div className="sticky top-0 z-10 -mx-5 -mt-5 flex items-center justify-between gap-3 bg-white px-5 pb-3 pt-5 md:static md:m-0 md:bg-transparent md:p-0">
             <p className="eyebrow">The team</p>
             <button onClick={onClose} className="key key-blue grid size-10 place-items-center !rounded-[10px]" aria-label="Close" autoFocus>
               <X className="relative size-4" />

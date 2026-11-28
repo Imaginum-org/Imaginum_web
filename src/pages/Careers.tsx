@@ -42,7 +42,7 @@ export default function Careers() {
 
       <Section tone="light" lift>
         <SectionHead index="01" label="Why join" title="Real work, *real* growth." />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="swipe-row grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PERKS.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08} className="h-full">
               <div className="h-full rounded-[22px] bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-30px_rgba(0,0,0,0.25)] card-hover">

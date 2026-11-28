@@ -25,6 +25,17 @@ export default function Process({ index, lift }: { index?: string; lift?: boolea
     return () => clearTimeout(id);
   }, [active, inView, paused]);
 
+  // On phones the cards are a swipe row: keep the active card in view,
+  // unless the visitor has started swiping themselves.
+  const row = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+  useEffect(() => {
+    const el = row.current;
+    if (!el || touched.current || el.scrollWidth <= el.clientWidth || !inView) return;
+    const card = el.children[active] as HTMLElement | undefined;
+    if (card) el.scrollTo({ left: card.offsetLeft - 16, behavior: "smooth" });
+  }, [active, inView]);
+
   const pos = (i: number) => `${((i + 0.5) / PROCESS.length) * 100}%`;
 
   return (
@@ -56,7 +67,7 @@ export default function Process({ index, lift }: { index?: string; lift?: boolea
           </motion.span>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div ref={row} className="swipe-row relative grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4" onTouchStart={() => (touched.current = true)}>
           {PROCESS.map((p, i) => {
             const on = i === active;
             const done = i < active;

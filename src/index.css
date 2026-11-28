@@ -127,8 +127,10 @@ html.lenis, html.lenis body { height: auto; }
     pointer-events: none;
     transition: filter 0.2s ease;
   }
-  .key:hover::before {
-    filter: brightness(1.05);
+  @media (hover: hover) {
+    .key:hover::before {
+      filter: brightness(1.05);
+    }
   }
   .key:active,
   .key[data-pressed="true"] {
@@ -224,10 +226,15 @@ html.lenis, html.lenis body { height: auto; }
       opacity 0.25s ease,
       transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .card-hover:hover::after,
   .card-hover:focus-visible::after {
     opacity: 1;
     transform: none;
+  }
+  @media (hover: hover) {
+    .card-hover:hover::after {
+      opacity: 1;
+      transform: none;
+    }
   }
   .no-scrollbar {
     scrollbar-width: none;
@@ -261,6 +268,31 @@ html.lenis, html.lenis body { height: auto; }
     background-repeat: no-repeat;
     background-position: right 14px center;
     appearance: none;
+  }
+}
+
+/*
+ * Phones: card grids become a swipeable row (next card peeks in), which
+ * keeps long sections short. Tablets and up keep the grid.
+ */
+@media (max-width: 639.98px) {
+  .swipe-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: -16px;
+    padding: 6px 16px 22px;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
   }
 }
 

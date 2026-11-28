@@ -29,7 +29,7 @@ export default function Services() {
           title="Pick the *model* that fits."
           intro="Every project starts with a free call and a written scope. We quote per project once we understand what you need."
         />
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className="swipe-row grid grid-cols-1 gap-5 lg:grid-cols-3">
           {ENGAGEMENTS.map((e, i) => (
             <Reveal key={e.name} delay={i * 0.08} className="h-full">
               <div

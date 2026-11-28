@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  // hover: styles only on devices that can really hover (no sticky taps on phones)
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

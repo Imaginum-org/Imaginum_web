@@ -42,7 +42,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
-            className="flex flex-col justify-center md:h-[54svh] md:pt-24"
+            className="flex flex-col justify-center md:col-span-2 md:h-[54svh] md:pt-24"
           >
             <p className="max-w-[360px] text-[17px] leading-[1.45] text-white/95">
               We're a product studio that takes ideas from first call to launched product, and we prove it by running our own, like Unideals and iFlow.
@@ -57,7 +57,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : undefined}
             transition={{ duration: 1, delay: 0.8 }}
-            className="mt-14 font-mono text-[12.5px] uppercase leading-[1.7] tracking-[0.14em] text-white/90 md:absolute md:left-[56%] md:top-[44svh] md:mt-0"
+            className="mt-14 font-mono text-[12.5px] uppercase leading-[1.7] tracking-[0.14em] text-white/90 lg:absolute lg:left-[56%] lg:top-[44svh] lg:mt-0"
           >
             We build for founders
             <br />
@@ -105,7 +105,7 @@ function HeroLine() {
   const d = box ? `M 0 ${box.h - 0.5} H ${box.w - r - 0.5} A ${r} ${r} 0 0 0 ${box.w - 0.5} ${box.h - r - 0.5} V 0` : "";
 
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none absolute left-0 top-0 hidden h-[54%] w-[51%] md:block">
+    <div ref={ref} aria-hidden className="pointer-events-none absolute left-0 top-0 hidden h-[54%] w-[51%] lg:block">
       {box && (
         <svg width={box.w} height={box.h} className="absolute inset-0 overflow-visible">
           <motion.path

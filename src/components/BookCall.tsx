@@ -72,7 +72,7 @@ export default function BookCall() {
   return (
     <form onSubmit={onSubmit}>
       <Step n="1" title="Pick a day" />
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" data-lenis-prevent>
+      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2" data-lenis-prevent>
         {days.map((d) => {
           const active = day?.toDateString() === d.toDateString();
           return (
