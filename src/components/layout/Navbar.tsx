@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { smooth } from "@/lib/smooth";
 import { useIntroDone } from "@/lib/intro";
 import { useAccount } from "@/lib/auth";
-import { User } from "lucide-react";
+import { Home, User } from "lucide-react";
 import { Button, type Tone } from "../ui/primitives";
 import { IM_MASK, PixelArt } from "../Pixel";
 
@@ -27,6 +27,13 @@ export default function Navbar() {
   const ready = useIntroDone();
   const account = useAccount();
   const { pathname } = useLocation();
+  // The account key: login, the portal, or (when already in the portal) back home
+  const inPortal = pathname.startsWith("/portal");
+  const acct = inPortal
+    ? { to: "/", label: "Home", Icon: Home }
+    : account
+      ? { to: "/portal", label: "Portal", Icon: User }
+      : { to: "/login", label: "Client login", Icon: User };
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -138,12 +145,12 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-2.5 justify-self-end lg:flex">
           <Link
-            to={account ? "/portal" : "/login"}
-            aria-label={account ? "Client portal" : "Client login"}
+            to={acct.to}
+            aria-label={acct.label}
             className={cn("key inline-flex h-10 items-center gap-2 px-3 text-[14px] font-medium xl:px-3.5", light ? "key-outline" : "key-ghost")}
           >
-            <User className="relative size-4" strokeWidth={1.8} />
-            <span className="relative hidden xl:inline">{account ? "Portal" : "Client login"}</span>
+            <acct.Icon className="relative size-4" strokeWidth={1.8} />
+            <span className="relative hidden xl:inline">{acct.label}</span>
           </Link>
           <Button variant={light ? "primary" : "light"} to="/contact" className="h-10" legend="↵">Start a project</Button>
         </div>
@@ -183,7 +190,7 @@ export default function Navbar() {
                 </NavLink>
               ))}
               <div className="mt-3 grid grid-cols-2 gap-2.5">
-                <Button variant="outline" size="lg" to={account ? "/portal" : "/login"}>{account ? "Portal" : "Client login"}</Button>
+                <Button variant="outline" size="lg" to={acct.to}>{acct.label}</Button>
                 <Button variant="light" size="lg" to="/contact">Start a project</Button>
               </div>
             </nav>
