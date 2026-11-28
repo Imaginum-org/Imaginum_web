@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { ProjectStatus } from "@/data/projects";
 import { Reveal, Words } from "./motion";
-import { ICONS, PixelArt, type IconName } from "../Pixel";
+import { HERO_ICONS, PixelArt, type IconName } from "../Pixel";
 
 /* ---------- Buttons ---------- */
 
@@ -98,6 +98,7 @@ export function Section({ id, tone = "light", children, className, grid, lift }:
     <section
       id={id}
       data-tone={tone}
+      data-anim
       className={cn("relative pb-36 pt-24 md:pb-48 md:pt-32", grid && "dot-grid", lift && "z-[1] -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px]", className)}
     >
       <div className="container-x relative">{children}</div>
@@ -132,8 +133,8 @@ export function SectionHead({ index, label, title, intro, action, className }: {
 /** Interior page hero: text on the left, the page's pixel icon on the right. */
 export function PageHero({ label, title, intro, children, icon }: { label: string; title: string; intro: string; children?: ReactNode; icon?: IconName }) {
   return (
-    <header data-tone="cobalt" className="dot-grid relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute -right-32 -top-20 size-[560px] rounded-full bg-[#3a55ff] opacity-40 blur-[140px]" />
+    <header data-tone="cobalt" data-anim className="dot-grid relative overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute -right-32 -top-20 size-[760px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.45),transparent)]" />
       <div className="container-x relative grid grid-cols-1 items-center gap-10 pb-24 pt-40 md:pb-32 md:pt-52 lg:grid-cols-[1.5fr_1fr]">
         <div>
           <Reveal y={10}>
@@ -147,8 +148,8 @@ export function PageHero({ label, title, intro, children, icon }: { label: strin
         </div>
         {icon && (
           <div className="hidden justify-self-end text-white lg:block">
-            <div className="animate-floaty [animation-duration:9s]">
-              <PixelArt mask={ICONS[icon]} tile={26} />
+            <div data-anim className="animate-floaty will-change-transform [animation-duration:9s]">
+              <PixelArt mask={HERO_ICONS[icon]} tile={Math.min(26, 360 / HERO_ICONS[icon][0].length)} />
             </div>
           </div>
         )}

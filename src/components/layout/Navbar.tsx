@@ -27,19 +27,36 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Tone under the bar, without per-scroll work: observe a 1px line at y=40
+  // across the top-level sections; the last one in page order wins (lifted
+  // sections overlap the one before them).
   useEffect(() => {
-    const check = () => {
-      const els = document.elementsFromPoint(window.innerWidth / 2, 40);
-      const under = els.find((el) => !el.closest("header[data-nav]") && el.closest("[data-tone]"));
-      const t = under?.closest("[data-tone]")?.getAttribute("data-tone") as Tone | null;
-      if (t) setTone(t);
+    let io: IntersectionObserver | null = null;
+    const hits = new Set<Element>();
+    const setup = () => {
+      io?.disconnect();
+      hits.clear();
+      const tops = [...document.querySelectorAll("main [data-tone], footer[data-tone]")].filter((el) => !el.parentElement?.closest("[data-tone]"));
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) hits.add(e.target);
+            else hits.delete(e.target);
+          }
+          const last = tops.filter((el) => hits.has(el)).pop();
+          const t = last?.getAttribute("data-tone") as Tone | undefined;
+          if (t) setTone(t);
+        },
+        { rootMargin: `-40px 0px -${Math.max(0, window.innerHeight - 41)}px 0px` },
+      );
+      tops.forEach((el) => io!.observe(el));
     };
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    const id = window.setTimeout(check, 300);
+    const timers = [50, 600, 1500].map((ms) => window.setTimeout(setup, ms));
+    window.addEventListener("resize", setup);
     return () => {
-      window.removeEventListener("scroll", check);
-      clearTimeout(id);
+      timers.forEach(clearTimeout);
+      window.removeEventListener("resize", setup);
+      io?.disconnect();
     };
   }, [pathname]);
 
@@ -69,7 +86,7 @@ export default function Navbar() {
     >
       <div
         className={cn(
-          "pointer-events-auto grid h-[60px] grid-cols-[1fr_auto] items-center gap-4 rounded-2xl border pl-4 pr-2 backdrop-blur-xl transition-colors duration-500 lg:grid-cols-[1fr_auto_1fr]",
+          "pointer-events-auto grid h-[60px] grid-cols-[1fr_auto] items-center gap-4 rounded-2xl border pl-4 pr-2 backdrop-blur-md transition-colors duration-500 lg:grid-cols-[1fr_auto_1fr]",
           light
             ? "border-cobalt/10 bg-white/85 text-ink shadow-[0_10px_40px_-18px_rgba(10,26,156,0.35)]"
             : "border-white/15 bg-cobalt-deep/55 text-white shadow-[0_10px_40px_-18px_rgba(3,8,69,0.7)]",

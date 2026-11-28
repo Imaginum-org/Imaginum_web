@@ -72,7 +72,7 @@ function Wordmark() {
   const tiles: { x: number; y: number }[] = [];
   mask.forEach((row, y) => [...row].forEach((c, x) => c === "X" && tiles.push({ x, y })));
   return (
-    <div className="pb-8 pt-10" aria-label="Imaginum">
+    <div data-anim className="pb-8 pt-10" aria-label="Imaginum">
       <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full overflow-visible" aria-hidden>
         {tiles.map(({ x, y }) => (
           <motion.rect

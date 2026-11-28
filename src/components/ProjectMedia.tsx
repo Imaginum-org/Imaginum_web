@@ -20,7 +20,7 @@ function BrowserShot({ project }: { project: Project }) {
         <span className="size-2 rounded-full bg-[#28c840]" />
         {host && <span className="mx-auto rounded-md bg-white px-3 py-0.5 font-mono text-[10px] text-ink/50">{host}</span>}
       </div>
-      <img src={project.image} alt={`${project.name} website`} loading="lazy" className="w-full object-cover object-top" />
+      <img src={project.image} alt={`${project.name} website`} loading="lazy" decoding="async" className="w-full object-cover object-top" />
     </div>
   );
 }

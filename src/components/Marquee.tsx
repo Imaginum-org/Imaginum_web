@@ -34,7 +34,7 @@ export default function Marquee() {
 
   return (
     <div data-tone="light" className="relative overflow-hidden border-b border-line bg-white py-9 md:py-12" aria-label="What we build: MVPs, AI products, web platforms, mobile apps, internal tools and launch websites">
-      <div className="flex w-max animate-marquee [animation-duration:55s]" aria-hidden>
+      <div data-anim className="flex w-max animate-marquee will-change-transform [animation-duration:55s]" aria-hidden>
         {row}
         {row}
       </div>

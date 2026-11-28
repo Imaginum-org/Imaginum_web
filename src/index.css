@@ -17,6 +17,7 @@ html.lenis, html.lenis body { height: auto; }
     --muted: rgba(255, 255, 255, 0.72);
     --line: rgba(255, 255, 255, 0.16);
     --dot: rgba(255, 255, 255, 0.13);
+    --dot-img: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%271%27 fill=%27%23ffffff%27 fill-opacity=%27.13%27/%3E%3C/svg%3E");
     --accent: #ffffff;
     --surface: rgba(255, 255, 255, 0.05);
     --field: rgba(255, 255, 255, 0.07);
@@ -28,6 +29,7 @@ html.lenis, html.lenis body { height: auto; }
     --muted: rgba(255, 255, 255, 0.68);
     --line: rgba(255, 255, 255, 0.14);
     --dot: rgba(255, 255, 255, 0.1);
+    --dot-img: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%271%27 fill=%27%23ffffff%27 fill-opacity=%27.1%27/%3E%3C/svg%3E");
     --accent: #9fb0ff;
     --surface: rgba(255, 255, 255, 0.05);
     --field: rgba(255, 255, 255, 0.07);
@@ -38,6 +40,7 @@ html.lenis, html.lenis body { height: auto; }
     --muted: rgba(11, 20, 70, 0.62);
     --line: rgba(11, 20, 70, 0.1);
     --dot: rgba(10, 26, 156, 0.12);
+    --dot-img: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%271%27 fill=%27%230a1a9c%27 fill-opacity=%27.12%27/%3E%3C/svg%3E");
     --accent: #0a1a9c;
     --surface: #ffffff;
     --field: #ffffff;
@@ -169,9 +172,6 @@ html.lenis, html.lenis body { height: auto; }
     background: rgba(255, 255, 255, 0.05);
     color: #fff;
   }
-  .key-glass {
-    backdrop-filter: blur(6px);
-  }
   [data-tone="light"] .key-ghost,
   .key-outline {
     --edge: #c9d0ee;
@@ -195,9 +195,13 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @layer utilities {
+  /* Dot grid as a tiny SVG tile: far cheaper to paint than a tiled gradient */
   .dot-grid {
-    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+    background-image: var(--dot-img);
     background-size: 14px 14px;
+  }
+  .dot-grid-white {
+    --dot-img: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%271%27 fill=%27%23ffffff%27 fill-opacity=%27.12%27/%3E%3C/svg%3E");
   }
   .eyebrow {
     @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted;
@@ -218,6 +222,12 @@ html.lenis, html.lenis body { height: auto; }
     background-position: right 14px center;
     appearance: none;
   }
+}
+
+/* Infinite animations rest while off screen (see lib/perf.ts) */
+[data-anim]:not([data-onscreen]),
+[data-anim]:not([data-onscreen]) * {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

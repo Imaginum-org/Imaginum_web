@@ -19,6 +19,13 @@ const jitter = (i: number) => {
  */
 export default function Loader() {
   const [pct, setPct] = useState(0);
+  // The cover is a grid of big pixels; on exit they shrink away in a wave
+  const [grid] = useState(() => {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const size = Math.ceil(Math.max(W, H) / 13);
+    return { size, cols: Math.ceil(W / size), rows: Math.ceil(H / size) };
+  });
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -65,16 +72,41 @@ export default function Loader() {
 
   return (
     <motion.div
-      data-tone="cobalt"
       role="status"
       aria-label="Loading Imaginum"
-      className="dot-grid fixed inset-0 z-[200] grid place-items-center overflow-hidden"
-      exit={{ y: "-100%", borderBottomLeftRadius: 80, borderBottomRightRadius: 80 }}
-      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+      className="fixed inset-0 z-[200] overflow-hidden"
+      exit={{ opacity: 1 }}
+      transition={{ duration: 1.1 }}
     >
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3a55ff] opacity-40 blur-[140px]" />
+      {/* Pixel cover */}
+      {Array.from({ length: grid.cols * grid.rows }, (_, k) => {
+        const col = k % grid.cols;
+        const row = Math.floor(k / grid.cols);
+        const delay = (col * 0.6 + (grid.rows - 1 - row) * 0.45) * 0.042 + jitter(k) * 0.07;
+        return (
+          <motion.span
+            key={k}
+            className="absolute block bg-cobalt will-change-transform"
+            style={{ left: col * grid.size, top: row * grid.size, width: grid.size + 1, height: grid.size + 1 }}
+            exit={{ scale: 0 }}
+            transition={{ duration: 0.42, delay: 0.18 + delay, ease: [0.55, 0, 0.75, 0.2] }}
+          />
+        );
+      })}
 
-      <motion.div className="relative flex flex-col items-center" exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.4, ease: [0.4, 0, 1, 1] }}>
+      {/* Dots + glow sit on the cover and fade as it breaks up */}
+      <motion.div
+        aria-hidden
+        className="dot-grid absolute inset-0 dot-grid-white"
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+      >
+        <div className="absolute left-1/2 top-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(58,85,255,0.45),transparent)]" />
+      </motion.div>
+
+      <div className="absolute inset-0 grid place-items-center">
+
+      <motion.div className="relative flex flex-col items-center" exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.25, ease: [0.4, 0, 1, 1] }}>
         <svg viewBox={`0 0 ${w} ${h}`} width={w * 7} height={h * 7} className="overflow-visible text-white" aria-hidden>
           {tiles.map(({ x, y, c, d }) => (
             <motion.rect
@@ -104,6 +136,7 @@ export default function Loader() {
           <span className="tabular-nums text-white">{String(pct).padStart(3, "0")}%</span>
         </div>
       </motion.div>
+      </div>
     </motion.div>
   );
 }

@@ -13,12 +13,12 @@ const STORY = [
 export default function Team() {
   return (
     <>
-      <Seo title="Team" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh and Utkarsh Raj." />
+      <Seo title="Team" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh, Aditya Narayan, Ashutosh Dash and Utkarsh Raj." />
       <PageHero
         label="Team"
         icon="people"
         title="The *people* behind it."
-        intro="A small team that started building together in college and never stopped. Two co-founders, a core team, and two more builders joining soon."
+        intro="A small team that started building together in college and never stopped. Two co-founders, a growing core team, and room for more."
       />
 
       <Section tone="light" lift>

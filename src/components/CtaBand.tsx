@@ -19,7 +19,7 @@ export default function CtaBand({ title = "Let's *build* your product." }: { tit
           </div>
         </div>
         <div className="hidden justify-self-end text-cobalt lg:block">
-          <div className="animate-floaty [animation-duration:9s]">
+          <div data-anim className="animate-floaty will-change-transform [animation-duration:9s]">
             <PixelArt mask={ICONS.chat} tile={22} />
           </div>
         </div>

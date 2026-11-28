@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { EASE } from "./ui/motion";
 import { useIntroDone } from "@/lib/intro";
-import { ArrowLink, Button } from "./ui/primitives";
+import { Button } from "./ui/primitives";
 
 export default function Hero() {
   // Everything waits for the pixel loader, then plays in.
@@ -13,17 +13,17 @@ export default function Hero() {
   const x = useTransform(scrollY, [0, 320], ["50%", "85%"]);
 
   return (
-    <section data-tone="cobalt" className="dot-grid relative flex min-h-[100svh] flex-col overflow-hidden">
+    <section data-tone="cobalt" data-anim className="dot-grid relative flex min-h-[100svh] flex-col overflow-hidden">
       {/* Soft light blooms */}
-      <div aria-hidden className="pointer-events-none absolute -right-40 top-10 size-[620px] rounded-full bg-[#3a55ff] opacity-40 blur-[140px]" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/4 size-[520px] rounded-full bg-[#6f86ff] opacity-25 blur-[140px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-56 -top-10 size-[900px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.42),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-64 left-[15%] size-[820px] bg-[radial-gradient(closest-side,rgba(111,134,255,0.26),transparent)]" />
 
       {/* Hairline with the rounded corner: draws itself in from the left on load */}
       <HeroLine />
 
       {/* IMAGINUM, vertical, half past the right edge */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden items-center md:flex">
-        <motion.div style={{ x, opacity }}>
+        <motion.div style={{ x, opacity }} className="will-change-transform">
           <motion.span
             initial={{ y: 60, opacity: 0 }}
             animate={ready ? { y: 0, opacity: 1 } : undefined}
@@ -47,9 +47,9 @@ export default function Hero() {
             <p className="max-w-[360px] text-[17px] leading-[1.45] text-white/95">
               We're a product studio that takes ideas from first call to launched product, and we prove it by running our own, like Unideals and iFlow.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Button to="/contact" variant="light" size="lg" arrow legend="↵">Start a project</Button>
-              <ArrowLink to="/work">See our work</ArrowLink>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button to="/contact" variant="light" size="lg" arrow legend="↵" className="w-full sm:w-[214px]">Start a project</Button>
+              <Button to="/work" variant="outline" size="lg" arrow className="w-full sm:w-[214px]">See our work</Button>
             </div>
           </motion.div>
 

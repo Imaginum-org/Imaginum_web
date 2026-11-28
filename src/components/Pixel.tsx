@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -214,8 +215,10 @@ export function PixelArt({
 }) {
   const w = mask[0].length;
   const h = mask.length;
+  const ref = useRef<SVGSVGElement>(null);
+  const shown = useInView(ref, { once: true, margin: "-40px" });
   const cells: { x: number; y: number; c: string }[] = [];
-  mask.forEach((row, y) => [...row].forEach((c, x) => (c === "X" || c === "o") && cells.push({ x, y, c })));
+  mask.forEach((row, y) => [...row].forEach((c, x) => c !== "." && c !== " " && cells.push({ x, y, c })));
 
   if (variant === "solid") {
     return (
@@ -227,12 +230,15 @@ export function PixelArt({
     );
   }
 
+  // One observer for the whole icon; tiles fade in diagonally with CSS.
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={w * tile} height={h * tile} className={cn("overflow-visible", className)} aria-hidden>
+    <svg ref={ref} data-anim viewBox={`0 0 ${w} ${h}`} width={w * tile} height={h * tile} className={cn("overflow-visible", className)} aria-hidden>
       {cells.map(({ x, y, c }, i) => {
-        const twinkle = c === "X" && rand(i) > 0.86;
+        const reveal = 0.2 + (x + y) * 0.025;
+        const fx = ANIM[c] ?? (c === "X" && rand(i) > 0.92 ? { cls: "animate-twinkle", delay: rand(i + 7) * 6 } : null);
+        const base = c === "o" ? 0.28 : fx && c !== "X" ? 0.85 : 0.55;
         return (
-          <motion.rect
+          <rect
             key={`${x}-${y}`}
             x={x + gap / 2}
             y={y + gap / 2}
@@ -240,18 +246,117 @@ export function PixelArt({
             height={1 - gap}
             rx={0.12}
             fill="currentColor"
-            className={twinkle ? "animate-twinkle" : undefined}
-            style={twinkle ? { animationDelay: `${rand(i + 7) * 6}s` } : undefined}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: c === "o" ? 0.28 : 0.55 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 + (x + y) * 0.025 }}
+            className={shown && fx ? fx.cls : undefined}
+            style={{
+              opacity: shown ? base : 0,
+              transition: `opacity 0.5s ease ${reveal}s`,
+              animationDelay: fx ? `${reveal + 0.5 + fx.delay}s` : undefined,
+            }}
           />
         );
       })}
     </svg>
   );
 }
+
+/**
+ * Animated pixel channels used by the big page icons:
+ * A/B = flame flicker (out of phase), 1/2/3 = a wave (typing dots, a pulse),
+ * * = slow sparkle.
+ */
+const ANIM: Record<string, { cls: string; delay: number }> = {
+  A: { cls: "animate-flicker", delay: 0 },
+  B: { cls: "animate-flicker", delay: 0.18 },
+  "1": { cls: "animate-wave", delay: 0 },
+  "2": { cls: "animate-wave", delay: 0.22 },
+  "3": { cls: "animate-wave", delay: 0.44 },
+  "*": { cls: "animate-sparkle", delay: 0 },
+};
+
+/** Four-point star with curved sides, an outline and faint body, plus two small sparkles. */
+const STAR: string[] = (() => {
+  const top = [
+    "........X........",
+    "........X........",
+    ".......XoX.......",
+    ".......XoX.......",
+    "......XoooX......",
+    ".....XoooooX.....",
+    "...XXoooooooXX...",
+    ".XXoooooooooooXX.",
+  ];
+  const g = [...top, "Xooooooo*oooooooX", ...[...top].reverse()].map((r) => [...r]);
+  for (const [sx, sy] of [[14, 2], [2, 14]]) for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) g[sy + dy][sx + dx] = "*";
+  return g.map((r) => r.join(""));
+})();
+
+/** Big, detailed icons for the interior page heroes. */
+export const HERO_ICONS: Record<IconName, string[]> = {
+  ...(ICONS as unknown as Record<IconName, string[]>),
+  /** Work: a briefcase with a glowing clasp */
+  briefcase: [
+    "......XXXXX......",
+    ".....X.....X.....",
+    ".XXXXXXXXXXXXXXX.",
+    "XoooooooooooooooX",
+    "XoooooooooooooooX",
+    "XoooooooooooooooX",
+    "XXXXXXX111XXXXXXX",
+    "XoooooX111XoooooX",
+    "XooooooXXXooooooX",
+    "XoooooooooooooooX",
+    "XoooooooooooooooX",
+    ".XXXXXXXXXXXXXXX.",
+  ],
+  /** Services: a sparkle that breathes */
+  sparkle: STAR,
+  /** Team: two people and a "+" for the next one */
+  people: [
+    "..XXXXX..........XXXXX..",
+    ".XoooooX...1....XoooooX.",
+    ".XoooooX..111...XoooooX.",
+    ".XoooooX...1....XoooooX.",
+    "..XXXXX..........XXXXX..",
+    "........................",
+    "..XXXXX..........XXXXX..",
+    ".XoooooX........XoooooX.",
+    "XoooooooX......XoooooooX",
+    "XoooooooX......XoooooooX",
+    "XXXXXXXXX......XXXXXXXXX",
+  ],
+  /** Careers: the rocket, now with a flickering flame */
+  rocket: [
+    "......X......",
+    ".....XXX.....",
+    "....XX.XX....",
+    "....X...X....",
+    "....X.X.X....",
+    "....X...X....",
+    "....X...X....",
+    "...XX...XX...",
+    "..X.X...X.X..",
+    "..X.XXXXX.X..",
+    "..XX.X.X.XX..",
+    ".....ABA.....",
+    "......B......",
+    ".....A.A.....",
+    "......A......",
+  ],
+  /** Contact: a speech bubble with typing dots */
+  chat: [
+    "..XXXXXXXXXXXX..",
+    ".XooooooooooooX.",
+    "XooooooooooooooX",
+    "Xoo11oo22oo33ooX",
+    "Xoo11oo22oo33ooX",
+    "XooooooooooooooX",
+    ".XooooooooooooX.",
+    "..XoXXXXXXXXXX..",
+    "..XoX...........",
+    ".XoX............",
+    "XX..............",
+  ],
+};
 
 /**
  * The Imaginum "iM" mark, pixelated. The i's stem doubles as the M's left leg,

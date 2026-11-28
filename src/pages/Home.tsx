@@ -123,8 +123,8 @@ export default function Home() {
         <SectionHead
           index="05"
           label="The team"
-          title="Small team, *full* ownership."
-          intro="Two co-founders, a core team, and two more builders on the way. Tap a card to meet us."
+          title="Small team, *big* builds."
+          intro="Two co-founders and a growing core team, on every project from first call to launch. Tap a card to meet us."
           action={<ArrowLink to="/team">Meet the team</ArrowLink>}
         />
         <TeamGrid />

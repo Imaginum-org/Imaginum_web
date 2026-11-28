@@ -62,7 +62,7 @@ export function Toaster() {
             {/* Pixel border: an outer stepped plate in sky, inner plate in navy */}
             <div className="bg-cobalt-sky p-[3px]" style={{ clipPath: pixelCorners(3) }}>
               <div className="relative overflow-hidden bg-cobalt-deep" style={{ clipPath: pixelCorners(3) }}>
-                <div className="dot-grid flex items-center gap-4 px-4 py-4 [--dot:rgba(255,255,255,0.08)]">
+                <div className="dot-grid flex items-center gap-4 px-4 py-4 dot-grid-white">
                   <span className="grid size-12 shrink-0 place-items-center bg-cobalt text-white" style={{ clipPath: pixelCorners(2) }}>
                     <PixelArt mask={ICONS[t.icon ?? "hourglass"]} tile={2.6} variant="solid" />
                   </span>
