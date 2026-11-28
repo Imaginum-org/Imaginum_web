@@ -1,9 +1,12 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { EASE } from "./ui/motion";
+import { useIntroDone } from "@/lib/intro";
 import { ArrowLink, Button } from "./ui/primitives";
 
 export default function Hero() {
+  // Everything waits for the pixel loader, then plays in.
+  const ready = useIntroDone();
   // The vertical wordmark slides out and fades over the first scroll
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 320], [1, 0]);
@@ -23,7 +26,7 @@ export default function Hero() {
         <motion.div style={{ x, opacity }}>
           <motion.span
             initial={{ y: 60, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
+            animate={ready ? { y: 0, opacity: 1 } : undefined}
             transition={{ duration: 1.2, delay: 0.4, ease: EASE }}
             className="block font-pixel font-bold uppercase leading-none text-white/90 [writing-mode:vertical-rl]"
             style={{ fontSize: "clamp(5rem, 13.5svh, 9.5rem)" }}
@@ -37,7 +40,7 @@ export default function Hero() {
         <div className="relative grid flex-1 md:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
             className="flex flex-col justify-center md:h-[54svh] md:pt-24"
           >
@@ -52,7 +55,7 @@ export default function Hero() {
 
           <motion.p
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={ready ? { opacity: 1 } : undefined}
             transition={{ duration: 1, delay: 0.8 }}
             className="mt-14 font-mono text-[12.5px] uppercase leading-[1.7] tracking-[0.14em] text-white/90 md:absolute md:left-[56%] md:top-[44svh] md:mt-0"
           >
@@ -68,7 +71,7 @@ export default function Hero() {
             { t: "Shipped.", cls: "text-[clamp(3.5rem,9.5vw,8.5rem)] font-normal leading-[0.82] tracking-[-0.035em]", d: 0.32 },
           ].map((w) => (
             <span key={w.t} className="overflow-hidden pb-[0.06em]" aria-hidden>
-              <motion.span className={`block ${w.cls}`} initial={{ y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 1.1, delay: w.d, ease: EASE }}>
+              <motion.span className={`block ${w.cls}`} initial={{ y: "105%" }} animate={ready ? { y: "0%" } : undefined} transition={{ duration: 1.1, delay: w.d, ease: EASE }}>
                 {w.t}
               </motion.span>
             </span>
@@ -84,6 +87,7 @@ export default function Hero() {
  * turns through the rounded corner and climbs to the top, drawn like a pen.
  */
 function HeroLine() {
+  const ready = useIntroDone();
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
 
@@ -110,8 +114,8 @@ function HeroLine() {
             stroke="rgba(255,255,255,0.22)"
             strokeWidth={1}
             initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 2, ease: [0.65, 0, 0.35, 1], delay: 0.25 }}
+            animate={ready ? { pathLength: 1 } : undefined}
+            transition={{ duration: 2, ease: [0.65, 0, 0.35, 1], delay: 0.55 }}
           />
         </svg>
       )}
@@ -120,9 +124,9 @@ function HeroLine() {
         <motion.span
           className="absolute left-0 top-0 block size-[6px] bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)]"
           style={{ offsetPath: `path("${d}")`, offsetRotate: "0deg" } as CSSProperties}
-          initial={{ offsetDistance: "0%", opacity: 1 }}
-          animate={{ offsetDistance: "100%", opacity: [1, 1, 0] }}
-          transition={{ duration: 2, ease: [0.65, 0, 0.35, 1], delay: 0.25, opacity: { duration: 2.5, delay: 0.25, times: [0, 0.8, 1] } }}
+          initial={{ offsetDistance: "0%", opacity: 0 }}
+          animate={ready ? { offsetDistance: "100%", opacity: [1, 1, 0] } : undefined}
+          transition={{ duration: 2, ease: [0.65, 0, 0.35, 1], delay: 0.55, opacity: { duration: 2.5, delay: 0.55, times: [0, 0.8, 1] } }}
         />
       )}
     </div>

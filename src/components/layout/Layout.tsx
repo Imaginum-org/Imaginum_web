@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import Loader from "./Loader";
+import { useIntroDone } from "@/lib/intro";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import { Toaster } from "../ui/toast";
@@ -8,6 +11,7 @@ import { smooth, startSmoothScroll } from "@/lib/smooth";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
+  const ready = useIntroDone();
 
   useEffect(() => {
     startSmoothScroll();
@@ -41,6 +45,7 @@ export default function Layout() {
       </main>
       <Footer />
       <Toaster />
+      <AnimatePresence>{!ready && <Loader key="loader" />}</AnimatePresence>
     </>
   );
 }

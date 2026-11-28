@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { NAV } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { smooth } from "@/lib/smooth";
+import { useIntroDone } from "@/lib/intro";
 import { Button, type Tone } from "../ui/primitives";
 import { IM_MASK, PixelArt } from "../Pixel";
 
@@ -21,6 +22,7 @@ export default function Navbar() {
   const [tone, setTone] = useState<Tone>("cobalt");
   const [hovered, setHovered] = useState<string | null>(null);
   const [tucked, setTucked] = useState(false);
+  const ready = useIntroDone();
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
@@ -62,7 +64,7 @@ export default function Navbar() {
       data-nav
       className="container-x pointer-events-none fixed inset-x-0 top-0 z-50 pt-3 md:pt-4"
       initial={{ y: -30, opacity: 0 }}
-      animate={tucked && !open ? { y: "-130%", opacity: 0 } : { y: 0, opacity: 1 }}
+      animate={!ready ? undefined : tucked && !open ? { y: "-130%", opacity: 0 } : { y: 0, opacity: 1 }}
       transition={{ duration: tucked ? 0.5 : 0.8, ease: [0.22, 1, 0.36, 1] }}
     >
       <div
