@@ -13,7 +13,7 @@ export default function ProjectMedia({ project, className }: { project: Project;
 function BrowserShot({ project }: { project: Project }) {
   const host = project.url?.replace(/^https?:\/\//, "");
   return (
-    <div className="absolute inset-x-[7%] bottom-0 top-[11%] overflow-hidden rounded-t-xl bg-white shadow-[0_30px_80px_-20px_rgba(3,8,69,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
+    <div className="absolute inset-x-[7%] bottom-0 top-[11%] overflow-hidden rounded-t-xl bg-white shadow-[0_30px_80px_-20px_rgba(3,8,69,0.55)]">
       <div className="flex h-7 items-center gap-1.5 border-b border-cobalt/10 bg-[#f1f3fb] px-3 sm:h-8">
         <span className="size-2 rounded-full bg-[#ff5f57]" />
         <span className="size-2 rounded-full bg-[#febc2e]" />

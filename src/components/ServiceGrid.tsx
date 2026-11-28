@@ -13,7 +13,7 @@ export default function ServiceGrid() {
           <Link
             to={`/contact?service=${encodeURIComponent(s.title)}#brief`}
             data-tone="light"
-            className="group flex h-full flex-col rounded-[26px] bg-white p-3 shadow-[0_20px_50px_-28px_rgba(3,8,69,0.6)] ring-1 ring-white/60 transition-transform duration-500 ease-out hover:-translate-y-1"
+            className="group flex h-full flex-col rounded-[26px] bg-white p-3 shadow-[0_20px_50px_-28px_rgba(3,8,69,0.6)] card-hover ring-1 ring-white/60 transition-shadow duration-500 [--bracket:#fff] hover:shadow-[0_30px_60px_-26px_rgba(3,8,69,0.75)]"
           >
             <ServiceVisual kind={s.visual} />
             <div className="flex flex-1 flex-col px-3 pb-3 pt-6">

@@ -195,6 +195,46 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @layer utilities {
+  /*
+   * Card hover: no lifting or scaling. Pixel "selection" corner brackets
+   * settle in around the card, like selecting a frame in a design tool.
+   */
+  .card-hover {
+    position: relative;
+  }
+  .card-hover::after {
+    --b: var(--bracket, var(--accent));
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.015);
+    background:
+      linear-gradient(var(--b), var(--b)) left top / 18px 2px,
+      linear-gradient(var(--b), var(--b)) left top / 2px 18px,
+      linear-gradient(var(--b), var(--b)) right top / 18px 2px,
+      linear-gradient(var(--b), var(--b)) right top / 2px 18px,
+      linear-gradient(var(--b), var(--b)) left bottom / 18px 2px,
+      linear-gradient(var(--b), var(--b)) left bottom / 2px 18px,
+      linear-gradient(var(--b), var(--b)) right bottom / 18px 2px,
+      linear-gradient(var(--b), var(--b)) right bottom / 2px 18px;
+    background-repeat: no-repeat;
+    transition:
+      opacity 0.25s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-hover:hover::after,
+  .card-hover:focus-visible::after {
+    opacity: 1;
+    transform: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   /* Dot grid as a tiny SVG tile: far cheaper to paint than a tiled gradient */
   .dot-grid {
     background-image: var(--dot-img);

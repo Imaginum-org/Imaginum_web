@@ -45,7 +45,7 @@ export default function Careers() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PERKS.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08} className="h-full">
-              <div className="h-full rounded-[22px] bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-30px_rgba(0,0,0,0.25)] transition-transform duration-500 hover:-translate-y-1.5">
+              <div className="h-full rounded-[22px] bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-30px_rgba(0,0,0,0.25)] card-hover">
                 <span className="font-pixel text-[28px] font-bold text-cobalt">0{i + 1}</span>
                 <h3 className="mt-12 text-[22px] tracking-tight">{p.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{p.body}</p>

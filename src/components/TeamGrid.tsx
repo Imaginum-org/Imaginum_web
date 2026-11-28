@@ -56,7 +56,7 @@ export default function TeamGrid() {
 }
 
 const cardCls =
-  "group relative block w-full rounded-[28px] bg-white p-2.5 text-left shadow-[0_1px_0_rgba(10,26,156,0.05),0_24px_60px_-32px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_34px_70px_-30px_rgba(10,26,156,0.55)]";
+  "group relative block w-full rounded-[28px] bg-white p-2.5 text-left shadow-[0_1px_0_rgba(10,26,156,0.05),0_24px_60px_-32px_rgba(10,26,156,0.45)] card-hover ring-1 ring-cobalt/[0.07] transition-[box-shadow] duration-500 ease-out hover:shadow-[0_34px_70px_-30px_rgba(10,26,156,0.55)]";
 
 /** A row of pixels that dissolves the photo panel into the white card. */
 function Dither({ className }: { className?: string }) {
@@ -82,7 +82,7 @@ function MemberCard({ member: m, i, onOpen }: { member: Member; i: number; onOpe
         {/* First name in big pixel type, behind the portrait */}
         <span
           aria-hidden
-          className="absolute inset-x-0 top-[14%] select-none text-center font-pixel text-[clamp(1.75rem,2.35vw,2.2rem)] font-bold uppercase leading-none text-white/[0.09] transition-transform duration-700 ease-out group-hover:-translate-y-1.5"
+          className="absolute inset-x-0 top-[14%] select-none text-center font-pixel text-[clamp(1.75rem,2.35vw,2.2rem)] font-bold uppercase leading-none text-transparent [background-clip:text] [-webkit-background-clip:text] bg-[linear-gradient(100deg,rgba(255,255,255,0.2)_35%,rgba(255,255,255,0.65)_50%,rgba(255,255,255,0.1)_65%)] bg-[length:300%_100%] bg-[position:100%_0] transition-[background-position,letter-spacing] duration-[1100ms] ease-out group-hover:bg-[position:0%_0] group-hover:tracking-[0.06em]"
         >
           {first}
         </span>
@@ -90,7 +90,7 @@ function MemberCard({ member: m, i, onOpen }: { member: Member; i: number; onOpe
           <span>IMG—{num(i)}</span>
           {isCofounder(m) && <span className="bg-white px-2 py-1 font-pixel text-[10px] font-bold tracking-[0.04em] text-cobalt">Co-founder</span>}
         </div>
-        <Portrait member={m} className="h-[84%] transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
+        <Portrait member={m} className="h-[84%]" />
         <Dither className="absolute inset-x-0 bottom-0 text-white" />
       </div>
 
@@ -122,7 +122,7 @@ function Portrait({ member: m, className, eager }: { member: Member; className?:
     );
   return (
     <div role="img" aria-label={m.name} className={cn("absolute inset-x-0 bottom-0 flex items-end justify-center pb-[14px] text-white/85", className)} style={{ transformOrigin: "50% 100%" }}>
-      <PixelArt mask={ICONS.person} tile={1} variant="solid" className="h-[62%] w-auto" />
+      <PixelArt mask={ICONS.person} tile={1} variant="solid" className="h-[56%] max-h-[230px] w-auto" />
     </div>
   );
 }
@@ -133,7 +133,7 @@ function OpenSeat({ n }: { n: number }) {
     <Link to="/careers" className={cardCls}>
       <div className="dot-grid relative grid aspect-[4/4.1] place-items-center overflow-hidden rounded-[20px] border-2 border-dashed border-cobalt/20 bg-cobalt-soft/60 transition-colors duration-500 group-hover:border-cobalt/40">
         <span className="absolute left-4 top-4 font-mono text-[11px] uppercase tracking-[0.12em] text-cobalt/60">IMG—{num(n)}</span>
-        <span className="text-cobalt/25 transition-transform duration-700 ease-out group-hover:-translate-y-1">
+        <span className="text-cobalt/25 transition-colors duration-500 group-hover:text-cobalt/40">
           <PixelArt mask={ICONS.person} tile={9} variant="solid" />
         </span>
         <span className="absolute bottom-5 font-pixel text-[12px] font-bold uppercase text-cobalt/60">
@@ -184,10 +184,10 @@ function MemberModal({ index, onClose, onStep }: { index: number; onClose: () =>
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="relative grid max-h-[calc(100svh-24px)] w-full max-w-[980px] grid-cols-1 overflow-y-auto rounded-[30px] bg-white p-2.5 shadow-[0_40px_120px_-30px_rgba(3,8,69,0.8)] md:max-h-[calc(100svh-64px)] md:grid-cols-[1fr_1.1fr]"
+        className="no-scrollbar relative grid h-[calc(100svh-24px)] w-full max-w-[1040px] grid-cols-1 overflow-y-auto rounded-[30px] bg-white p-2.5 shadow-[0_40px_120px_-30px_rgba(3,8,69,0.8)] md:h-[min(660px,calc(100svh-64px))] md:grid-cols-[1.12fr_1fr] md:grid-rows-[100%] md:overflow-hidden"
       >
         {/* Portrait */}
-        <div className="dot-grid relative aspect-[4/3.6] overflow-hidden rounded-[22px] bg-cobalt dot-grid-white md:aspect-auto md:min-h-[560px]">
+        <div className="dot-grid relative aspect-[4/3.8] shrink-0 overflow-hidden rounded-[22px] bg-cobalt dot-grid-white md:aspect-auto md:h-full">
           <div aria-hidden className="absolute -right-28 -top-28 size-[420px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.75),transparent)]" />
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
@@ -201,7 +201,7 @@ function MemberModal({ index, onClose, onStep }: { index: number; onClose: () =>
               <span aria-hidden className="absolute inset-x-0 top-[12%] select-none text-center font-pixel text-[clamp(3rem,5.6vw,4.75rem)] font-bold uppercase leading-none text-white/[0.1]">
                 {first}
               </span>
-              <Portrait member={m} className="h-[88%]" eager />
+              <Portrait member={m} className="h-[94%] w-full object-cover object-top" eager />
             </motion.div>
           </AnimatePresence>
           <div className="absolute inset-x-5 top-5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-white/75">
@@ -214,7 +214,7 @@ function MemberModal({ index, onClose, onStep }: { index: number; onClose: () =>
         </div>
 
         {/* Details */}
-        <div className="flex flex-col p-5 md:p-9">
+        <div className="no-scrollbar flex min-h-0 flex-col p-5 md:overflow-y-auto md:p-9">
           <div className="flex items-center justify-between gap-3">
             <p className="eyebrow">The team</p>
             <button onClick={onClose} className="key key-blue grid size-10 place-items-center !rounded-[10px]" aria-label="Close" autoFocus>

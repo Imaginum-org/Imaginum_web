@@ -60,7 +60,7 @@ export function AccessChip({ access, className }: { access: Project["access"]; c
 }
 
 const card =
-  "group rounded-[30px] bg-white p-2.5 shadow-[0_1px_0_rgba(10,26,156,0.05),0_24px_60px_-32px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_1px_0_rgba(10,26,156,0.05),0_34px_70px_-30px_rgba(10,26,156,0.55)]";
+  "group rounded-[30px] bg-white p-2.5 shadow-[0_1px_0_rgba(10,26,156,0.05),0_24px_60px_-32px_rgba(10,26,156,0.45)] card-hover ring-1 ring-cobalt/[0.07] transition-[box-shadow] duration-500 ease-out hover:shadow-[0_1px_0_rgba(10,26,156,0.05),0_34px_70px_-30px_rgba(10,26,156,0.55)]";
 
 /** Feature card: media on one side, story on the other. `reverse` flips sides. */
 export default function ProjectCard({ project, reverse, index }: { project: Project; reverse?: boolean; index?: number }) {
@@ -117,7 +117,7 @@ export function IdeasCard() {
       <Link to="/contact" className={cn(card, "block")}>
         <div className="dot-grid flex flex-col items-start gap-8 rounded-[22px] border-2 border-dashed border-cobalt/20 bg-cobalt-soft/50 p-8 transition-colors duration-500 group-hover:border-cobalt/40 md:flex-row md:items-center md:justify-between md:p-12">
           <div className="flex items-center gap-8">
-            <span className="hidden text-cobalt transition-transform duration-700 ease-out group-hover:-translate-y-1 sm:block">
+            <span className="hidden text-cobalt sm:block">
               <PixelArt mask={ICONS.sparkle} tile={7} variant="solid" />
             </span>
             <div>

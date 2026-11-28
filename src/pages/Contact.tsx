@@ -129,7 +129,7 @@ export default function Contact() {
                 href={d.href}
                 target={d.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="group flex items-center gap-5 rounded-[22px] bg-white p-5 shadow-[0_20px_50px_-30px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-transform duration-500 ease-out hover:-translate-y-1"
+                className="group flex items-center gap-5 rounded-[22px] bg-white p-5 shadow-[0_20px_50px_-30px_rgba(10,26,156,0.45)] card-hover ring-1 ring-cobalt/[0.07] transition-shadow duration-500 hover:shadow-[0_26px_56px_-28px_rgba(10,26,156,0.55)]"
               >
                 <span className="key key-blue grid size-12 shrink-0 place-items-center">
                   <d.icon className="size-5" strokeWidth={1.6} />

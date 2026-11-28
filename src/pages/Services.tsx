@@ -34,7 +34,7 @@ export default function Services() {
             <Reveal key={e.name} delay={i * 0.08} className="h-full">
               <div
                 className={cn(
-                  "flex h-full flex-col rounded-[24px] p-8 transition-transform duration-500 hover:-translate-y-1.5",
+                  "card-hover flex h-full flex-col rounded-[24px] p-8",
                   e.featured ? "bg-cobalt text-white shadow-[0_30px_60px_-25px_rgba(10,26,156,0.6)]" : "bg-white shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-30px_rgba(0,0,0,0.25)]",
                 )}
               >
