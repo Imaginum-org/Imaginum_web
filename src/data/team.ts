@@ -54,6 +54,7 @@ export const TEAM: Member[] = [
     slug: "aditya-narayan",
     name: "Aditya Narayan",
     role: "Core team",
+    image: "/team/aditya.webp",
     short: "Part of the Imaginum core team.",
     bio: "Aditya is part of the Imaginum core team, building across our in-house products and client work. A fuller profile is on the way.",
     focus: [],
