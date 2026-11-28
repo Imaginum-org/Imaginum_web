@@ -5,6 +5,8 @@ import { NAV } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { smooth } from "@/lib/smooth";
 import { useIntroDone } from "@/lib/intro";
+import { useAccount } from "@/lib/auth";
+import { User } from "lucide-react";
 import { Button, type Tone } from "../ui/primitives";
 import { IM_MASK, PixelArt } from "../Pixel";
 
@@ -23,6 +25,7 @@ export default function Navbar() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [tucked, setTucked] = useState(false);
   const ready = useIntroDone();
+  const account = useAccount();
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
@@ -133,7 +136,15 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden justify-self-end lg:block">
+        <div className="hidden items-center gap-2.5 justify-self-end lg:flex">
+          <Link
+            to={account ? "/portal" : "/login"}
+            aria-label={account ? "Client portal" : "Client login"}
+            className={cn("key inline-flex h-10 items-center gap-2 px-3 text-[14px] font-medium xl:px-3.5", light ? "key-outline" : "key-ghost")}
+          >
+            <User className="relative size-4" strokeWidth={1.8} />
+            <span className="relative hidden xl:inline">{account ? "Portal" : "Client login"}</span>
+          </Link>
           <Button variant={light ? "primary" : "light"} to="/contact" className="h-10" legend="↵">Start a project</Button>
         </div>
 
@@ -171,7 +182,10 @@ export default function Navbar() {
                   <span className="font-mono text-[11px] text-white/40">0{i + 1}</span>
                 </NavLink>
               ))}
-              <Button variant="light" size="lg" to="/contact" className="mt-3">Start a project</Button>
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
+                <Button variant="outline" size="lg" to={account ? "/portal" : "/login"}>{account ? "Portal" : "Client login"}</Button>
+                <Button variant="light" size="lg" to="/contact">Start a project</Button>
+              </div>
             </nav>
           </motion.div>
         )}

@@ -11,6 +11,8 @@ const Careers = lazy(() => import("./pages/Careers"));
 const RoleDetail = lazy(() => import("./pages/RoleDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Login = lazy(() => import("./pages/Login"));
+const Portal = lazy(() => import("./pages/Portal"));
 
 const Fallback = () => <div className="min-h-[100svh]" />;
 
@@ -27,6 +29,8 @@ export default function App() {
           <Route path="careers" element={<Careers />} />
           <Route path="careers/:slug" element={<RoleDetail />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="login" element={<Login />} />
+          <Route path="portal" element={<Portal />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
