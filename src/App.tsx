@@ -1,47 +1,35 @@
-import Hero from "./components/Hero";
-import Herobg from "./components/Herobg";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Expertise from "./components/Expertise";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import Team from "./components/Team";
-import Lenis from "@studio-freight/lenis";
-import { useEffect, useRef } from "react";
+import { lazy, Suspense } from "react";
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/layout/Layout";
+import Home from "./pages/Home";
 
-const App = () => {
- const lenis = useRef<Lenis | null>(null);
+const Work = lazy(() => import("./pages/Work"));
+const CaseStudy = lazy(() => import("./pages/CaseStudy"));
+const Services = lazy(() => import("./pages/Services"));
+const Team = lazy(() => import("./pages/Team"));
+const Careers = lazy(() => import("./pages/Careers"));
+const RoleDetail = lazy(() => import("./pages/RoleDetail"));
+const Contact = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
-  useEffect(() => {
-    lenis.current = new Lenis({
-      duration: 0.6,
-      easing: (t: number) => 1 - Math.pow(1 - t, 3),
-    });
+const Fallback = () => <div className="min-h-[100svh]" />;
 
-    const animate = (time: number) => {
-      lenis.current?.raf(time);
-      requestAnimationFrame(animate);
-    };
-
-    requestAnimationFrame(animate);
-
-    return () => {
-      lenis.current?.destroy();
-    };
-  }, []);
-
+export default function App() {
   return (
-    <div className="min-h-screen overflow-hidden">
-      <Herobg />
-      <Hero />
-      <About />
-      <Projects />
-      <Expertise />
-      <Team />
-      <Contact />
-      <Footer />
-    </div>
+    <Suspense fallback={<Fallback />}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="work" element={<Work />} />
+          <Route path="work/:slug" element={<CaseStudy />} />
+          <Route path="services" element={<Services />} />
+          <Route path="team" element={<Team />} />
+          <Route path="careers" element={<Careers />} />
+          <Route path="careers/:slug" element={<RoleDetail />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
-};
-
-export default App;
+}

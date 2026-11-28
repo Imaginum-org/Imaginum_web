@@ -1,0 +1,52 @@
+export const SITE = {
+  name: "Imaginum",
+  email: "imaginum.org@gmail.com",
+  /** Optional: a Cal.com / Calendly / Google appointment link. Shown on Contact when set. */
+  calendarUrl: "",
+  /** Optional: WhatsApp number with country code, digits only (e.g. "919876543210"). Shown when set. */
+  whatsapp: "",
+  socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/imaginumorgg/" },
+    { label: "Instagram", href: "https://www.instagram.com/ima.ginum/" },
+    { label: "X", href: "https://x.com/Imaginum_org" },
+    { label: "Discord", href: "https://discord.gg/A2Qq6WKVnW" },
+  ],
+} as const;
+
+export const NAV = [
+  { label: "Work", to: "/work" },
+  { label: "Services", to: "/services" },
+  { label: "Team", to: "/team" },
+  { label: "Careers", to: "/careers" },
+  { label: "Contact", to: "/contact" },
+] as const;
+
+export const STATS = [
+  { value: 4, label: "Products shipped" },
+  { value: 2, label: "In-house products we run" },
+  { value: 4, label: "Founders on every project" },
+  { value: 30, suffix: "min", label: "Free first call" },
+];
+
+export const FAQ = [
+  {
+    q: "How much does a project cost?",
+    a: "It depends on scope. After a short call we send a fixed quote with clear deliverables, so there are no surprise bills. Smaller builds are very much on the table.",
+  },
+  {
+    q: "How fast can you ship?",
+    a: "A launch site usually takes 1–3 weeks and a first product version 4–8 weeks. You get a working link every week, so you see progress instead of status updates.",
+  },
+  {
+    q: "Who owns what we build?",
+    a: "You do. Once the project is paid for, the source code, accounts and everything we created are handed over to you in full.",
+  },
+  {
+    q: "Do you stay on after launch?",
+    a: "Yes. Every project includes a support window for fixes, and we offer a monthly retainer if you want us to keep improving the product.",
+  },
+  {
+    q: "Why work with a new studio?",
+    a: "Because you get the founders, not a sales team. We're taking on a small number of founding clients, and each one gets our full attention.",
+  },
+];
