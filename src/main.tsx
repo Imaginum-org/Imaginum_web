@@ -10,7 +10,14 @@ installPixelCursor();
 installAnimationPause();
 installKeyPress();
 
-createRoot(document.getElementById("root")!).render(
+// The pre-rendered HTML (for crawlers) is replaced by the live app; its head
+// tags are dropped so React manages them from here.
+document.querySelectorAll("[data-pre]").forEach((n) => n.remove());
+const root = document.getElementById("root")!;
+root.replaceChildren();
+window.setTimeout(() => document.getElementById("boot")?.remove(), 4000);
+
+createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
       <App />

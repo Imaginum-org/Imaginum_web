@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CalendarDays, Check, LogOut, Mail } from "lucide-react";
 import { Reveal, Words, EASE } from "@/components/ui/motion";
-import { Section, Status } from "@/components/ui/primitives";
+import { Section, Seo, Status } from "@/components/ui/primitives";
 import { PORTAL_PROJECTS, type MilestoneState, type PortalProject } from "@/data/portal";
 import { TEAM } from "@/data/team";
 import { SITE } from "@/data/site";
@@ -26,8 +26,7 @@ export default function Portal() {
 
   return (
     <>
-      <title>Client portal — Imaginum</title>
-      <meta name="robots" content="noindex" />
+      <Seo title="Client portal" description="Imaginum client portal." noindex />
 
       <header data-tone="cobalt" data-anim className="dot-grid relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute -right-56 -top-20 size-[900px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.42),transparent)]" />

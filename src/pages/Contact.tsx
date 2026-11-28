@@ -5,6 +5,7 @@ import { Reveal, Words } from "@/components/ui/motion";
 import { Field, SmartForm } from "@/components/ui/form";
 import { PageHero, Section, Seo } from "@/components/ui/primitives";
 import { SITE } from "@/data/site";
+import { breadcrumbs, graph } from "@/lib/seo";
 import { SERVICES } from "@/data/services";
 
 const BUDGETS = ["Under ₹50k", "₹50k – ₹2L", "₹2L – ₹5L", "₹5L+", "Not sure yet"];
@@ -23,7 +24,11 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contact" description="Book a free 30-minute call with the Imaginum team, or send a project brief. We reply within 24 hours." />
+      <Seo
+        title="Contact"
+        description="Book a free 30-minute call with the Imaginum team, or send a project brief. We reply within 24 hours."
+        schema={graph(breadcrumbs([{ name: "Contact", path: "/contact" }]), { "@type": "ContactPage", url: `${SITE.url}/contact`, about: { "@id": `${SITE.url}/#organization` } })}
+      />
       <PageHero
         label="Contact"
         icon="chat"

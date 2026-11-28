@@ -4,7 +4,7 @@ import { Words } from "@/components/ui/motion";
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page not found" description="This page doesn't exist." />
+      <Seo title="Page not found" description="This page doesn't exist." noindex />
       <section data-tone="cobalt" className="dot-grid">
         <div className="container-x flex min-h-[90svh] flex-col justify-center pt-28">
           <p className="eyebrow">Error 404 +</p>

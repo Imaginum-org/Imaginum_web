@@ -45,7 +45,7 @@ export default function Layout() {
       </main>
       <Footer />
       <Toaster />
-      <AnimatePresence>{!ready && <Loader key="loader" />}</AnimatePresence>
+      <AnimatePresence>{!ready && typeof window !== "undefined" && <Loader key="loader" />}</AnimatePresence>
     </>
   );
 }

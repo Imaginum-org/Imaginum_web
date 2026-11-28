@@ -3,25 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0a1a9c" />
-
-    <title>Imaginum — Product studio that designs, builds & ships</title>
-    <meta
-      name="description"
-      content="Imaginum is a product studio. We design, build and launch web and mobile products for startups and teams — and run our own, like Unideals and iFlow."
-    />
-
-    <!-- Open Graph / social previews -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Imaginum" />
-    <meta property="og:title" content="Imaginum — Product studio" />
-    <meta
-      property="og:description"
-      content="We design, build and launch products for startups and teams — and run our own."
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@Imaginum_org" />
+    <meta name="author" content="Imaginum" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,6 +18,30 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Site-wide structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://imaginum.in/#organization",
+            "name": "Imaginum",
+            "url": "https://imaginum.in/",
+            "logo": "https://imaginum.in/imaginum-logo.png",
+            "email": "imaginum.org@gmail.com",
+            "description": "Product studio from India that designs, builds and launches MVPs, AI-powered products, web platforms and mobile apps.",
+            "sameAs": [
+              "https://www.linkedin.com/company/imaginumorgg/",
+              "https://www.instagram.com/ima.ginum/",
+              "https://x.com/Imaginum_org"
+            ]
+          },
+          { "@type": "WebSite", "@id": "https://imaginum.in/#website", "url": "https://imaginum.in/", "name": "Imaginum", "publisher": { "@id": "https://imaginum.in/#organization" } }
+        ]
+      }
+    </script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1NRDVMKDDE"></script>
@@ -40,6 +53,9 @@
     </script>
   </head>
   <body>
+    <!-- Blue cover until the app's pixel loader takes over (hidden without JS) -->
+    <div id="boot" aria-hidden="true" style="position: fixed; inset: 0; z-index: 300; background: #0a1a9c"></div>
+    <noscript><style>#boot { display: none; }</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

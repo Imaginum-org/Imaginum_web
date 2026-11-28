@@ -6,6 +6,7 @@ import { HERO_ICONS, PixelArt } from "@/components/Pixel";
 import { Reveal, Words } from "@/components/ui/motion";
 import { Field } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
+import { Seo } from "@/components/ui/primitives";
 import { login, useAccount } from "@/lib/auth";
 
 export default function Login() {
@@ -38,8 +39,7 @@ export default function Login() {
 
   return (
     <>
-      <title>Client login — Imaginum</title>
-      <meta name="robots" content="noindex" />
+      <Seo title="Client login" description="Client portal login for Imaginum clients and team." noindex />
 
       <section data-tone="cobalt" data-anim className="dot-grid relative flex min-h-[100svh] items-center overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute -right-56 -top-10 size-[900px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.42),transparent)]" />

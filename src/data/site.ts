@@ -1,5 +1,10 @@
 export const SITE = {
   name: "Imaginum",
+  /** Canonical address, used for SEO tags, the sitemap and structured data. */
+  url: "https://imaginum.in",
+  title: "Imaginum | Product Studio for MVPs, AI Products and SaaS",
+  description:
+    "Imaginum is a product studio from India. We design, build and launch MVPs, AI-powered products, web platforms and mobile apps for founders and teams, and run our own, like Unideals and iFlow.",
   email: "imaginum.org@gmail.com",
   /** Optional: a Cal.com / Calendly / Google appointment link. Shown on Contact when set. */
   calendarUrl: "",

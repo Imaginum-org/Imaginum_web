@@ -4,6 +4,7 @@ import ApplyForm from "@/components/ApplyForm";
 import { Reveal, Words } from "@/components/ui/motion";
 import { ArrowDot, Button, PageHero, Section, SectionHead, Seo } from "@/components/ui/primitives";
 import { ROLES, type RoleType } from "@/data/roles";
+import { breadcrumbs, graph } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const PERKS = [
@@ -29,7 +30,11 @@ export default function Careers() {
 
   return (
     <>
-      <Seo title="Careers" description="Join Imaginum. Internships, contract and part-time roles for builders who want to ship real products." />
+      <Seo
+        title="Careers"
+        description="Join Imaginum. Internships, contract and part-time roles for developers and designers who want to ship real products with a small team."
+        schema={graph(breadcrumbs([{ name: "Careers", path: "/careers" }]))}
+      />
       <PageHero
         label="Careers"
         icon="rocket"

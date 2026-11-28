@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { SITE } from "@/data/site";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -179,15 +180,48 @@ export function Status({ status, className }: { status: ProjectStatus; className
   );
 }
 
-/** Per-page <title>/<meta>. React 19 hoists these into <head>. */
-export function Seo({ title, description }: { title: string; description: string }) {
-  const full = title === "Imaginum" ? "Imaginum — Product studio that designs, builds & ships" : `${title} — Imaginum`;
+/**
+ * Per-page SEO: title, description, canonical URL, social cards and JSON-LD.
+ * React 19 hoists the tags into <head>; the build pre-renders them into each
+ * page's HTML so crawlers that don't run JavaScript see them too.
+ */
+export function Seo({
+  title,
+  description,
+  noindex,
+  schema,
+  image = "/og.png",
+}: {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  schema?: object;
+  image?: string;
+}) {
+  const { pathname } = useLocation();
+  const full = title === "Imaginum" ? SITE.title : `${title} | Imaginum`;
+  const url = SITE.url + (pathname === "/" ? "/" : pathname.replace(/\/$/, ""));
+  const img = image.startsWith("http") ? image : SITE.url + image;
   return (
     <>
       <title>{full}</title>
       <meta name="description" content={description} />
+      {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+      {!noindex && <link rel="canonical" href={url} />}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={SITE.name} />
+      <meta property="og:url" content={url} />
       <meta property="og:title" content={full} />
       <meta property="og:description" content={description} />
+      <meta property="og:image" content={img} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:site" content="@Imaginum_org" />
+      <meta name="twitter:title" content={full} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={img} />
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
     </>
   );
 }

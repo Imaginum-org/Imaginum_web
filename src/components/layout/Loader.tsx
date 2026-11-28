@@ -28,6 +28,8 @@ export default function Loader() {
   });
 
   useEffect(() => {
+    // The static cover from index.html hands over to this loader
+    document.getElementById("boot")?.remove();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finishIntro();
       return;

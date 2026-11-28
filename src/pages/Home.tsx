@@ -11,7 +11,8 @@ import { ICONS, PixelArt } from "@/components/Pixel";
 import { Counter, Reveal, Words } from "@/components/ui/motion";
 import { ArrowLink, Section, SectionHead, Seo } from "@/components/ui/primitives";
 import { PROJECTS } from "@/data/projects";
-import { FAQ, STATS } from "@/data/site";
+import { faqPage, graph, organization, website } from "@/lib/seo";
+import { FAQ, SITE, STATS } from "@/data/site";
 
 const WHY = [
   { n: "01", title: "We think like founders", body: "We run our own products, so we care about users and growth, not just finishing tickets." },
@@ -23,10 +24,7 @@ const WHY = [
 export default function Home() {
   return (
     <>
-      <Seo
-        title="Imaginum"
-        description="Imaginum is a product studio. We take ideas from first call to launched product for founders and teams, and run our own, like Unideals and iFlow."
-      />
+      <Seo title="Imaginum" description={SITE.description} schema={graph(organization, website, faqPage(FAQ))} />
       <Hero />
       <Marquee />
 

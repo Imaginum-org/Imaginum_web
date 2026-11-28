@@ -7,12 +7,17 @@ import { Reveal, Words } from "@/components/ui/motion";
 import { Button, PageHero, Section, SectionHead, Seo } from "@/components/ui/primitives";
 import { ENGAGEMENTS } from "@/data/services";
 import { FAQ } from "@/data/site";
+import { breadcrumbs, faqPage, graph, services } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export default function Services() {
   return (
     <>
-      <Seo title="Services" description="MVPs, AI-powered products, web platforms, mobile apps, automation and launch websites, built end to end by Imaginum." />
+      <Seo
+        title="Services"
+        description="MVPs in weeks, AI-powered products, web platforms and SaaS, mobile apps, automation and launch websites, built end to end by Imaginum. Fixed-scope projects, MVP sprints and monthly retainers."
+        schema={graph(breadcrumbs([{ name: "Services", path: "/services" }]), services(), faqPage(FAQ))}
+      />
       <PageHero label="Services" icon="sparkle" title="We *build* products that ship." intro="One team from idea to launch. Pick what you need, or let us own it end to end.">
         <Button to="/contact#book" variant="light" size="lg" arrow>Book a free call</Button>
         <Button to="/work" variant="outline" size="lg">See our work</Button>

@@ -1,12 +1,17 @@
 import ProjectCard, { IdeasCard } from "@/components/ProjectCard";
 import CtaBand from "@/components/CtaBand";
 import { Button, PageHero, Section, Seo } from "@/components/ui/primitives";
+import { breadcrumbs, graph, projectList } from "@/lib/seo";
 import { PROJECTS } from "@/data/projects";
 
 export default function Work() {
   return (
     <>
-      <Seo title="Work" description="Products Imaginum has built and launched: Unideals, Glyph, iFlow and the CSED VIT website." />
+      <Seo
+        title="Work"
+        description="Products built by Imaginum: Unideals, the campus marketplace for verified students; Glyph; iFlow, our internal workspace; and the official CSED VIT website."
+        schema={graph(breadcrumbs([{ name: "Work", path: "/work" }]), projectList())}
+      />
       <PageHero label="Work" icon="briefcase" title="*Proof* of work." intro="In-house products we run ourselves and client work we've delivered. Open any project for the full story.">
         <Button to="/contact#book" variant="light" size="lg" arrow>Book a free call</Button>
       </PageHero>

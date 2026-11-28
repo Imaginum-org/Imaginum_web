@@ -6,6 +6,7 @@ import CtaBand from "@/components/CtaBand";
 import { Reveal, Words } from "@/components/ui/motion";
 import { ArrowDot, Section, Seo, Status } from "@/components/ui/primitives";
 import { PROJECTS, getProject } from "@/data/projects";
+import { breadcrumbs, graph, projectSchema } from "@/lib/seo";
 import NotFound from "./NotFound";
 
 export default function CaseStudy() {
@@ -16,7 +17,12 @@ export default function CaseStudy() {
 
   return (
     <>
-      <Seo title={project.name} description={`${project.name}: ${project.tagline} ${project.summary}`} />
+      <Seo
+        title={`${project.name} case study`}
+        description={`${project.name}: ${project.tagline} ${project.summary}`}
+        image={project.image}
+        schema={graph(breadcrumbs([{ name: "Work", path: "/work" }, { name: project.name, path: `/work/${project.slug}` }]), projectSchema(project))}
+      />
 
       <header data-tone="cobalt" className="dot-grid">
         <div className="container-x pb-16 pt-36 md:pt-48">

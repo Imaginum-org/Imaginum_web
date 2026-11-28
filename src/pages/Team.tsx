@@ -1,5 +1,6 @@
 import TeamGrid from "@/components/TeamGrid";
 import { Reveal, Words } from "@/components/ui/motion";
+import { breadcrumbs, graph, people } from "@/lib/seo";
 import { Button, PageHero, Section, SectionHead, Seo } from "@/components/ui/primitives";
 
 const STORY = [
@@ -13,7 +14,7 @@ const STORY = [
 export default function Team() {
   return (
     <>
-      <Seo title="Team" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh, Aditya Narayan, Ashutosh Dash and Utkarsh Raj." />
+      <Seo title="Team" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh, Aditya Narayan, Ashutosh Dash and Utkarsh Raj." schema={graph(breadcrumbs([{ name: "Team", path: "/team" }]), people())} />
       <PageHero
         label="Team"
         icon="people"
