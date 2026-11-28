@@ -1,9 +1,10 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ProjectMedia from "@/components/ProjectMedia";
+import { SiteButton } from "@/components/ProjectCard";
 import CtaBand from "@/components/CtaBand";
 import { Reveal, Words } from "@/components/ui/motion";
-import { ArrowDot, Button, Section, Seo, Status } from "@/components/ui/primitives";
+import { ArrowDot, Section, Seo, Status } from "@/components/ui/primitives";
 import { PROJECTS, getProject } from "@/data/projects";
 import NotFound from "./NotFound";
 
@@ -20,8 +21,8 @@ export default function CaseStudy() {
       <header data-tone="cobalt" className="dot-grid">
         <div className="container-x pb-16 pt-36 md:pt-48">
           <Reveal y={10}>
-            <Link to="/work" className="eyebrow inline-flex items-center gap-2 transition-colors hover:text-white">
-              <ArrowLeft className="size-3.5" /> All work
+            <Link to="/work" className="key key-ghost inline-flex h-10 items-center gap-2 px-3.5 text-[13.5px] font-medium">
+              <ArrowLeft className="relative size-3.5" /> <span className="relative">All work</span>
             </Link>
           </Reveal>
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
@@ -32,7 +33,7 @@ export default function CaseStudy() {
               </Reveal>
             </div>
             <Reveal delay={0.3}>
-              <dl className="grid grid-cols-2 gap-6 border-t border-line pt-6">
+              <dl className="grid grid-cols-3 gap-6 border-t border-line pt-6">
                 <div>
                   <dt className="eyebrow">Type</dt>
                   <dd className="mt-2 text-[16px]">{project.kind}</dd>
@@ -41,12 +42,14 @@ export default function CaseStudy() {
                   <dt className="eyebrow">Status</dt>
                   <dd className="mt-2"><Status status={project.status} /></dd>
                 </div>
-              </dl>
-              {project.url && (
-                <div className="mt-8">
-                  <Button href={project.url} variant="light" size="lg">Visit {project.url.replace(/^https?:\/\//, "")} ↗</Button>
+                <div>
+                  <dt className="eyebrow">Access</dt>
+                  <dd className="mt-2 text-[16px]">{project.access}</dd>
                 </div>
-              )}
+              </dl>
+              <div className="mt-8">
+                <SiteButton project={project} size="lg" light />
+              </div>
             </Reveal>
           </div>
         </div>

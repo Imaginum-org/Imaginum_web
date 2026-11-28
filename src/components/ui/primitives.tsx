@@ -36,13 +36,13 @@ export function Button({ to, href, variant = "light", size = "md", className, ch
   const cls = cn(
     "group/btn inline-flex items-center justify-center gap-2 font-medium disabled:cursor-not-allowed disabled:opacity-50",
     size === "lg" ? "h-14 px-6 text-[16px]" : "h-11 px-4 text-[14.5px]",
-    legend && (size === "lg" ? "pl-9" : "pl-7"),
+    legend && (size === "lg" ? "pl-8" : "pl-7"),
     variants[variant],
     className,
   );
   const inner = (
     <>
-      {legend && <span className="absolute left-2.5 top-1.5 font-mono text-[10px] leading-none opacity-55">{legend}</span>}
+      {legend && <span className="key-legend">{legend}</span>}
       <span className="relative">{children}</span>
       {arrow && <ArrowRight className="relative size-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />}
     </>
@@ -59,19 +59,16 @@ export function Button({ to, href, variant = "light", size = "md", className, ch
   return <button type={type} className={cls} onClick={onClick} disabled={disabled}>{inner}</button>;
 }
 
-/** Text link with an underline that draws in on hover. */
+/** Secondary action: a ghost keycap with an arrow (glass on blue, white on light). */
 export function ArrowLink({ to, href, children, className }: { to?: string; href?: string; children: ReactNode; className?: string }) {
   const Icon = href ? ArrowUpRight : ArrowRight;
   const inner = (
     <>
-      <span className="relative">
-        {children}
-        <span className="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-out group-hover/al:origin-left group-hover/al:scale-x-100" />
-      </span>
-      <Icon className="size-[18px] transition-transform duration-300 group-hover/al:translate-x-0.5" strokeWidth={1.6} />
+      <span className="relative">{children}</span>
+      <Icon className="relative size-4 transition-transform duration-300 group-hover/al:translate-x-0.5" strokeWidth={1.8} />
     </>
   );
-  const cls = cn("group/al inline-flex items-center gap-2 text-[16px] text-fg", className);
+  const cls = cn("key key-ghost group/al inline-flex h-11 items-center gap-2 px-4 text-[14.5px] font-medium", className);
   if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
   return <Link to={to ?? "/"} className={cls}>{inner}</Link>;
 }
@@ -165,15 +162,16 @@ export function PageHero({ label, title, intro, children, icon }: { label: strin
 const statusColor: Record<ProjectStatus, string> = {
   Live: "bg-emerald-400",
   "Launching soon": "bg-amber-400",
-  "In the works": "bg-sky-400",
+  "In progress": "bg-sky-400",
+  "Used internally": "bg-violet-400",
 };
 
 export function Status({ status, className }: { status: ProjectStatus; className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em]", className)}>
       <span className="relative flex size-2">
-        {status === "Live" && <span className={cn("absolute inset-0 animate-ping rounded-full opacity-60", statusColor[status])} />}
-        <span className={cn("relative size-2 rounded-full", statusColor[status])} />
+        {status === "Live" && <span className={cn("absolute inset-0 animate-ping opacity-60", statusColor[status])} />}
+        <span className={cn("relative size-2", statusColor[status])} />
       </span>
       {status}
     </span>

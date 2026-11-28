@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import { Toaster } from "../ui/toast";
 import { pageview } from "@/lib/analytics";
 import { smooth, startSmoothScroll } from "@/lib/smooth";
 
@@ -39,6 +40,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <Toaster />
     </>
   );
 }

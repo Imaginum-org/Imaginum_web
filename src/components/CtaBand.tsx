@@ -11,7 +11,7 @@ export default function CtaBand({ title = "Let's *build* your product." }: { tit
           <p className="eyebrow mb-8">Have something in mind? +</p>
           <Words text={title} className="text-[clamp(3rem,7.5vw,7rem)] font-normal leading-[0.95] tracking-[-0.035em]" />
           <p className="mt-10 max-w-md text-[17px] leading-relaxed text-muted">
-            Book a free 30-minute call or send us a brief. You'll talk to a founder, and we reply within 24 hours.
+            Book a free 30-minute call or send us a brief. You'll talk to the people who build it, and we reply within 24 hours.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Button to="/contact#book" variant="primary" size="lg" arrow>Book a free call</Button>

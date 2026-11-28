@@ -1,11 +1,63 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Globe, Lock } from "lucide-react";
 import { PROJECTS, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./ui/motion";
 import { Status } from "./ui/primitives";
 import ProjectMedia from "./ProjectMedia";
 import { ICONS, PixelArt } from "./Pixel";
+import { toast } from "./ui/toast";
+
+/**
+ * The one "View site" key. Live projects open their site; anything not live
+ * yet answers with a pixel toast instead.
+ */
+export function SiteButton({ project, size = "md", light, className }: { project: Project; size?: "md" | "lg"; light?: boolean; className?: string }) {
+  const cls = cn(
+    "key inline-flex",
+    light ? "key-white" : "key-blue",
+    " items-center gap-2 font-medium",
+    size === "lg" ? "h-14 px-6 text-[16px]" : "h-11 px-4 text-[14px]",
+    className,
+  );
+  const label = (
+    <>
+      <span className="relative">View site</span>
+      <ArrowUpRight className="relative size-4" />
+    </>
+  );
+  if (project.status === "Live" && project.url)
+    return (
+      <a href={project.url} target="_blank" rel="noopener noreferrer" className={cls}>
+        {label}
+      </a>
+    );
+  return (
+    <button
+      type="button"
+      className={cls}
+      onClick={() =>
+        toast({
+          title: project.notice?.title ?? "Coming soon",
+          body: project.notice?.body ?? `${project.name} is not public yet. Check back soon.`,
+          icon: project.access === "Internal" ? "lock" : "hourglass",
+        })
+      }
+    >
+      {label}
+    </button>
+  );
+}
+
+export function AccessChip({ access, className }: { access: Project["access"]; className?: string }) {
+  const Icon = access === "Internal" ? Lock : Globe;
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full border border-cobalt/15 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-cobalt/80", className)}>
+      <Icon className="size-3" strokeWidth={2} />
+      {access}
+    </span>
+  );
+}
 
 const card =
   "group rounded-[30px] bg-white p-2.5 shadow-[0_1px_0_rgba(10,26,156,0.05),0_24px_60px_-32px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_1px_0_rgba(10,26,156,0.05),0_34px_70px_-30px_rgba(10,26,156,0.55)]";
@@ -22,7 +74,10 @@ export default function ProjectCard({ project, reverse, index }: { project: Proj
 
         <div className="flex flex-col px-4 pb-4 pt-6 md:px-8 md:py-8">
           <div className="flex items-center justify-between gap-3">
-            <span className="rounded-full bg-cobalt-soft px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-cobalt">{project.kind}</span>
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-cobalt-soft px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-cobalt">{project.kind}</span>
+              <AccessChip access={project.access} />
+            </span>
             {index !== undefined && <span className="font-mono text-[12px] text-muted">{String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</span>}
           </div>
 
@@ -47,16 +102,7 @@ export default function ProjectCard({ project, reverse, index }: { project: Proj
 
           <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
             <Status status={project.status} className="text-muted" />
-            <div className="flex flex-wrap gap-3">
-              {project.url && (
-                <a href={project.url} target="_blank" rel="noopener noreferrer" className="key key-white inline-flex h-11 items-center gap-1.5 px-4 text-[14px] font-medium">
-                  Visit site <ArrowUpRight className="size-4" />
-                </a>
-              )}
-              <Link to={`/work/${project.slug}`} className="key key-blue inline-flex h-11 items-center gap-2 px-4 text-[14px] font-medium">
-                View project <ArrowRight className="size-4" />
-              </Link>
-            </div>
+            <SiteButton project={project} />
           </div>
         </div>
       </article>

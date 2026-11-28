@@ -1,44 +1,42 @@
-import { PROJECTS } from "@/data/projects";
-import { Status } from "./ui/primitives";
+import { Fragment } from "react";
+import { cn } from "@/lib/utils";
+import { ICONS, PixelArt } from "./Pixel";
+
+/** What we build, in the hero's type language: sans and pixel, alternating. */
+const WORDS = ["MVPs", "AI products", "Web platforms", "Mobile apps", "Internal tools", "Launch websites"];
 
 /**
- * Logo-strip style marquee: a fixed label on the left, products scrolling
- * behind faded edges. Pauses on hover.
+ * A white type band between the cobalt hero and the page: what we build,
+ * scrolling slowly, separated by the pixel sparkle from Services.
  */
 export default function Marquee() {
-  const items = [...PROJECTS, ...PROJECTS];
+  const row = (
+    <div className="flex shrink-0 items-center">
+      {WORDS.map((w, i) => (
+        <Fragment key={w}>
+          <span
+            className={cn(
+              "whitespace-nowrap px-8 leading-none text-cobalt md:px-12",
+              i % 2 === 0
+                ? "text-[clamp(2.25rem,4.6vw,4rem)] font-normal tracking-[-0.03em]"
+                : "font-pixel text-[clamp(2rem,4.1vw,3.6rem)] font-bold uppercase",
+            )}
+          >
+            {w}
+          </span>
+          <span className="shrink-0 text-cobalt/25">
+            <PixelArt mask={ICONS.sparkle} tile={2.4} variant="solid" />
+          </span>
+        </Fragment>
+      ))}
+    </div>
+  );
+
   return (
-    <div data-tone="deep" className="relative border-y border-line">
-      <div className="container-x flex items-center gap-8 py-6">
-        <p className="eyebrow hidden shrink-0 leading-relaxed md:block">
-          Shipped by
-          <br />
-          Imaginum
-        </p>
-        <span aria-hidden className="hidden h-10 w-px shrink-0 bg-line md:block" />
-        <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-          <div className="flex w-max animate-marquee items-center group-hover:[animation-play-state:paused]">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center" aria-hidden={dup === 1}>
-                {items.map((p, i) => (
-                  <div key={`${p.slug}-${i}`} className="flex items-center gap-4 px-8">
-                    <span className="grid size-10 place-items-center rounded-xl border border-white/15 bg-white/[0.06] font-pixel text-[15px] font-bold">
-                      {p.name[0]}
-                    </span>
-                    <span>
-                      <span className="block whitespace-nowrap text-[17px] tracking-tight text-white">{p.name}</span>
-                      <span className="mt-0.5 flex items-center gap-2 whitespace-nowrap text-[12.5px] text-white/55">
-                        {p.kind}
-                        <span className="text-white/25">·</span>
-                        <Status status={p.status} className="text-[10px] text-white/55" />
-                      </span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
+    <div data-tone="light" className="relative overflow-hidden border-b border-line bg-white py-9 md:py-12" aria-label="What we build: MVPs, AI products, web platforms, mobile apps, internal tools and launch websites">
+      <div className="flex w-max animate-marquee [animation-duration:55s]" aria-hidden>
+        {row}
+        {row}
       </div>
     </div>
   );

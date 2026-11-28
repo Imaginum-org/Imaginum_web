@@ -1,13 +1,17 @@
-export type ProjectStatus = "Live" | "Launching soon" | "In the works";
+export type ProjectStatus = "Live" | "Launching soon" | "In progress" | "Used internally";
 
 export interface Project {
   slug: string;
   name: string;
-  kind: "In-house product" | "Client work";
+  kind: "In-house product" | "Internal tool" | "Client work";
   tagline: string;
   summary: string;
   url?: string;
   status: ProjectStatus;
+  /** Public products anyone can use, or internal tools we run ourselves. */
+  access: "Public" | "Internal";
+  /** Shown in a toast when "View site" is pressed on a project that is not live yet. */
+  notice?: { title: string; body: string };
   /** Real screenshot of the public site. */
   image?: string;
   /** Brand backdrop behind the screenshot / visual. */
@@ -28,6 +32,8 @@ export const PROJECTS: Project[] = [
       "A secure marketplace built only for verified college students to buy, sell and discover things on campus. It replaces noisy group chats and spam with listings, chat and deals in one place.",
     url: "https://unideals.in",
     status: "Launching soon",
+    access: "Public",
+    notice: { title: "Launching soon", body: "Unideals is in its final stretch. The public launch is coming very soon." },
     image: "/work/unideals.jpg",
     backdrop: "linear-gradient(135deg,#3b3ff5 0%,#7a3cf0 55%,#b06cff 100%)",
     problem:
@@ -45,19 +51,23 @@ export const PROJECTS: Project[] = [
     kind: "In-house product",
     tagline: "Our next in-house product.",
     summary: "Glyph is being built at Imaginum right now. The full story and a live link will land here soon.",
-    status: "In the works",
+    status: "In progress",
+    access: "Public",
+    notice: { title: "In progress", body: "Glyph is being built right now. Check back soon for the first look." },
     backdrop: "linear-gradient(135deg,#06106e 0%,#1a2bb8 100%)",
     visual: "glyph",
   },
   {
     slug: "iflow",
     name: "iFlow",
-    kind: "In-house product",
+    kind: "Internal tool",
     tagline: "Ship every page, with a name on it.",
     summary:
-      "A workspace for product teams: boards for the day-to-day, clear ownership and sign-offs on every page, and a wiki the team keeps current, all in one place.",
+      "The workspace we run Imaginum on: boards for the day-to-day, clear ownership and sign-offs on every page, and a wiki that stays current. We use it internally, and we are now building a version for small startups and teams.",
     url: "https://iflow.unideals.in",
-    status: "Live",
+    status: "Used internally",
+    access: "Internal",
+    notice: { title: "Internal for now", body: "We use iFlow internally. A version for small startups and teams is on the way." },
     backdrop: "linear-gradient(135deg,#0b1660 0%,#06106e 100%)",
     visual: "iflow",
     problem:
@@ -78,6 +88,7 @@ export const PROJECTS: Project[] = [
       "We built the official website for the Centre for Social Entrepreneurship & Development at VIT, showcasing its events, projects and community with a bold, animated first impression.",
     url: "https://csedvit.com",
     status: "Live",
+    access: "Public",
     image: "/work/csed.jpg",
     backdrop: "linear-gradient(135deg,#ff4b2b 0%,#c2185b 100%)",
     problem: "The centre needed one place to present its events, projects and resources, and to look as ambitious as its mission.",

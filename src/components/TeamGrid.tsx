@@ -1,109 +1,273 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
 import { TEAM, type Member } from "@/data/team";
 import { smooth } from "@/lib/smooth";
-import { Reveal } from "./ui/motion";
+import { cn } from "@/lib/utils";
+import { EASE, Reveal } from "./ui/motion";
+import { ICONS, PixelArt } from "./Pixel";
+
+/** Seats we are filling next. The team is growing, so we show it. */
+const OPEN_SEATS = 2;
+
+const isCofounder = (m: Member) => m.role.toLowerCase().includes("co-founder");
+const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function TeamGrid() {
-  const [active, setActive] = useState<Member | null>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const close = useCallback(() => setIndex(null), []);
+  const step = useCallback((d: number) => setIndex((i) => (i === null ? i : (i + d + TEAM.length) % TEAM.length)), []);
 
   useEffect(() => {
-    if (!active) return;
+    if (index === null) return;
     smooth.stop();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       smooth.start();
       window.removeEventListener("keydown", onKey);
     };
-  }, [active]);
+  }, [index, close, step]);
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {TEAM.map((m, i) => (
-          <Reveal key={m.slug} delay={i * 0.08}>
-            <button
-              onClick={() => setActive(m)}
-              className="group block w-full rounded-[26px] bg-white p-2.5 text-left shadow-[0_24px_60px_-32px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-transform duration-500 ease-out hover:-translate-y-1"
-              aria-label={`About ${m.name}`}
-            >
-              <div className="relative aspect-[4/4.4] overflow-hidden rounded-[19px] bg-cobalt-soft">
-                <div className="absolute inset-0 bg-cobalt opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-                <img
-                  src={m.image}
-                  alt={m.name}
-                  loading="lazy"
-                  className="absolute inset-x-0 bottom-0 mx-auto h-[90%] w-auto object-contain grayscale transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-4">
-                <div>
-                  <p className="text-[19px] font-medium tracking-tight">{m.name}</p>
-                  <p className="mt-0.5 text-[13.5px] text-muted">{m.role}</p>
-                </div>
-                <span className="key key-white grid size-9 shrink-0 place-items-center !rounded-lg text-cobalt">
-                  <Plus className="size-4 transition-transform duration-500 group-hover:rotate-90" strokeWidth={2} />
-                </span>
-              </div>
-            </button>
+          <Reveal key={m.slug} delay={(i % 3) * 0.08}>
+            <MemberCard member={m} i={i} onOpen={() => setIndex(i)} />
+          </Reveal>
+        ))}
+        {Array.from({ length: OPEN_SEATS }, (_, k) => (
+          <Reveal key={k} delay={((TEAM.length + k) % 3) * 0.08}>
+            <OpenSeat n={TEAM.length + k} />
           </Reveal>
         ))}
       </div>
 
-      <AnimatePresence>{active && <Drawer member={active} onClose={() => setActive(null)} />}</AnimatePresence>
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>{index !== null && <MemberModal index={index} onClose={close} onStep={step} />}</AnimatePresence>,
+          document.body,
+        )}
     </>
   );
 }
 
-function Drawer({ member, onClose }: { member: Member; onClose: () => void }) {
+const cardCls =
+  "group relative block w-full rounded-[28px] bg-white p-2.5 text-left shadow-[0_1px_0_rgba(10,26,156,0.05),0_24px_60px_-32px_rgba(10,26,156,0.45)] ring-1 ring-cobalt/[0.07] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_34px_70px_-30px_rgba(10,26,156,0.55)]";
+
+/** A row of pixels that dissolves the photo panel into the white card. */
+function Dither({ className }: { className?: string }) {
+  const cols = 26;
   return (
-    <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label={member.name}>
-      <motion.div className="absolute inset-0 bg-cobalt-deep/50 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-      <motion.aside
+    <svg viewBox={`0 0 ${cols} 3`} preserveAspectRatio="none" className={cn("block h-[14px] w-full", className)} aria-hidden shapeRendering="crispEdges">
+      {Array.from({ length: cols * 3 }, (_, k) => {
+        const x = k % cols;
+        const y = Math.floor(k / cols);
+        const on = y === 2 ? true : y === 1 ? (x + 1) % 2 === 0 : x % 3 === 0;
+        return on ? <rect key={k} x={x} y={y} width={1} height={1} fill="currentColor" /> : null;
+      })}
+    </svg>
+  );
+}
+
+function MemberCard({ member: m, i, onOpen }: { member: Member; i: number; onOpen: () => void }) {
+  const first = m.name.split(" ")[0];
+  return (
+    <button onClick={onOpen} className={cardCls} aria-label={`About ${m.name}`}>
+      <div className="dot-grid relative aspect-[4/4.1] overflow-hidden rounded-[20px] bg-cobalt [--dot:rgba(255,255,255,0.12)]">
+        <div aria-hidden className="absolute -right-16 -top-16 size-56 rounded-full bg-[#3a55ff] opacity-60 blur-[60px] transition-opacity duration-700 group-hover:opacity-90" />
+        {/* First name in big pixel type, behind the portrait */}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-[14%] select-none text-center font-pixel text-[clamp(2.25rem,3.9vw,3.4rem)] font-bold uppercase leading-none text-white/[0.09] transition-transform duration-700 ease-out group-hover:-translate-y-1.5"
+        >
+          {first}
+        </span>
+        <div className="absolute inset-x-4 top-4 flex items-start justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-white/70">
+          <span>IMG—{num(i)}</span>
+          {isCofounder(m) && <span className="bg-white px-2 py-1 font-pixel text-[10px] font-bold tracking-[0.04em] text-cobalt">Co-founder</span>}
+        </div>
+        <img
+          src={m.image}
+          alt={m.name}
+          loading="lazy"
+          className="absolute inset-x-0 bottom-0 mx-auto h-[86%] w-auto object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          style={{ transformOrigin: "50% 100%" }}
+        />
+        <Dither className="absolute inset-x-0 bottom-0 text-white" />
+      </div>
+
+      <div className="flex items-center justify-between gap-3 px-3 pb-2.5 pt-4">
+        <div className="min-w-0">
+          <p className="truncate text-[20px] font-medium tracking-tight">{m.name}</p>
+          <p className="mt-0.5 truncate text-[13.5px] text-muted">{m.role}</p>
+        </div>
+        <span className="key key-white grid size-10 shrink-0 place-items-center !rounded-[10px] text-cobalt">
+          <Plus className="relative size-4 transition-transform duration-500 group-hover:rotate-90" strokeWidth={2.2} />
+        </span>
+      </div>
+    </button>
+  );
+}
+
+/** An empty seat: two more builders are joining the team. */
+function OpenSeat({ n }: { n: number }) {
+  return (
+    <Link to="/careers" className={cardCls}>
+      <div className="dot-grid relative grid aspect-[4/4.1] place-items-center overflow-hidden rounded-[20px] border-2 border-dashed border-cobalt/20 bg-cobalt-soft/60 transition-colors duration-500 group-hover:border-cobalt/40">
+        <span className="absolute left-4 top-4 font-mono text-[11px] uppercase tracking-[0.12em] text-cobalt/60">IMG—{num(n)}</span>
+        <span className="text-cobalt/25 transition-transform duration-700 ease-out group-hover:-translate-y-1">
+          <PixelArt mask={ICONS.person} tile={9} variant="solid" />
+        </span>
+        <span className="absolute bottom-5 font-pixel text-[12px] font-bold uppercase text-cobalt/60">
+          Loading<span className="animate-blink">_</span>
+        </span>
+      </div>
+      <div className="flex items-center justify-between gap-3 px-3 pb-2.5 pt-4">
+        <div>
+          <p className="text-[20px] font-medium tracking-tight">Joining soon</p>
+          <p className="mt-0.5 text-[13.5px] text-muted">The team is growing. Could be you.</p>
+        </div>
+        <span className="key key-white grid size-10 shrink-0 place-items-center !rounded-[10px] text-cobalt">
+          <ArrowRight className="relative size-4" strokeWidth={2.2} />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+/** A keycap hint, e.g. [esc] close. */
+function Kbd({ children, onClick, label }: { children: ReactNode; onClick: () => void; label: string }) {
+  return (
+    <button onClick={onClick} aria-label={label} className="key key-white grid h-9 min-w-9 place-items-center px-2.5 font-mono text-[11.5px] text-ink">
+      <span className="relative flex items-center">{children}</span>
+    </button>
+  );
+}
+
+function MemberModal({ index, onClose, onStep }: { index: number; onClose: () => void; onStep: (d: number) => void }) {
+  const m = TEAM[index];
+  const first = m.name.split(" ")[0];
+
+  return (
+    <div className="fixed inset-0 z-[100] grid place-items-center p-3 md:p-8" role="dialog" aria-modal="true" aria-label={m.name}>
+      <motion.div
+        className="absolute inset-0 bg-cobalt-deep/70 backdrop-blur-md"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.35 }}
+        onClick={onClose}
+      />
+
+      <motion.div
         data-tone="light"
         data-lenis-prevent
-        initial={{ x: "100%" }}
-        animate={{ x: 0 }}
-        exit={{ x: "100%" }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute right-0 top-0 h-full w-full max-w-[540px] overflow-y-auto"
+        initial={{ opacity: 0, y: 30, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 20, scale: 0.98 }}
+        transition={{ duration: 0.55, ease: EASE }}
+        className="relative grid max-h-[calc(100svh-24px)] w-full max-w-[980px] grid-cols-1 overflow-y-auto rounded-[30px] bg-white p-2.5 shadow-[0_40px_120px_-30px_rgba(3,8,69,0.8)] md:max-h-[calc(100svh-64px)] md:grid-cols-[1fr_1.1fr]"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper/90 px-6 py-5 backdrop-blur">
-          <p className="eyebrow">The team</p>
-          <button onClick={onClose} className="key key-blue grid size-10 place-items-center !rounded-full" aria-label="Close" autoFocus>
-            <X className="size-4" />
-          </button>
+        {/* Portrait */}
+        <div className="dot-grid relative aspect-[4/3.6] overflow-hidden rounded-[22px] bg-cobalt [--dot:rgba(255,255,255,0.12)] md:aspect-auto md:min-h-[560px]">
+          <div aria-hidden className="absolute -right-20 -top-20 size-72 rounded-full bg-[#3a55ff] opacity-70 blur-[70px]" />
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={m.slug}
+              className="absolute inset-0"
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              <span aria-hidden className="absolute inset-x-0 top-[12%] select-none text-center font-pixel text-[clamp(3rem,5.6vw,4.75rem)] font-bold uppercase leading-none text-white/[0.1]">
+                {first}
+              </span>
+              <img src={m.image} alt={m.name} className="absolute inset-x-0 bottom-0 mx-auto h-[88%] w-auto object-contain object-bottom" />
+            </motion.div>
+          </AnimatePresence>
+          <div className="absolute inset-x-5 top-5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-white/75">
+            <span>IMG—{num(index)}</span>
+            <span>
+              {num(index)} / {num(TEAM.length - 1)}
+            </span>
+          </div>
+          <Dither className="absolute inset-x-0 bottom-0 text-white" />
         </div>
 
-        <div className="p-6">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] bg-cobalt">
-            <img src={member.image} alt={member.name} className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain" />
+        {/* Details */}
+        <div className="flex flex-col p-5 md:p-9">
+          <div className="flex items-center justify-between gap-3">
+            <p className="eyebrow">The team</p>
+            <button onClick={onClose} className="key key-blue grid size-10 place-items-center !rounded-[10px]" aria-label="Close" autoFocus>
+              <X className="relative size-4" />
+            </button>
           </div>
 
-          <h3 className="mt-8 text-[36px] font-medium leading-none tracking-tight">{member.name}</h3>
-          <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.14em] text-accent">{member.role}</p>
-          <p className="mt-6 text-[17px] leading-relaxed text-muted">{member.bio}</p>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={m.slug}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="flex flex-1 flex-col"
+            >
+              <div className="mt-8 flex flex-wrap items-center gap-2">
+                {isCofounder(m) && <span className="bg-cobalt px-2 py-1 font-pixel text-[10px] font-bold uppercase text-white">Co-founder</span>}
+                <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent">{m.role.replace(/^Co-founder · /, "")}</span>
+              </div>
+              <h3 className="mt-4 text-[clamp(2.25rem,4vw,3rem)] font-medium leading-none tracking-tight">{m.name}</h3>
+              <p className="mt-6 text-[16.5px] leading-relaxed text-muted">{m.bio}</p>
 
-          <p className="eyebrow mb-4 mt-10">Focus</p>
-          <div className="flex flex-wrap gap-2">
-            {member.focus.map((f) => (
-              <span key={f} className="rounded-full bg-white px-4 py-2 text-[14px] shadow-[0_1px_0_rgba(0,0,0,0.04)]">{f}</span>
-            ))}
-          </div>
+              <p className="eyebrow mb-3 mt-8">Focus</p>
+              <div className="flex flex-wrap gap-2">
+                {m.focus.map((f) => (
+                  <span key={f} className="rounded-full bg-cobalt-soft px-3.5 py-1.5 text-[13.5px] text-cobalt">
+                    {f}
+                  </span>
+                ))}
+              </div>
 
-          <p className="eyebrow mb-2 mt-10">Find {member.name.split(" ")[0]} on</p>
-          <div className="border-t border-line">
-            {member.links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border-b border-line py-5 text-[17px]">
-                {l.label}
-                <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.6} />
-              </a>
-            ))}
+              <div className="mt-8 flex flex-wrap gap-2.5">
+                {m.links.map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="key key-white inline-flex h-11 items-center gap-1.5 px-4 text-[14px] font-medium">
+                    <span className="relative">{l.label}</span>
+                    <ArrowUpRight className="relative size-4" />
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Keyboard controls */}
+          <div className="mt-10 flex items-center justify-between gap-3 border-t border-line pt-5">
+            <div className="flex items-center gap-2">
+              <Kbd onClick={() => onStep(-1)} label="Previous member">
+                <ArrowLeft className="size-3.5" />
+              </Kbd>
+              <Kbd onClick={() => onStep(1)} label="Next member">
+                <ArrowRight className="size-3.5" />
+              </Kbd>
+              <span className="ml-1 hidden font-mono text-[11px] uppercase tracking-[0.12em] text-muted sm:inline">Switch</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-muted sm:inline">Close</span>
+              <Kbd onClick={onClose} label="Close">
+                esc
+              </Kbd>
+            </div>
           </div>
         </div>
-      </motion.aside>
+      </motion.div>
     </div>
   );
 }

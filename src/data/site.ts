@@ -22,9 +22,9 @@ export const NAV = [
 ] as const;
 
 export const STATS = [
-  { value: 4, label: "Products shipped" },
-  { value: 2, label: "In-house products we run" },
-  { value: 4, label: "Founders on every project" },
+  { value: 4, label: "Products built & building" },
+  { value: 3, label: "In-house products" },
+  { value: 2, label: "Co-founders on every call" },
   { value: 30, suffix: "min", label: "Free first call" },
 ];
 
@@ -47,6 +47,6 @@ export const FAQ = [
   },
   {
     q: "Why work with a new studio?",
-    a: "Because you get the founders, not a sales team. We're taking on a small number of founding clients, and each one gets our full attention.",
+    a: "Because you work directly with the people building your product, not a sales team. We're taking on a small number of founding clients, and each one gets our full attention.",
   },
 ];

@@ -3,7 +3,7 @@ import { Reveal, Words } from "@/components/ui/motion";
 import { Button, PageHero, Section, SectionHead, Seo } from "@/components/ui/primitives";
 
 const STORY = [
-  { when: "Year 2", what: "Four friends in college start building together as one team." },
+  { when: "Year 2", what: "A few friends in college start building together as one team." },
   { when: "First client", what: "We ship the official website for CSED at VIT." },
   { when: "Unideals", what: "Our campus marketplace idea grows into a real product." },
   { when: "iFlow", what: "We build the workspace we wished we had, and run our own work on it." },
@@ -13,12 +13,12 @@ const STORY = [
 export default function Team() {
   return (
     <>
-      <Seo title="Team" description="Meet the founders of Imaginum: Sarthak Krishak, Kamal Sinha, Anurag Adarsh and Utkarsh Raj." />
+      <Seo title="Team" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh and Utkarsh Raj." />
       <PageHero
         label="Team"
         icon="people"
         title="The *people* behind it."
-        intro="Four founders who started building together in college and never stopped. Small team, full ownership, from the first call to the last deploy."
+        intro="A small team that started building together in college and never stopped. Two co-founders, a core team, and two more builders joining soon."
       />
 
       <Section tone="light" lift>

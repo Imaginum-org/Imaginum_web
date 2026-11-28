@@ -30,7 +30,9 @@ export function Success({ title, body, onReset }: { title: string; body: string;
       </motion.span>
       <h3 className="mt-8 text-[30px] font-medium tracking-tight">{title}</h3>
       <p className="mx-auto mt-3 max-w-sm text-[16px] leading-relaxed text-muted">{body}</p>
-      <button onClick={onReset} className="mt-8 text-[15px] underline underline-offset-4">Send another</button>
+      <button onClick={onReset} className="key key-ghost mt-8 inline-flex h-11 items-center px-4 text-[14.5px] font-medium">
+        <span className="relative">Send another</span>
+      </button>
     </motion.div>
   );
 }

@@ -81,15 +81,15 @@ export default function BookCall() {
               key={d.toISOString()}
               onClick={() => setDay(d)}
               className={cn(
-                "flex w-[68px] shrink-0 flex-col items-center rounded-2xl border py-3 transition-all duration-300",
-                active ? "border-cobalt bg-cobalt text-white shadow-[0_10px_30px_-10px_rgba(10,26,156,0.7)]" : "border-line bg-white hover:-translate-y-0.5 hover:border-cobalt/40",
+                "key my-1 flex w-[68px] shrink-0 flex-col items-center !rounded-2xl py-3",
+                active ? "key-blue" : "key-white",
               )}
             >
-              <span className={cn("font-mono text-[10px] uppercase tracking-wider", active ? "text-white/70" : "text-muted")}>
+              <span className={cn("relative font-mono text-[10px] uppercase tracking-wider", active ? "text-white/70" : "text-muted")}>
                 {d.toLocaleDateString("en-IN", { weekday: "short" })}
               </span>
-              <span className="mt-1 text-[22px] font-medium leading-none">{d.getDate()}</span>
-              <span className={cn("mt-1 text-[11px]", active ? "text-white/70" : "text-muted")}>{d.toLocaleDateString("en-IN", { month: "short" })}</span>
+              <span className="relative mt-1 text-[22px] font-medium leading-none">{d.getDate()}</span>
+              <span className={cn("relative mt-1 text-[11px]", active ? "text-white/70" : "text-muted")}>{d.toLocaleDateString("en-IN", { month: "short" })}</span>
             </button>
           );
         })}
@@ -104,8 +104,8 @@ export default function BookCall() {
             disabled={!day}
             onClick={() => setSlot(s)}
             className={cn(
-              "rounded-xl border px-4 py-2.5 text-[14px] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40",
-              slot === s ? "border-cobalt bg-cobalt text-white" : "border-line bg-white hover:border-cobalt/40",
+              "key px-4 py-2.5 text-[14px] disabled:cursor-not-allowed disabled:opacity-40",
+              slot === s ? "key-blue" : "key-white",
             )}
           >
             {s}
@@ -117,15 +117,15 @@ export default function BookCall() {
         {ready && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden pt-4">
             <Step n="3" title="Your details" />
-            <div className="mb-5 grid grid-cols-2 gap-2 rounded-xl bg-white p-1.5">
+            <div className="mb-6 grid grid-cols-2 gap-2.5">
               {(["Google Meet", "Phone call"] as const).map((m) => (
                 <button
                   type="button"
                   key={m}
                   onClick={() => setMode(m)}
-                  className={cn("flex items-center justify-center gap-2 rounded-lg py-2.5 text-[14px] transition-colors", mode === m ? "bg-cobalt text-white" : "text-muted hover:text-fg")}
+                  className={cn("key flex items-center justify-center gap-2 py-2.5 text-[14px]", mode === m ? "key-blue" : "key-white")}
                 >
-                  {m === "Google Meet" ? <Video className="size-4" /> : <Phone className="size-4" />} {m}
+                  {m === "Google Meet" ? <Video className="relative size-4" /> : <Phone className="relative size-4" />} <span className="relative">{m}</span>
                 </button>
               ))}
             </div>

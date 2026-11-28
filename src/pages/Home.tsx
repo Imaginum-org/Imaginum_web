@@ -41,7 +41,7 @@ export default function Home() {
           </div>
           <div>
             <Words
-              text="We're four founders who started building in our second year of college. Today we take products from *idea* to launch for founders and teams, and run our own."
+              text="We're a small team that started building together in our second year of college. Today we take products from *idea* to launch for founders and teams, and run our own."
               className="text-[clamp(1.9rem,3.8vw,3.4rem)] font-normal leading-[1.12] tracking-[-0.02em]"
             />
             <div className="mt-16 grid grid-cols-2 border-t border-line md:grid-cols-4">
@@ -123,8 +123,8 @@ export default function Home() {
         <SectionHead
           index="05"
           label="The team"
-          title="*Four* founders, one studio."
-          intro="Tap a card to meet us. On every project, you work with us directly."
+          title="Small team, *full* ownership."
+          intro="Two co-founders, a core team, and two more builders on the way. Tap a card to meet us."
           action={<ArrowLink to="/team">Meet the team</ArrowLink>}
         />
         <TeamGrid />

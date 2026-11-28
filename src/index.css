@@ -87,88 +87,110 @@ html.lenis, html.lenis body { height: auto; }
 
 @layer components {
   /*
-   * Keyboard keycaps. The bottom "edge" is a hard shadow; pressing the key
-   * slides it down onto that edge.
+   * Keyboard keycaps. Each key has a base (its sides), a sculpted top face
+   * (::before) and a skirt underneath (hard shadow). Pressing slides the cap
+   * down onto the skirt, like a real switch.
    */
   .key {
-    --edge: #b6bfe6;
+    --edge: #b3bde9;
     --edge-h: 3px;
+    --ring: rgba(10, 26, 156, 0.16);
+    --face: linear-gradient(180deg, #ffffff 0%, #f2f4ff 100%);
+    --face-hi: rgba(255, 255, 255, 0.9);
+    --drop: rgba(6, 16, 110, 0.32);
     position: relative;
+    isolation: isolate;
     border-radius: 12px;
+    background: #e2e7fb;
     transform: translateY(0);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 var(--edge-h) 0 var(--edge),
-      0 calc(var(--edge-h) + 4px) 10px -6px rgba(6, 16, 110, 0.35);
-    /* Fast travel down, slightly slower spring back, like a real switch */
+      0 0 0 1px var(--ring),
+      0 var(--edge-h) 0 0 var(--edge),
+      0 var(--edge-h) 0 1px var(--ring),
+      0 calc(var(--edge-h) + 6px) 14px -8px var(--drop);
     transition:
-      transform 0.12s cubic-bezier(0.3, 1.4, 0.5, 1),
-      box-shadow 0.12s ease,
-      filter 0.2s ease;
+      transform 0.11s cubic-bezier(0.3, 1.5, 0.5, 1),
+      box-shadow 0.11s ease;
   }
-  .key:hover {
-    filter: brightness(1.04);
+  /* The top face: inset from the sides, deeper at the bottom like a sculpted cap */
+  .key::before {
+    content: "";
+    position: absolute;
+    inset: 1px 2px 3px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--face);
+    box-shadow: inset 0 1px 0 var(--face-hi);
+    pointer-events: none;
+    transition: filter 0.2s ease;
+  }
+  .key:hover::before {
+    filter: brightness(1.05);
   }
   .key:active,
   .key[data-pressed="true"] {
-    transform: translateY(var(--edge-h));
+    transform: translateY(calc(var(--edge-h) - 1px));
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 2px 4px rgba(6, 16, 110, 0.18),
-      0 0 0 var(--edge);
-    transition-duration: 0.05s;
+      0 0 0 1px var(--ring),
+      0 1px 0 0 var(--edge),
+      0 1px 0 1px var(--ring),
+      0 2px 6px -3px var(--drop);
+    transition-duration: 0.04s;
   }
   .key-white {
-    --edge: #b6bfe6;
-    background: linear-gradient(180deg, #ffffff 0%, #eef1ff 100%);
     color: #0b1446;
   }
   .key-blue {
-    --edge: #050c58;
-    background: linear-gradient(180deg, #3047e0 0%, #0a1a9c 100%);
+    --edge: #040a52;
+    --ring: rgba(3, 8, 69, 0.55);
+    --face: linear-gradient(180deg, #3e58f2 0%, #1a30c9 100%);
+    --face-hi: rgba(255, 255, 255, 0.28);
+    --drop: rgba(3, 8, 69, 0.5);
+    background: #0f20a8;
     color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.25),
-      0 var(--edge-h) 0 var(--edge),
-      0 calc(var(--edge-h) + 4px) 10px -6px rgba(6, 16, 110, 0.5);
   }
   .key-navy {
-    --edge: #030845;
-    background: linear-gradient(180deg, #1a2a8a 0%, #0b1660 100%);
+    --edge: #020637;
+    --ring: rgba(2, 6, 55, 0.6);
+    --face: linear-gradient(180deg, #24379e 0%, #121f78 100%);
+    --face-hi: rgba(255, 255, 255, 0.18);
+    --drop: rgba(2, 6, 55, 0.55);
+    background: #0b1660;
     color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 var(--edge-h) 0 var(--edge),
-      0 calc(var(--edge-h) + 4px) 10px -6px rgba(3, 8, 69, 0.5);
+  }
+  /* Glass / ghost: translucent caps for blue sections, white caps on light ones. */
+  .key-glass,
+  .key-ghost {
+    --edge: rgba(255, 255, 255, 0.2);
+    --ring: rgba(255, 255, 255, 0.24);
+    --face: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+    --face-hi: rgba(255, 255, 255, 0.22);
+    --drop: rgba(3, 8, 69, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
   }
   .key-glass {
-    --edge: rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
     backdrop-filter: blur(6px);
-    box-shadow: 0 var(--edge-h) 0 var(--edge);
   }
-  /* Ghost key: glass on blue sections, outlined white on light ones. */
-  .key-ghost {
-    --edge: rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 var(--edge-h) 0 var(--edge);
-  }
-  [data-tone="light"] .key-ghost {
-    --edge: rgba(11, 20, 70, 0.16);
-    background: #fff;
-    color: #0b1446;
-    border-color: rgba(11, 20, 70, 0.12);
-  }
+  [data-tone="light"] .key-ghost,
   .key-outline {
-    --edge: rgba(11, 20, 70, 0.16);
-    background: #fff;
+    --edge: #c9d0ee;
+    --ring: rgba(11, 20, 70, 0.13);
+    --face: linear-gradient(180deg, #ffffff 0%, #f6f7ff 100%);
+    --face-hi: #ffffff;
+    --drop: rgba(6, 16, 110, 0.2);
+    background: #edf0fd;
     color: #0b1446;
-    border: 1px solid rgba(11, 20, 70, 0.12);
-    box-shadow: 0 var(--edge-h) 0 var(--edge);
+  }
+  /* Tiny corner legend, like the symbol printed on a real key */
+  .key-legend {
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    line-height: 1;
+    opacity: 0.5;
   }
 }
 

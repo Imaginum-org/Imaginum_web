@@ -1,7 +1,5 @@
-import { Link } from "react-router-dom";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { TEAM } from "@/data/team";
 import { EASE } from "./ui/motion";
 import { ArrowLink, Button } from "./ui/primitives";
 
@@ -17,14 +15,8 @@ export default function Hero() {
       <div aria-hidden className="pointer-events-none absolute -right-40 top-10 size-[620px] rounded-full bg-[#3a55ff] opacity-40 blur-[140px]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/4 size-[520px] rounded-full bg-[#6f86ff] opacity-25 blur-[140px]" />
 
-      {/* Hairline panel with the rounded corner, from the design */}
-      <motion.div
-        aria-hidden
-        initial={{ clipPath: "inset(0 100% 100% 0)" }}
-        animate={{ clipPath: "inset(0 0% 0% 0)" }}
-        transition={{ duration: 1.4, ease: EASE, delay: 0.1 }}
-        className="pointer-events-none absolute left-0 top-0 hidden h-[54%] w-[51%] rounded-br-[110px] border-b border-r border-white/20 md:block"
-      />
+      {/* Hairline with the rounded corner: draws itself in from the left on load */}
+      <HeroLine />
 
       {/* IMAGINUM, vertical, half past the right edge */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden items-center md:flex">
@@ -49,12 +41,11 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
             className="flex flex-col justify-center md:h-[54svh] md:pt-24"
           >
-            <FoundersPill />
             <p className="max-w-[360px] text-[17px] leading-[1.45] text-white/95">
               We're a product studio that takes ideas from first call to launched product, and we prove it by running our own, like Unideals and iFlow.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Button to="/contact" variant="light" size="lg" arrow>Start a project</Button>
+              <Button to="/contact" variant="light" size="lg" arrow legend="↵">Start a project</Button>
               <ArrowLink to="/work">See our work</ArrowLink>
             </div>
           </motion.div>
@@ -88,31 +79,52 @@ export default function Hero() {
   );
 }
 
-/** Availability pill: the four founders, status, and a link to book. */
-function FoundersPill() {
+/**
+ * The hairline from the design: it starts at the left edge, runs right,
+ * turns through the rounded corner and climbs to the top, drawn like a pen.
+ */
+function HeroLine() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setBox({ w: el.offsetWidth, h: el.offsetHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const r = 110;
+  const d = box ? `M 0 ${box.h - 0.5} H ${box.w - r - 0.5} A ${r} ${r} 0 0 0 ${box.w - 0.5} ${box.h - r - 0.5} V 0` : "";
+
   return (
-    <Link
-      to="/contact#book"
-      className="group mb-7 inline-flex w-fit items-center gap-3 rounded-full border border-white/20 bg-white/[0.08] py-1.5 pl-1.5 pr-2 shadow-[0_8px_30px_-12px_rgba(3,8,69,0.6)] backdrop-blur-md transition-colors duration-300 hover:bg-white/[0.14]"
-    >
-      <span className="flex -space-x-2">
-        {TEAM.map((m) => (
-          <span key={m.slug} className="block size-7 overflow-hidden rounded-full bg-cobalt-soft ring-2 ring-cobalt">
-            <img src={m.image} alt="" className="h-full w-full origin-[50%_28%] scale-[2.1] object-cover object-top" />
-          </span>
-        ))}
-      </span>
-      <span className="flex items-center gap-2 text-[13px]">
-        <span className="relative flex size-1.5">
-          <span className="absolute inset-0 animate-ping rounded-full bg-emerald-300" />
-          <span className="relative size-1.5 rounded-full bg-emerald-300" />
-        </span>
-        <span className="font-medium text-white">Founding client slots open</span>
-        <span className="hidden text-white/60 sm:inline">· work with the founders</span>
-      </span>
-      <span className="grid size-6 place-items-center rounded-full bg-white text-cobalt transition-transform duration-300 group-hover:translate-x-0.5">
-        <ArrowRight className="size-3.5" />
-      </span>
-    </Link>
+    <div ref={ref} aria-hidden className="pointer-events-none absolute left-0 top-0 hidden h-[54%] w-[51%] md:block">
+      {box && (
+        <svg width={box.w} height={box.h} className="absolute inset-0 overflow-visible">
+          <motion.path
+            d={d}
+            fill="none"
+            stroke="rgba(255,255,255,0.22)"
+            strokeWidth={1}
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 2, ease: [0.65, 0, 0.35, 1], delay: 0.25 }}
+          />
+        </svg>
+      )}
+      {/* A pixel "pen tip" rides the line while it draws, then fades */}
+      {box && (
+        <motion.span
+          className="absolute left-0 top-0 block size-[6px] bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)]"
+          style={{ offsetPath: `path("${d}")`, offsetRotate: "0deg" } as CSSProperties}
+          initial={{ offsetDistance: "0%", opacity: 1 }}
+          animate={{ offsetDistance: "100%", opacity: [1, 1, 0] }}
+          transition={{ duration: 2, ease: [0.65, 0, 0.35, 1], delay: 0.25, opacity: { duration: 2.5, delay: 0.25, times: [0, 0.8, 1] } }}
+        />
+      )}
+    </div>
   );
 }

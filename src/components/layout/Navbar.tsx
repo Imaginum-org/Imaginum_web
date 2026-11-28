@@ -9,14 +9,18 @@ import { IM_MASK, PixelArt } from "../Pixel";
 
 /** The pixelated iM mark, drawn in currentColor. */
 export function LogoMark({ className }: { className?: string }) {
-  return <PixelArt mask={IM_MASK} tile={1.6} variant="solid" className={cn("h-7 w-auto", className)} />;
+  return <PixelArt mask={IM_MASK} tile={1.25} variant="solid" className={cn("h-[23px] w-auto", className)} />;
 }
 
-/** Floating, centered navigation bar that adapts to the section beneath it. */
+/**
+ * Floating navigation bar, exactly as wide as the page content. It adapts to
+ * the section beneath it and tucks away once the footer comes into view.
+ */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [tone, setTone] = useState<Tone>("cobalt");
   const [hovered, setHovered] = useState<string | null>(null);
+  const [tucked, setTucked] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
@@ -37,6 +41,15 @@ export default function Navbar() {
     };
   }, [pathname]);
 
+  // Slide the bar up and away while the footer is on screen
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setTucked(e.isIntersecting), { rootMargin: "0px 0px -35% 0px" });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     if (open) smooth.stop();
     else smooth.start();
@@ -45,19 +58,22 @@ export default function Navbar() {
   const light = tone === "light" && !open;
 
   return (
-    <header data-nav className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:pt-4">
-      <motion.div
-        initial={{ y: -30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    <motion.header
+      data-nav
+      className="container-x pointer-events-none fixed inset-x-0 top-0 z-50 pt-3 md:pt-4"
+      initial={{ y: -30, opacity: 0 }}
+      animate={tucked && !open ? { y: "-130%", opacity: 0 } : { y: 0, opacity: 1 }}
+      transition={{ duration: tucked ? 0.5 : 0.8, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div
         className={cn(
-          "pointer-events-auto mx-auto flex h-[60px] max-w-[1080px] items-center justify-between gap-4 rounded-2xl border pl-4 pr-2 backdrop-blur-xl transition-colors duration-500",
+          "pointer-events-auto grid h-[60px] grid-cols-[1fr_auto] items-center gap-4 rounded-2xl border pl-4 pr-2 backdrop-blur-xl transition-colors duration-500 lg:grid-cols-[1fr_auto_1fr]",
           light
             ? "border-cobalt/10 bg-white/85 text-ink shadow-[0_10px_40px_-18px_rgba(10,26,156,0.35)]"
             : "border-white/15 bg-cobalt-deep/55 text-white shadow-[0_10px_40px_-18px_rgba(3,8,69,0.7)]",
         )}
       >
-        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Imaginum home">
+        <Link to="/" className="flex w-fit shrink-0 items-center gap-2.5" aria-label="Imaginum home">
           <LogoMark className={light ? "text-cobalt" : "text-white"} />
           <span className="text-[19px] tracking-tight">Imaginum</span>
         </Link>
@@ -98,12 +114,12 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <Button variant={light ? "primary" : "light"} to="/contact" className="h-10">Start a project</Button>
+        <div className="hidden justify-self-end lg:block">
+          <Button variant={light ? "primary" : "light"} to="/contact" className="h-10" legend="↵">Start a project</Button>
         </div>
 
         <button
-          className={cn("key relative grid size-10 place-items-center lg:hidden", light ? "key-blue" : "key-white")}
+          className={cn("key relative grid size-10 place-items-center justify-self-end lg:hidden", light ? "key-blue" : "key-white")}
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -111,7 +127,7 @@ export default function Navbar() {
           <span className={cn("absolute h-[1.5px] w-4 bg-current transition-transform duration-300", open ? "rotate-45" : "-translate-y-[4px]")} />
           <span className={cn("absolute h-[1.5px] w-4 bg-current transition-transform duration-300", open ? "-rotate-45" : "translate-y-[4px]")} />
         </button>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {open && (
@@ -121,7 +137,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="dot-grid pointer-events-auto mx-auto mt-2 max-w-[1080px] overflow-hidden rounded-2xl border border-white/15 shadow-2xl lg:hidden"
+            className="dot-grid pointer-events-auto mt-2 overflow-hidden rounded-2xl border border-white/15 shadow-2xl lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col p-3">
               {NAV.map((item, i) => (
@@ -141,6 +157,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

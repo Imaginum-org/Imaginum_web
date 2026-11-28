@@ -63,9 +63,9 @@ export default function Careers() {
               <button
                 key={t}
                 onClick={() => setFilter(t)}
-                className={cn("rounded-full px-4 py-2 text-[14px] transition-colors", filter === t ? "bg-white text-ink" : "border border-line text-white/75 hover:text-white")}
+                className={cn("key h-10 px-4 text-[14px]", filter === t ? "key-white" : "key-ghost")}
               >
-                {t}
+                <span className="relative">{t}</span>
               </button>
             ))}
           </div>

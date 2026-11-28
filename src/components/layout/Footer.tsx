@@ -50,7 +50,10 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="container-x flex flex-col justify-between gap-3 py-6 font-mono text-[12px] text-muted sm:flex-row sm:items-center">
           <span>© {new Date().getFullYear()} Imaginum. All rights reserved.</span>
-          <button onClick={() => smooth.to(0)} className="text-left transition-colors hover:text-white">Back to top ↑</button>
+          <button onClick={() => smooth.to(0)} className="key key-ghost inline-flex h-9 w-fit items-center gap-2 px-3 text-[12px] text-white">
+            <span className="relative">Back to top</span>
+            <span className="relative">↑</span>
+          </button>
         </div>
       </div>
     </footer>

@@ -15,7 +15,7 @@ export default function Contact() {
   const preset = params.get("service") ?? "";
 
   const direct = [
-    { icon: Mail, label: "Email a founder", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: Mail, label: "Email us", value: SITE.email, href: `mailto:${SITE.email}` },
     ...(SITE.whatsapp ? [{ icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: `https://wa.me/${SITE.whatsapp}` }] : []),
     ...(SITE.calendarUrl ? [{ icon: CalendarDays, label: "Live calendar", value: "Pick any open slot", href: SITE.calendarUrl }] : []),
     ...SITE.socials.slice(0, 2).map((s) => ({ icon: ArrowUpRight, label: s.label, value: s.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: s.href })),
@@ -23,12 +23,12 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contact" description="Book a free 30-minute call with the Imaginum founders, or send a project brief. We reply within 24 hours." />
+      <Seo title="Contact" description="Book a free 30-minute call with the Imaginum team, or send a project brief. We reply within 24 hours." />
       <PageHero
         label="Contact"
         icon="chat"
         title="Let's *talk.*"
-        intro="We're taking on our first founding clients, so you'll talk to a founder, not a sales team. Book a call, or send a brief if you prefer writing."
+        intro="We're taking on our first founding clients, so you'll talk to the people who build, not a sales team. Book a call, or send a brief if you prefer writing."
       />
 
       {/* Book a call */}
@@ -40,7 +40,7 @@ export default function Contact() {
             <Reveal delay={0.15}>
               <ul className="mt-10 space-y-5">
                 {[
-                  "Talk directly with a founder about your idea",
+                  "Talk directly with the team about your idea",
                   "Get honest advice on scope, timeline and budget",
                   "Leave with clear next steps, whether or not we work together",
                 ].map((t, i) => (
@@ -86,7 +86,7 @@ export default function Contact() {
                 subject={(d) => `New project brief: ${d.name}${d.company ? ` (${d.company})` : ""}`}
                 submitLabel="Send brief"
                 successTitle="Brief received"
-                successBody="Thanks for reaching out. A founder will read it and get back to you within 24 hours."
+                successBody="Thanks for reaching out. The team will read it and get back to you within 24 hours."
               >
                 <Field label="Your name"><input name="name" required autoComplete="name" className="field" /></Field>
                 <Field label="Email"><input name="email" type="email" required autoComplete="email" className="field" /></Field>
