@@ -7,9 +7,11 @@ export const SITE = {
     "Imaginum is a product studio from India. We design, build and launch MVPs, AI-powered products, web platforms and mobile apps for founders and teams, and run our own, like Unideals and iFlow.",
   email: "imaginum.org@gmail.com",
   /** Optional: a Cal.com / Calendly / Google appointment link. Shown on Contact when set. */
-  calendarUrl: "",
+  calendarUrl: "" as string,
+  /** Optional: phone number for "Call us" buttons, with country code (e.g. "+91 98765 43210"). Shown when set. */
+  phone: "" as string,
   /** Optional: WhatsApp number with country code, digits only (e.g. "919876543210"). Shown when set. */
-  whatsapp: "",
+  whatsapp: "" as string,
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/imaginumorgg/" },
     { label: "Instagram", href: "https://www.instagram.com/ima.ginum/" },

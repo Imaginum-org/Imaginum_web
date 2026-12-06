@@ -1,11 +1,12 @@
 import { useSearchParams } from "react-router-dom";
-import { ArrowUpRight, CalendarDays, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Mail, MessageCircle, Phone } from "lucide-react";
 import BookCall from "@/components/BookCall";
 import { Reveal, Words } from "@/components/ui/motion";
 import { Field, SmartForm } from "@/components/ui/form";
 import { PageHero, Section, Seo } from "@/components/ui/primitives";
 import { SITE } from "@/data/site";
 import { breadcrumbs, graph } from "@/lib/seo";
+import { telUrl } from "@/lib/forms";
 import { SERVICES } from "@/data/services";
 
 const BUDGETS = ["Under ₹50k", "₹50k – ₹2L", "₹2L – ₹5L", "₹5L+", "Not sure yet"];
@@ -17,6 +18,7 @@ export default function Contact() {
 
   const direct = [
     { icon: Mail, label: "Email us", value: SITE.email, href: `mailto:${SITE.email}` },
+    ...(SITE.phone ? [{ icon: Phone, label: "Call us", value: SITE.phone, href: telUrl() }] : []),
     ...(SITE.whatsapp ? [{ icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: `https://wa.me/${SITE.whatsapp}` }] : []),
     ...(SITE.calendarUrl ? [{ icon: CalendarDays, label: "Live calendar", value: "Pick any open slot", href: SITE.calendarUrl }] : []),
     ...SITE.socials.slice(0, 2).map((s) => ({ icon: ArrowUpRight, label: s.label, value: s.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: s.href })),

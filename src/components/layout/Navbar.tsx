@@ -70,14 +70,33 @@ export default function Navbar() {
     };
   }, [pathname]);
 
-  // Slide the bar up and away while the footer is on screen
+  // Slide the bar up and away once the footer fills the lower part of the
+  // screen. Read straight from the footer's position (at most once a frame)
+  // rather than an IntersectionObserver: during a page change the footer
+  // briefly jumps or hides while the new page loads, and an observer could
+  // be left reporting "visible", keeping the bar hidden on a fresh page.
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    const io = new IntersectionObserver(([e]) => setTucked(e.isIntersecting), { rootMargin: "0px 0px -35% 0px" });
-    io.observe(footer);
-    return () => io.disconnect();
-  }, []);
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const footer = document.querySelector("footer");
+      if (!footer || footer.offsetHeight === 0) return setTucked(false);
+      setTucked(footer.getBoundingClientRect().top < window.innerHeight * 0.65);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    // Re-check as the new page renders and the scroll resets
+    const timers = [0, 150, 500, 1200].map((ms) => window.setTimeout(queue, ms));
+    return () => {
+      cancelAnimationFrame(frame);
+      timers.forEach(clearTimeout);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (open) smooth.stop();

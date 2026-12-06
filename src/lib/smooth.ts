@@ -15,7 +15,8 @@ export function startSmoothScroll() {
 
 export const smooth = {
   to(target: number | string | HTMLElement, immediate = false) {
-    if (lenis) lenis.scrollTo(target, { immediate, offset: typeof target === "number" ? 0 : -88 });
+    // force: route changes must scroll even while Lenis is paused (e.g. the mobile menu was open)
+    if (lenis) lenis.scrollTo(target, { immediate, force: true, offset: typeof target === "number" ? 0 : -88 });
     else if (typeof target === "number") window.scrollTo(0, target);
     else (typeof target === "string" ? document.querySelector(target) : target)?.scrollIntoView();
   },

@@ -1,10 +1,10 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Phone, Video } from "lucide-react";
-import { submitForm, formToObject } from "@/lib/forms";
+import { submitForm, formToObject, telUrl, type Draft } from "@/lib/forms";
 import { SITE } from "@/data/site";
 import { cn } from "@/lib/utils";
-import { EMAILED_BODY, Field, Success, type SendState } from "./ui/form";
+import { Field, SendDraft, Success, type SendState } from "./ui/form";
 import { Button } from "./ui/primitives";
 
 const SLOTS = ["11:00 AM", "1:00 PM", "4:00 PM", "6:00 PM", "8:00 PM"];
@@ -31,7 +31,7 @@ export default function BookCall() {
   const [slot, setSlot] = useState<string | null>(null);
   const [mode, setMode] = useState<"Google Meet" | "Phone call">("Google Meet");
   const [state, setState] = useState<SendState>("idle");
-  const [error, setError] = useState("");
+  const [draft, setDraft] = useState<{ draft: Draft; note?: string } | null>(null);
   const [email, setEmail] = useState("");
 
   const ready = day && slot;
@@ -41,26 +41,26 @@ export default function BookCall() {
     e.preventDefault();
     if (!day || !slot) return;
     setState("sending");
-    setError("");
     const data: Record<string, string> = { ...formToObject(e.currentTarget), date: dayLabel(day), time: `${slot} IST`, format: mode };
     setEmail(data.email);
     const res = await submitForm(`Call request: ${data.date}, ${data.time} (${mode}) with ${data.name}`, data, "call_request");
-    if (res.ok) setState(res.via === "api" ? "sent" : "emailed");
+    if (res.ok && res.via === "api") setState("sent");
     else {
-      setState("idle");
-      setError(res.error);
+      setDraft({
+        draft: res.draft,
+        note: res.ok
+          ? `Your request for ${data.date} at ${data.time} is written up. Send it and we'll confirm with a ${mode === "Google Meet" ? "Google Meet invite" : "call"}, usually within a few hours.`
+          : "Our form didn't go through just now, so send your request directly. Everything is already filled in.",
+      });
+      setState("draft");
     }
   }
 
-  if (state === "sent" || state === "emailed") {
+  if (state === "sent") {
     return (
       <Success
-        title={state === "sent" ? "Call requested" : "Almost there"}
-        body={
-          state === "sent"
-            ? `We'll confirm ${dayLabel(day!)} at ${slot} IST with a ${mode === "Google Meet" ? "Google Meet invite" : "call"} to ${email}, usually within a few hours.`
-            : EMAILED_BODY
-        }
+        title="Call requested"
+        body={`We'll confirm ${dayLabel(day!)} at ${slot} IST with a ${mode === "Google Meet" ? "Google Meet invite" : "call"} to ${email}, usually within a few hours.`}
         onReset={() => {
           setState("idle");
           setSlot(null);
@@ -70,7 +70,10 @@ export default function BookCall() {
   }
 
   return (
-    <form onSubmit={onSubmit}>
+    <>
+    {state === "draft" && draft && <SendDraft draft={draft.draft} note={draft.note} event="call_request" onBack={() => setState("idle")} />}
+    {/* Stays mounted while choosing how to send, so "Edit details" keeps the picks */}
+    <form onSubmit={onSubmit} className={state === "draft" ? "hidden" : undefined}>
       <Step n="1" title="Pick a day" />
       <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2" data-lenis-prevent>
         {days.map((d) => {
@@ -149,13 +152,25 @@ export default function BookCall() {
             <Button type="submit" variant="primary" size="lg" className="mt-6 w-full" disabled={state === "sending"} arrow={state !== "sending"}>
               {state === "sending" ? <Loader2 className="size-4 animate-spin" /> : `Request ${dayLabel(day!)}, ${slot}`}
             </Button>
-            {error && <p className="mt-3 text-[14px] text-red-500" role="alert">{error}. Please email {SITE.email}.</p>}
           </motion.div>
         )}
       </AnimatePresence>
 
-      {!ready && <p className="mt-6 text-[13px] text-muted">Can't find a time that works? Email {SITE.email} and we'll make one.</p>}
+      {!ready && (
+        <p className="mt-6 text-[13px] text-muted">
+          Can't find a time that works? Email{" "}
+          <a href={`mailto:${SITE.email}`} className="text-fg underline decoration-dotted underline-offset-4 hover:decoration-solid">{SITE.email}</a>
+          {SITE.phone ? (
+            <>
+              {" "}or call{" "}
+              <a href={telUrl()} className="text-fg underline decoration-dotted underline-offset-4 hover:decoration-solid">{SITE.phone}</a>
+            </>
+          ) : null}{" "}
+          and we'll make one.
+        </p>
+      )}
     </form>
+    </>
   );
 }
 
