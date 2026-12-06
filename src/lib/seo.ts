@@ -69,7 +69,7 @@ export const projectSchema = (p: Project) => ({
   description: `${p.tagline} ${p.summary}`,
   url: abs(`/work/${p.slug}`),
   ...(p.url && p.status === "Live" && { sameAs: p.url }),
-  ...(p.kind !== "Client work" && { applicationCategory: "WebApplication", operatingSystem: "Web" }),
+  ...(p.kind !== "Client work" && { applicationCategory: p.platform ? "DesktopApplication" : "WebApplication", operatingSystem: p.platform ?? "Web" }),
   creator: { "@id": ORG_ID },
 });
 

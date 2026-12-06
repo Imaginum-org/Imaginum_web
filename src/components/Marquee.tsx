@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 import { ICONS, PixelArt } from "./Pixel";
+import { SNOWFLAKE, useFestive } from "./Festive";
 
 /** What we build, in the hero's type language: sans and pixel, alternating. */
 const WORDS = ["MVPs", "AI products", "Web platforms", "Mobile apps", "Internal tools", "Launch websites"];
@@ -10,6 +11,8 @@ const WORDS = ["MVPs", "AI products", "Web platforms", "Mobile apps", "Internal 
  * scrolling slowly, separated by the pixel sparkle from Services.
  */
 export default function Marquee() {
+  // December: snowflakes instead of sparkles between the words
+  const festive = useFestive();
   const row = (
     <div className="flex shrink-0 items-center">
       {WORDS.map((w, i) => (
@@ -24,8 +27,8 @@ export default function Marquee() {
           >
             {w}
           </span>
-          <span className="shrink-0 text-cobalt/25">
-            <PixelArt mask={ICONS.sparkle} tile={2.4} variant="solid" />
+          <span className={cn("shrink-0", festive ? "text-cobalt/35" : "text-cobalt/25")}>
+            <PixelArt mask={festive ? SNOWFLAKE : ICONS.sparkle} tile={festive ? 4 : 2.4} variant="solid" />
           </span>
         </Fragment>
       ))}

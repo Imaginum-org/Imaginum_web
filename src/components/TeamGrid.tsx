@@ -130,23 +130,35 @@ function Portrait({ member: m, className, eager }: { member: Member; className?:
 /** The last card: the team is growing, and the next seat could be yours. */
 function OpenSeat({ n }: { n: number }) {
   return (
-    <Link to="/careers" className={cardCls}>
-      <div className="dot-grid relative grid aspect-[4/4.1] place-items-center overflow-hidden rounded-[20px] border-2 border-dashed border-cobalt/20 bg-cobalt-soft/60 transition-colors duration-500 group-hover:border-cobalt/40">
-        <span className="absolute left-4 top-4 font-mono text-[11px] uppercase tracking-[0.12em] text-cobalt/60">IMG—{num(n)}</span>
-        <span className="text-cobalt/25 transition-colors duration-500 group-hover:text-cobalt/40">
-          <PixelArt mask={ICONS.person} tile={9} variant="solid" />
+    <Link to="/careers" className={cardCls} aria-label="This could be you: see open roles">
+      {/* Same panel as a member card, with an empty seat waiting to be filled */}
+      <div className="dot-grid relative aspect-[4/4.1] overflow-hidden rounded-[20px] bg-cobalt dot-grid-white">
+        <div aria-hidden className="absolute -right-24 -top-24 size-80 bg-[radial-gradient(closest-side,rgba(58,85,255,0.7),transparent)] opacity-80 transition-opacity duration-700 group-hover:opacity-100" />
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-[14%] select-none text-center font-pixel text-[clamp(1.75rem,2.35vw,2.2rem)] font-bold uppercase leading-none text-transparent [background-clip:text] [-webkit-background-clip:text] bg-[linear-gradient(100deg,rgba(255,255,255,0.2)_35%,rgba(255,255,255,0.65)_50%,rgba(255,255,255,0.1)_65%)] bg-[length:300%_100%] bg-[position:100%_0] transition-[background-position,letter-spacing] duration-[1100ms] ease-out group-hover:bg-[position:0%_0] group-hover:tracking-[0.06em]"
+        >
+          You?
         </span>
-        <span className="absolute bottom-5 font-pixel text-[12px] font-bold uppercase text-cobalt/60">
-          Your seat<span className="animate-blink">_</span>
-        </span>
+        <div className="absolute inset-x-4 top-4 flex items-start justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-white/70">
+          <span>IMG—{num(n)}</span>
+          <span className="bg-white px-2 py-1 font-pixel text-[10px] font-bold tracking-[0.04em] text-cobalt">
+            Open<span className="animate-blink">_</span>
+          </span>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex h-[84%] items-end justify-center pb-[14px] text-white/25 transition-colors duration-500 group-hover:text-white/45">
+          <PixelArt mask={ICONS.person} tile={1} variant="solid" className="h-[56%] max-h-[230px] w-auto" />
+        </div>
+        <Dither className="absolute inset-x-0 bottom-0 text-white" />
       </div>
+
       <div className="flex items-center justify-between gap-3 px-3 pb-2.5 pt-4">
-        <div>
-          <p className="text-[20px] font-medium tracking-tight">This could be you</p>
-          <p className="mt-0.5 text-[13.5px] text-muted">The team is growing. See open roles.</p>
+        <div className="min-w-0">
+          <p className="truncate text-[20px] font-medium tracking-tight">This could be you</p>
+          <p className="mt-0.5 truncate text-[13.5px] text-muted">Open seat · See roles</p>
         </div>
         <span className="key key-white grid size-10 shrink-0 place-items-center !rounded-[10px] text-cobalt">
-          <ArrowRight className="relative size-4" strokeWidth={2.2} />
+          <ArrowRight className="relative size-4 transition-transform duration-500 group-hover:translate-x-0.5" strokeWidth={2.2} />
         </span>
       </div>
     </Link>

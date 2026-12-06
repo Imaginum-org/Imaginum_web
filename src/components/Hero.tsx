@@ -3,10 +3,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EASE } from "./ui/motion";
 import { useIntroDone } from "@/lib/intro";
 import { Button } from "./ui/primitives";
+import { PixelSnow, SantaHatArt, useFestive } from "./Festive";
 
 export default function Hero() {
   // Everything waits for the pixel loader, then plays in.
   const ready = useIntroDone();
+  const festive = useFestive();
   // The vertical wordmark slides out and fades over the first scroll
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 320], [1, 0]);
@@ -17,6 +19,9 @@ export default function Hero() {
       {/* Soft light blooms */}
       <div aria-hidden className="pointer-events-none absolute -right-56 -top-10 size-[900px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.42),transparent)]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-64 left-[15%] size-[820px] bg-[radial-gradient(closest-side,rgba(111,134,255,0.26),transparent)]" />
+
+      {/* December: pixel snow */}
+      <PixelSnow count={46} />
 
       {/* Hairline with the rounded corner: draws itself in from the left on load */}
       <HeroLine />
@@ -44,6 +49,12 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
             className="flex flex-col justify-center md:col-span-2 md:h-[54svh] md:pt-24"
           >
+            {festive && (
+              <span className="mb-6 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.08] py-1.5 pl-2.5 pr-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/90 backdrop-blur">
+                <SantaHatArt tile={2.2} className="-mt-0.5 -rotate-12" />
+                Happy holidays from Imaginum
+              </span>
+            )}
             <p className="max-w-[360px] text-[17px] leading-[1.45] text-white/95">
               We're a product studio that takes ideas from first call to launched product, and we prove it by running our own, like Unideals and iFlow.
             </p>

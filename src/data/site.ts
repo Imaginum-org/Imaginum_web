@@ -27,8 +27,8 @@ export const NAV = [
 ] as const;
 
 export const STATS = [
-  { value: 4, label: "Products built & building" },
-  { value: 3, label: "In-house products" },
+  { value: 6, label: "Products built & building" },
+  { value: 5, label: "In-house products" },
   { value: 2, label: "Co-founders on every call" },
   { value: 30, suffix: "min", label: "Free first call" },
 ];

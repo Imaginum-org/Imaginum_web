@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ProjectMedia from "@/components/ProjectMedia";
-import { SiteButton } from "@/components/ProjectCard";
+import { SiteButton, SiteLink } from "@/components/ProjectCard";
 import CtaBand from "@/components/CtaBand";
 import { Reveal, Words } from "@/components/ui/motion";
 import { ArrowDot, Section, Seo, Status } from "@/components/ui/primitives";
@@ -53,8 +53,9 @@ export default function CaseStudy() {
                   <dd className="mt-2 text-[16px]">{project.access}</dd>
                 </div>
               </dl>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <SiteButton project={project} size="lg" light />
+                <SiteLink project={project} className="text-[13px] text-white" />
               </div>
             </Reveal>
           </div>

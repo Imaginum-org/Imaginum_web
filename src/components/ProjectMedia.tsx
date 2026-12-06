@@ -1,13 +1,30 @@
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
+import { GlyphDemo, KeykoDemo, TermiumDemo, UnidealsDemo } from "./ProjectDemo";
 
 /** Brand backdrop with the product floating in a browser window. */
 export default function ProjectMedia({ project, className }: { project: Project; className?: string }) {
   return (
     <div className={cn("group/media relative isolate overflow-hidden rounded-[20px]", className)} style={{ background: project.backdrop }}>
-      {project.image ? <BrowserShot project={project} /> : project.visual === "glyph" ? <GlyphVisual /> : <IflowVisual />}
+      <Media project={project} />
     </div>
   );
+}
+
+function Media({ project }: { project: Project }) {
+  switch (project.visual) {
+    case "unideals":
+      return <UnidealsDemo />;
+    case "termium":
+      return <TermiumDemo />;
+    case "keyko":
+      return <KeykoDemo />;
+    case "glyph":
+      return <GlyphDemo />;
+    case "iflow":
+      return <IflowVisual />;
+  }
+  return project.image ? <BrowserShot project={project} /> : null;
 }
 
 function BrowserShot({ project }: { project: Project }) {
@@ -21,19 +38,6 @@ function BrowserShot({ project }: { project: Project }) {
         {host && <span className="mx-auto rounded-md bg-white px-3 py-0.5 font-mono text-[10px] text-ink/50">{host}</span>}
       </div>
       <img src={project.image} alt={`${project.name} website`} loading="lazy" decoding="async" className="w-full object-cover object-top" />
-    </div>
-  );
-}
-
-function GlyphVisual() {
-  return (
-    <div className="dot-grid absolute inset-0 grid place-items-center" style={{ ["--dot" as string]: "rgba(255,255,255,0.12)" }}>
-      <div className="text-center text-white">
-        <p className="font-pixel text-[clamp(3rem,9vw,6.5rem)] font-bold uppercase leading-none transition-[letter-spacing] duration-700 ease-out group-hover:tracking-[0.06em]">Glyph</p>
-        <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
-          Coming soon<span className="animate-blink">_</span>
-        </p>
-      </div>
     </div>
   );
 }

@@ -33,6 +33,7 @@ export default {
         wave: { "0%,100%": { opacity: "0.25" }, "35%": { opacity: "1" } },
         sparkle: { "0%,100%": { opacity: "0.3" }, "50%": { opacity: "1" } },
         hop: { "0%,100%": { transform: "translateY(0)" }, "40%": { transform: "translateY(-14%)" } },
+        snow: { from: { transform: "translate3d(0,-100%,0)" }, to: { transform: "translate3d(var(--drift,0px),100%,0)" } },
       },
       animation: {
         marquee: "marquee 40s linear infinite",
@@ -45,6 +46,7 @@ export default {
         dash: "dash 0.8s linear infinite",
         deploy: "deploy 6s linear infinite",
         hop: "hop 0.45s cubic-bezier(0.3,1.5,0.5,1)",
+        snow: "snow 20s linear infinite",
       },
       transitionTimingFunction: { out: "cubic-bezier(0.22, 1, 0.36, 1)" },
     },

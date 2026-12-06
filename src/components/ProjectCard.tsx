@@ -49,6 +49,25 @@ export function SiteButton({ project, size = "md", light, className }: { project
   );
 }
 
+/**
+ * The site's address as a plain link, for public projects whose "View site"
+ * key doesn't open it yet (e.g. launching soon, but the domain is up).
+ */
+export function SiteLink({ project, className }: { project: Project; className?: string }) {
+  if (!project.url || project.access !== "Public" || project.status === "Live") return null;
+  return (
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn("inline-flex items-center gap-1 font-mono text-[12px] underline decoration-dotted underline-offset-4 hover:decoration-solid", className)}
+    >
+      {project.url.replace(/^https?:\/\//, "")}
+      <ArrowUpRight className="size-3.5" />
+    </a>
+  );
+}
+
 export function AccessChip({ access, className }: { access: Project["access"]; className?: string }) {
   const Icon = access === "Internal" ? Lock : Globe;
   return (
@@ -101,7 +120,10 @@ export default function ProjectCard({ project, reverse, index }: { project: Proj
           )}
 
           <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
-            <Status status={project.status} className="text-muted" />
+            <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Status status={project.status} className="text-muted" />
+              <SiteLink project={project} className="text-cobalt" />
+            </span>
             <SiteButton project={project} />
           </div>
         </div>
