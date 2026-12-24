@@ -94,19 +94,23 @@ export function PixelLights({ d, ready, gap = 54 }: { d: string; ready: boolean;
           </radialGradient>
         ))}
       </defs>
-      {bulbs.map(({ x, y }, i) => {
-        const c = i % BULBS.length;
-        return (
-          <g key={i} transform={`translate(${x} ${y})`} shapeRendering="crispEdges">
-            <path d="M-2 0h4v4h-4z" fill="#c3ceff" />
-            <g className="animate-bulb" style={{ animationDelay: `${0.7 + (i / bulbs.length) * 1.7}s, ${3 + (i % 4) * 0.7}s` }}>
-              <circle cy={11} r={30} fill={`url(#bulb-${c})`} shapeRendering="auto" />
-              <path d="M-4 4h8v10h-8zM-2 14h4v2h-4z" fill={BULBS[c]} />
-              <path d="M-4 4h2v4h-2z" fill="#ffffff" opacity={0.8} />
-            </g>
-          </g>
-        );
-      })}
+      {/* The bulbs twinkle in three groups; one animation per bulb would be one layer per bulb */}
+      {[0, 1, 2].map((g) => (
+        <g key={g} className="animate-bulbs" style={{ animationDelay: `${3 + g * 0.95}s` }}>
+          {bulbs.map(({ x, y }, i) =>
+            i % 3 !== g ? null : (
+              <g key={i} transform={`translate(${x} ${y})`} shapeRendering="crispEdges">
+                <path d="M-2 0h4v4h-4z" fill="#c3ceff" />
+                <g className="animate-bulb-on" style={{ animationDelay: `${0.7 + (i / bulbs.length) * 1.7}s` }}>
+                  <circle cy={11} r={30} fill={`url(#bulb-${i % BULBS.length})`} shapeRendering="auto" />
+                  <path d="M-4 4h8v10h-8zM-2 14h4v2h-4z" fill={BULBS[i % BULBS.length]} />
+                  <path d="M-4 4h2v4h-2z" fill="#ffffff" opacity={0.8} />
+                </g>
+              </g>
+            ),
+          )}
+        </g>
+      ))}
     </g>
   );
 }
@@ -130,35 +134,39 @@ function rand(seed: number) {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
+/** One repeating sheet of square flakes, as an SVG image. */
+function sheet(seed: number, w: number, h: number, count: number, [min, max]: [number, number]) {
+  const flakes = Array.from({ length: count }, (_, i) => {
+    const r = (k: number) => rand(seed + i * 7 + k);
+    const s = Math.round(min + r(1) * (max - min));
+    return `<path opacity='${(0.25 + r(2) * 0.55).toFixed(2)}' d='M${Math.round(r(3) * (w - s))} ${Math.round(r(4) * (h - s))}h${s}v${s}h-${s}z'/>`;
+  });
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' fill='#fff' shape-rendering='crispEdges'>${flakes.join("")}</svg>`)}")`;
+}
+
+/** Far flakes are small and slow, near ones bigger and faster. */
+const SHEETS = [
+  { w: 940, h: 760, s: 34, img: sheet(3, 940, 760, 17, [2, 3]) },
+  { w: 1180, h: 900, s: 23, img: sheet(400, 1180, 900, 13, [4, 6]) },
+];
+
 /**
- * Gentle pixel snowfall over a section. Square flakes, in the site's tile
- * language. Each flake rides a full-height column that slides down through
- * the section, so the speed adapts to any section height.
+ * Gentle pixel snowfall over a section. Two sheets of flakes slide down and
+ * loop, so the whole snowfall costs the browser two layers, however many
+ * flakes there are.
  */
-export function PixelSnow({ count = 40, className }: { count?: number; className?: string }) {
+export function PixelSnow({ className }: { className?: string }) {
   const festive = useFestive();
   if (!festive) return null;
   return (
     <div aria-hidden data-anim className={cn("pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden", className)}>
-      {Array.from({ length: count }, (_, i) => {
-        const r = (k: number) => rand(i * 7 + k);
-        const size = 2 + Math.round(r(1) * 4);
-        const duration = 14 + r(2) * 16;
-        return (
-          <span
-            key={i}
-            className="absolute inset-y-0 animate-snow"
-            style={{
-              left: `${r(3) * 100}%`,
-              animationDuration: `${duration}s`,
-              animationDelay: `-${r(4) * duration}s`,
-              ["--drift" as string]: `${Math.round((r(5) - 0.5) * 80)}px`,
-            }}
-          >
-            <i className="absolute bottom-0 block bg-white" style={{ width: size, height: size, opacity: 0.25 + r(6) * 0.55 }} />
-          </span>
-        );
-      })}
+      {SHEETS.map(({ w, h, s, img }) => (
+        <div
+          key={w}
+          className="absolute inset-x-0 bottom-0 animate-snow"
+          style={{ top: -h, backgroundImage: img, backgroundSize: `${w}px ${h}px`, animationDuration: `${s}s`, ["--fall" as string]: `${h}px` }}
+        />
+      ))}
     </div>
   );
 }

@@ -1,3 +1,6 @@
+import { ICONS, PixelArt, type IconName } from "@/components/Pixel";
+import { SnowCap } from "@/components/Festive";
+import { CAREERS_PAD } from "@/data/pads";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import ApplyForm from "@/components/ApplyForm";
@@ -7,11 +10,11 @@ import { ROLES, type RoleType } from "@/data/roles";
 import { breadcrumbs, graph } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const PERKS = [
-  { title: "Ship real products", body: "Your work goes live on Unideals, iFlow and client projects, not practice repos." },
-  { title: "Learn from founders", body: "Direct mentorship and honest reviews from the core team, every week." },
-  { title: "Remote & flexible", body: "Work around your classes. We care about what you ship, not hours online." },
-  { title: "A portfolio that speaks", body: "Live links and a recommendation for strong work." },
+const PERKS: { icon: IconName; title: string; body: string }[] = [
+  { icon: "rocket", title: "Ship real products", body: "Your work goes live on Unideals, iFlow and client projects, not practice repos." },
+  { icon: "people", title: "Learn from founders", body: "Direct mentorship and honest reviews from the core team, every week." },
+  { icon: "browser", title: "Remote & flexible", body: "Work around your classes. We care about what you ship, not hours online." },
+  { icon: "document", title: "A portfolio that speaks", body: "Live links and a recommendation for strong work." },
 ];
 
 const HIRING = [
@@ -37,7 +40,8 @@ export default function Careers() {
       />
       <PageHero
         label="Careers"
-        icon="rocket"
+        pad={CAREERS_PAD}
+        cols={2}
         title="*Build* with us."
         intro="We're a young studio shipping real products. If you'd rather ship than just study, we'd love to hear from you."
       >
@@ -51,7 +55,13 @@ export default function Careers() {
           {PERKS.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08} className="h-full">
               <div className="h-full rounded-[22px] bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-30px_rgba(0,0,0,0.25)] card-hover">
-                <span className="font-pixel text-[28px] font-bold text-cobalt">0{i + 1}</span>
+                <div className="flex items-start justify-between">
+                  <span className="key key-blue grid size-14 place-items-center">
+                    <SnowCap seed={i} />
+                    <PixelArt mask={ICONS[p.icon]} tile={p.icon === "document" ? 2.9 : 2.5} variant="solid" />
+                  </span>
+                  <span className="font-mono text-[12px] text-muted">0{i + 1}</span>
+                </div>
                 <h3 className="mt-12 text-[22px] tracking-tight">{p.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{p.body}</p>
               </div>

@@ -2,7 +2,10 @@ import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, useAnimationControls } from "framer-motion";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
-import { HERO_ICONS, PixelArt } from "@/components/Pixel";
+import { ICONS, PixelArt } from "@/components/Pixel";
+import Keypad from "@/components/Keypad";
+import { PixelSnow } from "@/components/Festive";
+import { LOGIN_PAD } from "@/data/pads";
 import { Reveal, Words } from "@/components/ui/motion";
 import { Field } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
@@ -43,6 +46,7 @@ export default function Login() {
 
       <section data-tone="cobalt" data-anim className="dot-grid relative flex min-h-[100svh] items-center overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute -right-56 -top-10 size-[900px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.42),transparent)]" />
+        <PixelSnow />
         <div className="container-x relative grid grid-cols-1 items-center gap-14 pb-24 pt-36 lg:grid-cols-[1fr_460px] lg:gap-24">
           <div>
             <Reveal y={10}>
@@ -54,9 +58,7 @@ export default function Login() {
                 Milestones, weekly updates and every link you need, in one place. Log in with the details your Imaginum contact shared with you.
               </p>
             </Reveal>
-            <Reveal delay={0.3} className="mt-14 hidden text-white lg:block">
-              <PixelArt mask={HERO_ICONS.chat} tile={14} />
-            </Reveal>
+            <Keypad keys={LOGIN_PAD} cols={3} beat={620} title="Keypad" className="-mb-10 mt-4 hidden w-[min(420px,56svh)] lg:block" />
           </div>
 
           <Reveal delay={0.15}>
@@ -69,7 +71,7 @@ export default function Login() {
               <div className="flex items-center justify-between">
                 <span className="key key-blue grid size-12 place-items-center">
                   <span className="relative">
-                    <PixelArt mask={HERO_ICONS.lock} tile={2.6} variant="solid" />
+                    <PixelArt mask={ICONS.lock} tile={2.6} variant="solid" />
                   </span>
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Secure area</span>

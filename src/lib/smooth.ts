@@ -1,25 +1,24 @@
-import Lenis from "lenis";
-
-let lenis: Lenis | null = null;
-
-export function startSmoothScroll() {
-  if (lenis || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return lenis;
-  lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -88 } });
-  const raf = (time: number) => {
-    lenis?.raf(time);
-    requestAnimationFrame(raf);
-  };
-  requestAnimationFrame(raf);
-  return lenis;
-}
+/**
+ * Scrolling is the browser's own: it runs off the main thread, so it stays
+ * smooth even while the page is busy. This only adds glides to an anchor and
+ * a lock for the loader, the mobile menu and dialogs.
+ */
+const NAV_OFFSET = 88;
+const locks = new Set<string>();
 
 export const smooth = {
-  to(target: number | string | HTMLElement, immediate = false) {
-    // force: route changes must scroll even while Lenis is paused (e.g. the mobile menu was open)
-    if (lenis) lenis.scrollTo(target, { immediate, force: true, offset: typeof target === "number" ? 0 : -88 });
-    else if (typeof target === "number") window.scrollTo(0, target);
-    else (typeof target === "string" ? document.querySelector(target) : target)?.scrollIntoView();
+  to(target: number | HTMLElement, immediate = false) {
+    const top = typeof target === "number" ? target : window.scrollY + target.getBoundingClientRect().top - NAV_OFFSET;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top, behavior: immediate || reduce ? "instant" : "smooth" });
   },
-  stop: () => lenis?.stop(),
-  start: () => lenis?.start(),
+  /** Several things can hold the page still at once; it moves again when all of them let go. */
+  lock(who: string) {
+    locks.add(who);
+    document.documentElement.classList.add("scroll-locked");
+  },
+  unlock(who: string) {
+    locks.delete(who);
+    if (!locks.size) document.documentElement.classList.remove("scroll-locked");
+  },
 };

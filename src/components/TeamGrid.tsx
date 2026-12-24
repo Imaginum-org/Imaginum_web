@@ -20,7 +20,7 @@ export default function TeamGrid() {
 
   useEffect(() => {
     if (index === null) return;
-    smooth.stop();
+    smooth.lock("member");
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") step(1);
@@ -28,7 +28,7 @@ export default function TeamGrid() {
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      smooth.start();
+      smooth.unlock("member");
       window.removeEventListener("keydown", onKey);
     };
   }, [index, close, step]);
@@ -229,7 +229,7 @@ function MemberModal({ index, onClose, onStep }: { index: number; onClose: () =>
   return (
     <div className="fixed inset-0 z-[100] grid place-items-center p-3 md:p-8" role="dialog" aria-modal="true" aria-label={m.name}>
       <motion.div
-        className="absolute inset-0 bg-cobalt-deep/70 backdrop-blur-md"
+        className="absolute inset-0 bg-cobalt-deep/85"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -239,12 +239,11 @@ function MemberModal({ index, onClose, onStep }: { index: number; onClose: () =>
 
       <motion.div
         data-tone="light"
-        data-lenis-prevent
         initial={{ opacity: 0, y: 30, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="no-scrollbar relative grid h-[calc(100svh-24px)] w-full max-w-[1040px] grid-cols-1 overflow-y-auto rounded-[30px] bg-white p-2.5 shadow-[0_40px_120px_-30px_rgba(3,8,69,0.8)] md:h-[min(660px,calc(100svh-64px))] md:grid-cols-[1.12fr_1fr] md:grid-rows-[100%] md:overflow-hidden"
+        className="no-scrollbar relative grid overscroll-contain h-[calc(100svh-24px)] w-full max-w-[1040px] grid-cols-1 overflow-y-auto rounded-[30px] bg-white p-2.5 shadow-[0_40px_120px_-30px_rgba(3,8,69,0.8)] md:h-[min(660px,calc(100svh-64px))] md:grid-cols-[1.12fr_1fr] md:grid-rows-[100%] md:overflow-hidden"
       >
         {/* Portrait */}
         <div className="dot-grid relative aspect-[4/3.8] shrink-0 overflow-hidden rounded-[22px] bg-cobalt dot-grid-white md:aspect-auto md:h-full">

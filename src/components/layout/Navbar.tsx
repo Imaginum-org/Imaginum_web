@@ -100,8 +100,9 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    if (open) smooth.stop();
-    else smooth.start();
+    if (!open) return;
+    smooth.lock("menu");
+    return () => smooth.unlock("menu");
   }, [open]);
 
   const light = tone === "light" && !open;
@@ -116,10 +117,10 @@ export default function Navbar() {
     >
       <div
         className={cn(
-          "pointer-events-auto grid h-[60px] grid-cols-[1fr_auto] items-center gap-4 rounded-2xl border pl-4 pr-2 backdrop-blur-md transition-colors duration-500 lg:grid-cols-[1fr_auto_1fr]",
+          "pointer-events-auto grid h-[60px] grid-cols-[1fr_auto] items-center gap-4 rounded-2xl border pl-4 pr-2 transition-colors duration-500 lg:grid-cols-[1fr_auto_1fr]",
           light
-            ? "border-cobalt/10 bg-white/85 text-ink shadow-[0_10px_40px_-18px_rgba(10,26,156,0.35)]"
-            : "border-white/15 bg-cobalt-deep/55 text-white shadow-[0_10px_40px_-18px_rgba(3,8,69,0.7)]",
+            ? "border-cobalt/10 bg-white/[0.97] text-ink shadow-[0_10px_40px_-18px_rgba(10,26,156,0.35)]"
+            : "border-white/15 bg-[#081587]/[0.96] text-white shadow-[0_10px_40px_-18px_rgba(3,8,69,0.7)]",
         )}
       >
         <Link to="/" className="flex w-fit shrink-0 items-center gap-2.5" aria-label="Imaginum home">

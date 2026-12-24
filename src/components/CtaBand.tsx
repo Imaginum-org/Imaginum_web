@@ -21,7 +21,7 @@ export default function CtaBand({ title = "Let's *build* your product." }: { tit
           </div>
         </div>
         <div className="hidden justify-self-end text-cobalt lg:block">
-          <div data-anim className="relative animate-floaty will-change-transform [animation-duration:9s]">
+          <div data-anim className="relative animate-floaty [animation-duration:9s]">
             {festive && <SantaHatArt tile={16} rounded onLight className="absolute -left-5 -top-[62px] z-[1] -rotate-[12deg]" />}
             <PixelArt mask={ICONS.chat} tile={22} />
           </div>

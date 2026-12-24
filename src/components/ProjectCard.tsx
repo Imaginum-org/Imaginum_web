@@ -86,7 +86,7 @@ export default function ProjectCard({ project, reverse, index }: { project: Proj
   const highlights = project.built?.slice(0, 3) ?? [];
   return (
     <Reveal>
-      <article className={cn(card, "grid grid-cols-1 gap-2 lg:grid-cols-[1.45fr_1fr]", reverse && "lg:grid-cols-[1fr_1.45fr]")}>
+      <article id={project.slug} className={cn(card, "grid grid-cols-1 gap-2 lg:grid-cols-[1.45fr_1fr]", reverse && "lg:grid-cols-[1fr_1.45fr]")}>
         <Link to={`/work/${project.slug}`} aria-label={`${project.name}: view project`} className={cn("block", reverse && "lg:order-2")}>
           <ProjectMedia project={project} className="aspect-[4/3] md:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[440px]" />
         </Link>

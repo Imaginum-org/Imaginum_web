@@ -8,6 +8,10 @@ import GlyphScreen from "./GlyphScreen";
 const OPEN = 1.25;
 const WAKE = 0.75;
 
+/** A laptop at rest needs no 3D: dropping the transform hands its layer back to the browser. */
+const flatAtRest = ({ rotateX = 0, rotateY = 0 }: { rotateX?: string | number; rotateY?: string | number }, transform: string) =>
+  Math.abs(parseFloat(String(rotateX))) < 0.02 && Math.abs(parseFloat(String(rotateY))) < 0.02 ? "none" : transform;
+
 /**
  * A MacBook with the project's real home page on it. When it scrolls into view
  * the lid opens and the screen wakes; the page then scrolls itself, pausing at
@@ -19,6 +23,10 @@ export default function Macbook({ project }: { project: Project }) {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.35 });
   const playing = useInView(ref, { amount: 0.25 });
+  // Drawn into its own layer shortly before it scrolls in, so the lid can swing
+  // without redrawing the screen on every frame; handed back once it has opened.
+  const near = useInView(ref, { margin: "500px 0px" });
+  const [opened, setOpened] = useState(false);
   const reduce = !!useReducedMotion();
   const open = seen || reduce;
 
@@ -44,14 +52,16 @@ export default function Macbook({ project }: { project: Project }) {
   return (
     <div ref={ref} className="absolute inset-0 [container-type:size]" onPointerMove={onMove} onPointerLeave={onLeave}>
       <div className="absolute inset-0 grid translate-y-[3%] place-items-center">
-        <motion.div className="relative [container-type:inline-size]" style={{ width: "min(90cqw, 136cqh)", rotateX, rotateY, transformPerspective: 1400 }}>
+        <motion.div className="relative [container-type:inline-size]" transformTemplate={flatAtRest} style={{ width: "min(90cqw, 136cqh)", rotateX, rotateY, transformPerspective: 1400 }}>
           {/* Shadow on the desk */}
           <div aria-hidden className="absolute -bottom-[5cqw] left-[3%] right-[3%] h-[9cqw] bg-[radial-gradient(closest-side,rgba(3,6,30,0.55),transparent)]" />
 
           {/* Lid */}
           <motion.div
             className="relative mx-auto w-[84%] rounded-[2.3cqw_2.3cqw_0.6cqw_0.6cqw] bg-[#0a0b10] p-[1.05cqw] shadow-[0_0_0_0.16cqw_#b9bdca,0_0_0_0.3cqw_#6d7180]"
-            style={{ transformOrigin: "50% 100%", transformPerspective: 1500 }}
+            style={{ transformOrigin: "50% 100%", transformPerspective: 1500, willChange: near && !opened ? "transform" : "auto" }}
+            onAnimationComplete={() => open && setOpened(true)}
+            transformTemplate={flatAtRest}
             initial={reduce ? false : { rotateX: -90 }}
             animate={{ rotateX: open ? 0 : -90 }}
             transition={{ duration: OPEN, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
@@ -59,7 +69,7 @@ export default function Macbook({ project }: { project: Project }) {
             <div className="relative flex aspect-[16/10] flex-col overflow-hidden rounded-[1.3cqw_1.3cqw_0.2cqw_0.2cqw] bg-black">
               <BrowserBar project={project} />
               <div className="relative min-h-0 flex-1 overflow-hidden">
-                <Display project={project} open={open} playing={playing && open} reduce={reduce} />
+                <Display project={project} open={open} near={near} playing={playing && open} reduce={reduce} />
               </div>
 
               {/* Notch */}
@@ -118,13 +128,13 @@ function BrowserBar({ project }: { project: Project }) {
 }
 
 /** What's on the screen: the page capture, a set of shots, or a live component. */
-function Display({ project, open, playing, reduce }: { project: Project; open: boolean; playing: boolean; reduce: boolean }) {
+function Display({ project, open, near, playing, reduce }: { project: Project; open: boolean; near: boolean; playing: boolean; reduce: boolean }) {
   const { screen, visual } = project;
   const alt = `${project.name} home page`;
   if (visual === "glyph") return <GlyphScreen />;
   if (!screen) return null;
   if (screen.more?.length) return <Slides screen={screen} alt={alt} playing={playing && !reduce} />;
-  if (screen.stops && screen.stops.length > 1) return <ScrollingPage screen={screen} alt={alt} playing={playing && !reduce} />;
+  if (screen.stops && screen.stops.length > 1) return <ScrollingPage screen={screen} alt={alt} near={near} playing={playing && !reduce} />;
   return (
     <motion.div className="absolute inset-0" initial={reduce ? false : { scale: 1.12 }} animate={{ scale: open ? 1 : 1.12 }} transition={{ duration: 2.4, delay: WAKE, ease: [0.22, 1, 0.36, 1] }}>
       <Shot file={screen.file} screen={screen} alt={alt} className="h-full object-cover" />
@@ -153,13 +163,15 @@ const HOLD = 2000;
 const MOVE = 1500;
 
 /** Scrolls the page from stop to stop, then glides back to the top. Runs on the compositor. */
-function ScrollingPage({ screen, alt, playing }: { screen: Screen; alt: string; playing: boolean }) {
+function ScrollingPage({ screen, alt, near, playing }: { screen: Screen; alt: string; near: boolean; playing: boolean }) {
   const img = useRef<HTMLImageElement>(null);
   const anim = useRef<Animation | null>(null);
+  const at0 = useRef<CSSNumberish | null>(null);
 
+  // Off screen the animation is dropped, with its place kept for next time
   useEffect(() => {
     const el = img.current;
-    if (!el?.animate) return;
+    if (!near || !el?.animate) return;
     // Distances are a share of the image's own height, so they hold at any size
     const at = (px: number) => `translate3d(0, ${(-px / screen.height) * 100}%, 0)`;
     const stops = [...(screen.stops ?? []), 0];
@@ -172,16 +184,21 @@ function ScrollingPage({ screen, alt, playing }: { screen: Screen; alt: string; 
     });
     const a = el.animate(frames, { duration: total, iterations: Infinity, delay: (OPEN + 0.2) * 1000 });
     a.pause();
+    if (at0.current !== null) a.currentTime = at0.current;
     anim.current = a;
-    return () => a.cancel();
-  }, [screen]);
+    return () => {
+      at0.current = a.currentTime;
+      a.cancel();
+      anim.current = null;
+    };
+  }, [screen, near]);
 
   useEffect(() => {
     if (playing) anim.current?.play();
     else anim.current?.pause();
-  }, [playing]);
+  }, [playing, near]);
 
-  return <Shot imgRef={img} file={screen.file} screen={screen} alt={alt} className="h-auto will-change-transform" />;
+  return <Shot imgRef={img} file={screen.file} screen={screen} alt={alt} className={cn("h-auto", near && "will-change-transform")} />;
 }
 
 /** Fades between shots, for screens that don't scroll. The first shot stays put underneath, so the screen never dims mid-fade. */

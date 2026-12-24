@@ -12,7 +12,7 @@ export default function Footer() {
   const festive = useFestive();
   return (
     <footer data-tone="deep" className="dot-grid relative z-[1] -mt-10 overflow-hidden rounded-t-[36px] md:-mt-14 md:rounded-t-[56px]">
-      <PixelSnow count={36} />
+      <PixelSnow />
       <div className="container-x relative">
         {/* Top row: brand + CTA, on the same grid as the rest of the site */}
         <div className="grid grid-cols-1 gap-10 border-b border-line pb-14 pt-20 md:pt-28 lg:grid-cols-12 lg:items-end">

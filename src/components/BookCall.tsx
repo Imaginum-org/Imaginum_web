@@ -75,7 +75,7 @@ export default function BookCall() {
     {/* Stays mounted while choosing how to send, so "Edit details" keeps the picks */}
     <form onSubmit={onSubmit} className={state === "draft" ? "hidden" : undefined}>
       <Step n="1" title="Pick a day" />
-      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2" data-lenis-prevent>
+      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
         {days.map((d) => {
           const active = day?.toDateString() === d.toDateString();
           return (

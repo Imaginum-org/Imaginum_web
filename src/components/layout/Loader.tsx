@@ -34,8 +34,7 @@ export default function Loader() {
       finishIntro();
       return;
     }
-    document.documentElement.style.overflow = "hidden";
-    const raf = requestAnimationFrame(() => smooth.stop());
+    smooth.lock("loader");
 
     const start = performance.now();
     let frame = 0;
@@ -55,10 +54,8 @@ export default function Loader() {
 
     return () => {
       alive = false;
-      cancelAnimationFrame(raf);
       cancelAnimationFrame(frame);
-      document.documentElement.style.overflow = "";
-      smooth.start();
+      smooth.unlock("loader");
     };
   }, []);
 

@@ -230,133 +230,30 @@ export function PixelArt({
     );
   }
 
-  // One observer for the whole icon; tiles fade in diagonally with CSS.
+  // One observer for the whole icon; tiles fade in diagonally with CSS, and the few that twinkle do it together.
+  const lively = (i: number) => rand(i) > 0.92;
+  const tiles = (twinkle: boolean) =>
+    cells.map(({ x, y, c }, i) =>
+      (c === "X" && lively(i)) !== twinkle ? null : (
+        <rect
+          key={`${x}-${y}`}
+          x={x + gap / 2}
+          y={y + gap / 2}
+          width={1 - gap}
+          height={1 - gap}
+          rx={0.12}
+          fill="currentColor"
+          style={{ opacity: shown ? (twinkle ? 1 : c === "o" ? 0.28 : 0.55) : 0, transition: `opacity 0.5s ease ${0.2 + (x + y) * 0.025}s` }}
+        />
+      ),
+    );
   return (
     <svg ref={ref} data-anim viewBox={`0 0 ${w} ${h}`} width={w * tile} height={h * tile} className={cn("overflow-visible", className)} aria-hidden>
-      {cells.map(({ x, y, c }, i) => {
-        const reveal = 0.2 + (x + y) * 0.025;
-        const fx = ANIM[c] ?? (c === "X" && rand(i) > 0.92 ? { cls: "animate-twinkle", delay: rand(i + 7) * 6 } : null);
-        const base = c === "o" ? 0.28 : fx && c !== "X" ? 0.85 : 0.55;
-        return (
-          <rect
-            key={`${x}-${y}`}
-            x={x + gap / 2}
-            y={y + gap / 2}
-            width={1 - gap}
-            height={1 - gap}
-            rx={0.12}
-            fill="currentColor"
-            className={shown && fx ? fx.cls : undefined}
-            style={{
-              opacity: shown ? base : 0,
-              transition: `opacity 0.5s ease ${reveal}s`,
-              animationDelay: fx ? `${reveal + 0.5 + fx.delay}s` : undefined,
-            }}
-          />
-        );
-      })}
+      {tiles(false)}
+      <g className="animate-twinkle">{tiles(true)}</g>
     </svg>
   );
 }
-
-/**
- * Animated pixel channels used by the big page icons:
- * A/B = flame flicker (out of phase), 1/2/3 = a wave (typing dots, a pulse),
- * * = slow sparkle.
- */
-const ANIM: Record<string, { cls: string; delay: number }> = {
-  A: { cls: "animate-flicker", delay: 0 },
-  B: { cls: "animate-flicker", delay: 0.18 },
-  "1": { cls: "animate-wave", delay: 0 },
-  "2": { cls: "animate-wave", delay: 0.22 },
-  "3": { cls: "animate-wave", delay: 0.44 },
-  "*": { cls: "animate-sparkle", delay: 0 },
-};
-
-/** Four-point star with curved sides, an outline and faint body, plus two small sparkles. */
-const STAR: string[] = (() => {
-  const top = [
-    "........X........",
-    "........X........",
-    ".......XoX.......",
-    ".......XoX.......",
-    "......XoooX......",
-    ".....XoooooX.....",
-    "...XXoooooooXX...",
-    ".XXoooooooooooXX.",
-  ];
-  const g = [...top, "Xooooooo*oooooooX", ...[...top].reverse()].map((r) => [...r]);
-  for (const [sx, sy] of [[14, 2], [2, 14]]) for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) g[sy + dy][sx + dx] = "*";
-  return g.map((r) => r.join(""));
-})();
-
-/** Big, detailed icons for the interior page heroes. */
-export const HERO_ICONS: Record<IconName, string[]> = {
-  ...(ICONS as unknown as Record<IconName, string[]>),
-  /** Work: a briefcase with a glowing clasp */
-  briefcase: [
-    "......XXXXX......",
-    ".....X.....X.....",
-    ".XXXXXXXXXXXXXXX.",
-    "XoooooooooooooooX",
-    "XoooooooooooooooX",
-    "XoooooooooooooooX",
-    "XXXXXXX111XXXXXXX",
-    "XoooooX111XoooooX",
-    "XooooooXXXooooooX",
-    "XoooooooooooooooX",
-    "XoooooooooooooooX",
-    ".XXXXXXXXXXXXXXX.",
-  ],
-  /** Services: a sparkle that breathes */
-  sparkle: STAR,
-  /** Team: two people and a "+" for the next one */
-  people: [
-    "..XXXXX..........XXXXX..",
-    ".XoooooX...1....XoooooX.",
-    ".XoooooX..111...XoooooX.",
-    ".XoooooX...1....XoooooX.",
-    "..XXXXX..........XXXXX..",
-    "........................",
-    "..XXXXX..........XXXXX..",
-    ".XoooooX........XoooooX.",
-    "XoooooooX......XoooooooX",
-    "XoooooooX......XoooooooX",
-    "XXXXXXXXX......XXXXXXXXX",
-  ],
-  /** Careers: the rocket, now with a flickering flame */
-  rocket: [
-    "......X......",
-    ".....XXX.....",
-    "....XX.XX....",
-    "....X...X....",
-    "....X.X.X....",
-    "....X...X....",
-    "....X...X....",
-    "...XX...XX...",
-    "..X.X...X.X..",
-    "..X.XXXXX.X..",
-    "..XX.X.X.XX..",
-    ".....ABA.....",
-    "......B......",
-    ".....A.A.....",
-    "......A......",
-  ],
-  /** Contact: a speech bubble with typing dots */
-  chat: [
-    "..XXXXXXXXXXXX..",
-    ".XooooooooooooX.",
-    "XooooooooooooooX",
-    "Xoo11oo22oo33ooX",
-    "Xoo11oo22oo33ooX",
-    "XooooooooooooooX",
-    ".XooooooooooooX.",
-    "..XoXXXXXXXXXX..",
-    "..XoX...........",
-    ".XoX............",
-    "XX..............",
-  ],
-};
 
 /**
  * The Imaginum "iM" mark, pixelated. The i's stem doubles as the M's left leg,

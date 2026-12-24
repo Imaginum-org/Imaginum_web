@@ -1,8 +1,6 @@
-/* Lenis smooth scroll base styles */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-stopped { overflow: clip; }
-.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-smooth iframe { pointer-events: none; }
+/* The page holds still behind the loader, the mobile menu and dialogs (see lib/smooth.ts) */
+html { scrollbar-gutter: stable; }
+html.scroll-locked body { overflow: hidden; }
 
 @tailwind base;
 @tailwind components;
@@ -207,7 +205,7 @@ html.lenis, html.lenis body { height: auto; }
     background-position: left top, right top, var(--snow-x, 0) top;
     background-origin: border-box, border-box, content-box;
     background-clip: border-box, border-box, content-box;
-    animation: snow-settle 9s steps(5) 2s both;
+    animation: snow-settle 9s steps(5) 2s backwards;
   }
   .key:active .snow-cap {
     animation: none;
@@ -219,6 +217,107 @@ html.lenis, html.lenis body { height: auto; }
     }
     to {
       clip-path: inset(0);
+    }
+  }
+  /*
+   * The macro pad (Keypad.tsx). White caps that turn blue while they are down;
+   * on load the case fades in and the keys drop into place one by one.
+   */
+  .pad-key {
+    --cap: #ffffff;
+    --cap-side: #bcc7f3;
+    --cap-dish: #e9edff;
+    --cap-ink: #0a1a9c;
+  }
+  .pad-key[data-accent] {
+    --cap: #b4c1ff;
+    --cap-side: #7d90ee;
+    --cap-dish: #9fb0ff;
+  }
+  .pad-key[data-on] {
+    --cap: #5b74ff;
+    --cap-side: #2c44dc;
+    --cap-dish: #4560fb;
+    --cap-ink: #ffffff;
+  }
+  .pad-key a {
+    cursor: pointer;
+    outline: none;
+  }
+  .pad-key a:focus-visible .pad-face {
+    stroke: #ffffff;
+    stroke-width: 3px;
+  }
+  .pad-cap {
+    transition: transform 0.16s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .pad-body,
+  .pad-face,
+  .pad-dish,
+  .pad-ink {
+    transition: fill 0.16s ease;
+  }
+  .pad-body {
+    fill: var(--cap-side);
+  }
+  .pad-face {
+    fill: var(--cap);
+  }
+  .pad-dish {
+    fill: var(--cap-dish);
+  }
+  .pad-ink {
+    fill: var(--cap-ink);
+  }
+  .pad-says {
+    animation: pad-says 0.3s steps(3) backwards;
+  }
+  .pad-ship {
+    pointer-events: none;
+    opacity: 0;
+    animation: pad-ship 1s cubic-bezier(0.2, 0.7, 0.3, 1) 0.08s;
+  }
+  /* "backwards", never "both": an animation that holds its last frame keeps its layer for good */
+  .keypad:not([data-ready]) :is(.pad-case, .pad-key) {
+    opacity: 0;
+  }
+  .keypad[data-ready] .pad-case {
+    animation: pad-in 0.5s ease 0.15s backwards;
+  }
+  .keypad[data-ready] .pad-key {
+    animation: pad-drop 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) calc(0.4s + var(--n) * 0.07s) backwards;
+  }
+  @keyframes pad-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pad-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-70px);
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pad-says {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pad-ship {
+    from {
+      opacity: 0.9;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-74px);
     }
   }
   /* Tiny corner legend, like the symbol printed on a real key */
@@ -333,10 +432,26 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
-/* Infinite animations rest while off screen (see lib/perf.ts) */
-[data-anim]:not([data-onscreen]),
-[data-anim]:not([data-onscreen]) * {
-  animation-play-state: paused !important;
+/*
+ * Looping animations switch off while off screen (see lib/perf.ts), which also
+ * frees their layers. Name the classes: a "*" here makes the browser restyle
+ * the whole section each time it enters or leaves the screen.
+ */
+[data-anim]:not([data-onscreen]).animate-marquee,
+[data-anim]:not([data-onscreen]).animate-floaty,
+[data-anim]:not([data-onscreen]) .animate-floaty,
+[data-anim]:not([data-onscreen]) .animate-snow,
+[data-anim]:not([data-onscreen]) .animate-bulbs,
+[data-anim]:not([data-onscreen]) .animate-twinkle,
+[data-anim]:not([data-onscreen]) .animate-ping,
+[data-anim]:not([data-onscreen]) .animate-pulse,
+[data-anim]:not([data-onscreen]) .animate-blink,
+[data-anim]:not([data-onscreen]) .animate-dash,
+[data-anim]:not([data-onscreen]) .animate-spin {
+  animation: none !important;
+}
+[data-anim]:not([data-onscreen]) .snow-cap {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

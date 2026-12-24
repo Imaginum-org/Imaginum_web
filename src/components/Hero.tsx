@@ -4,7 +4,8 @@ import { EASE } from "./ui/motion";
 import { useIntroDone } from "@/lib/intro";
 import { Button } from "./ui/primitives";
 import { PixelLights, PixelSnow } from "./Festive";
-import PixelGlobe from "./PixelGlobe";
+import Keypad from "./Keypad";
+import { HOME_PAD } from "@/data/pads";
 
 export default function Hero() {
   // Everything waits for the pixel loader, then plays in.
@@ -17,28 +18,18 @@ export default function Hero() {
       <div aria-hidden className="pointer-events-none absolute -bottom-64 left-[15%] size-[820px] bg-[radial-gradient(closest-side,rgba(111,134,255,0.26),transparent)]" />
 
       {/* December: pixel snow */}
-      <PixelSnow count={46} />
+      <PixelSnow />
 
       {/* Hairline with the rounded corner: draws itself in from the left on load */}
       <HeroLine />
 
-      {/* The world, spinning in pixels: "shipped" goes everywhere from here */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : undefined}
-        transition={{ duration: 0.8, delay: 0.3 }}
-        className="absolute bottom-[140px] right-[-84px] z-[1] w-[276px] [@media(max-width:639px)_and_(max-height:740px)]:right-[-64px] [@media(max-width:639px)_and_(max-height:740px)]:w-[190px] sm:right-[-60px] sm:w-[360px] md:bottom-auto md:right-[-40px] md:top-[13svh] md:w-[min(46vw,64svh)] lg:right-[max(56px,calc((100vw-1360px)/2-40px))] lg:top-[11svh] lg:w-[min(42vw,68svh)]"
-      >
-        <PixelGlobe ready={ready} className="w-full" />
-      </motion.div>
-
-      <div className="container-x pointer-events-none relative z-[2] flex flex-1 flex-col pt-36 md:pt-0 [&_a]:pointer-events-auto">
+      <div className="container-x relative z-[2] flex flex-1 flex-col pt-28 md:pt-0">
         <div className="relative grid flex-1 md:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
-            className="flex flex-col justify-center md:col-span-2 md:h-[54svh] md:pt-24"
+            className="flex flex-col justify-center md:h-[54svh] md:pt-24"
           >
             <p className="max-w-[360px] text-[17px] leading-[1.45] text-white/95">
               Imaginum is a product studio that takes ideas from first call to launched product. We prove it by running our own, like Unideals and iFlow.
@@ -49,11 +40,19 @@ export default function Hero() {
             </div>
           </motion.div>
 
+          {/* Everything we've shipped, one key each, and a ninth for the visitor's idea */}
+          <Keypad
+            keys={HOME_PAD}
+            cols={3}
+            title="Our products, as keys"
+            className="mx-auto mt-1 w-full max-w-[350px] md:absolute md:right-[-24px] md:top-[15svh] md:mt-0 md:w-[min(48vw,74svh)] md:max-w-none lg:right-[-8px] lg:top-[13svh] lg:w-[min(45vw,82svh,660px)] lg:[@media(max-height:740px)]:w-[min(40vw,66svh)]"
+          />
+
           <motion.p
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : undefined}
             transition={{ duration: 1, delay: 0.8 }}
-            className="mt-14 font-mono text-[12.5px] uppercase leading-[1.7] tracking-[0.14em] text-white/90 md:mb-10 md:mt-10 md:self-end"
+            className="mt-8 hidden font-mono text-[12.5px] md:block uppercase leading-[1.7] tracking-[0.14em] text-white/90 md:mb-10 md:mt-10 md:self-end"
           >
             We build for founders
             <br />
@@ -61,7 +60,7 @@ export default function Hero() {
           </motion.p>
         </div>
 
-        <h1 className="flex flex-wrap items-end gap-x-[2.5vw] gap-y-2 pb-12 pt-16 md:pb-20 md:pt-0" aria-label="Ideas, shipped.">
+        <h1 className="flex flex-wrap items-end gap-x-[2.5vw] gap-y-2 pb-10 pt-5 md:pb-20 md:pt-0" aria-label="Ideas, shipped.">
           {[
             { t: "Ideas", cls: "font-pixel text-[clamp(4.25rem,10vw,9rem)] font-bold uppercase leading-[0.78]", d: 0.2 },
             { t: "Shipped.", cls: "text-[clamp(3.5rem,9.5vw,8.5rem)] font-normal leading-[0.82] tracking-[-0.035em]", d: 0.32 },

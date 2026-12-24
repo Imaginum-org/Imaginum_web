@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { ProjectStatus } from "@/data/projects";
 import { Reveal, Words } from "./motion";
-import { HERO_ICONS, PixelArt, type IconName } from "../Pixel";
-import { SnowCap } from "../Festive";
+import Keypad, { type PadKey } from "../Keypad";
+import { PixelSnow, SnowCap } from "../Festive";
 
 /* ---------- Buttons ---------- */
 
@@ -133,13 +133,13 @@ export function SectionHead({ index, label, title, intro, action, className }: {
   );
 }
 
-/** Interior page hero, in the home hero's language. */
-/** Interior page hero: text on the left, the page's pixel icon on the right. */
-export function PageHero({ label, title, intro, children, icon }: { label: string; title: string; intro: string; children?: ReactNode; icon?: IconName }) {
+/** Interior page hero: text on the left, the page's own macro pad on the right. */
+export function PageHero({ label, title, intro, children, pad, cols = 3, beat }: { label: string; title: string; intro: string; children?: ReactNode; pad?: readonly PadKey[]; cols?: number; beat?: number }) {
   return (
     <header data-tone="cobalt" data-anim className="dot-grid relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-20 size-[760px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.45),transparent)]" />
-      <div className="container-x relative grid grid-cols-1 items-center gap-10 pb-24 pt-40 md:pb-32 md:pt-52 lg:grid-cols-[1.5fr_1fr]">
+      <PixelSnow />
+      <div className="container-x relative grid grid-cols-1 items-center gap-10 pb-24 pt-40 md:pb-32 md:pt-52 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <Reveal y={10}>
             <p className="eyebrow mb-8">{label} +</p>
@@ -150,13 +150,7 @@ export function PageHero({ label, title, intro, children, icon }: { label: strin
             {children && <div className="mt-10 flex flex-wrap gap-4">{children}</div>}
           </Reveal>
         </div>
-        {icon && (
-          <div className="hidden justify-self-end text-white lg:block">
-            <div data-anim className="animate-floaty will-change-transform [animation-duration:9s]">
-              <PixelArt mask={HERO_ICONS[icon]} tile={Math.min(26, 360 / HERO_ICONS[icon][0].length)} />
-            </div>
-          </div>
-        )}
+        {pad && <Keypad keys={pad} cols={cols} beat={beat} title={label} className="hidden w-full max-w-[540px] justify-self-end lg:block" />}
       </div>
     </header>
   );
@@ -174,7 +168,7 @@ const statusColor: Record<ProjectStatus, string> = {
 
 export function Status({ status, className }: { status: ProjectStatus; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em]", className)}>
+    <span data-anim className={cn("inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em]", className)}>
       <span className="relative flex size-2">
         {status === "Live" && <span className={cn("absolute inset-0 animate-ping opacity-60", statusColor[status])} />}
         <span className={cn("relative size-2", statusColor[status])} />

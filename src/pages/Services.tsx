@@ -1,3 +1,4 @@
+import { SERVICES_PAD } from "@/data/pads";
 import { Check } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
@@ -18,7 +19,7 @@ export default function Services() {
         description="MVPs in weeks, AI-powered products, web platforms and SaaS, mobile apps, automation and launch websites, built end to end by Imaginum. Fixed-scope projects, MVP sprints and ongoing partnerships."
         schema={graph(breadcrumbs([{ name: "Services", path: "/services" }]), services(), faqPage(FAQ))}
       />
-      <PageHero label="Services" icon="sparkle" title="We *build* products that ship." intro="One team from idea to launch. Pick what you need, or let us own it end to end.">
+      <PageHero label="Services" pad={SERVICES_PAD} title="We *build* products that ship." intro="One team from idea to launch. Pick what you need, or let us own it end to end.">
         <Button to="/contact#book" variant="light" size="lg" arrow>Book a free call</Button>
         <Button to="/work" variant="outline" size="lg">See our work</Button>
       </PageHero>

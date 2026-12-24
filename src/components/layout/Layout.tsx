@@ -7,16 +7,12 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import { Toaster } from "../ui/toast";
 import { pageview } from "@/lib/analytics";
-import { smooth, startSmoothScroll } from "@/lib/smooth";
+import { smooth } from "@/lib/smooth";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
   const ready = useIntroDone();
   const lastPath = useRef(pathname);
-
-  useEffect(() => {
-    startSmoothScroll();
-  }, []);
 
   useEffect(() => {
     // A new page always starts at the top, so it never opens at the previous
