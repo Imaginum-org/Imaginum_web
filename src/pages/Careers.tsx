@@ -31,7 +31,7 @@ export default function Careers() {
   return (
     <>
       <Seo
-        title="Careers"
+        title="Careers & Internships"
         description="Join Imaginum. Internships, contract and part-time roles for developers and designers who want to ship real products with a small team."
         schema={graph(breadcrumbs([{ name: "Careers", path: "/careers" }]))}
       />

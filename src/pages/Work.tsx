@@ -8,8 +8,8 @@ export default function Work() {
   return (
     <>
       <Seo
-        title="Work"
-        description="Products built by Imaginum: Unideals, the campus marketplace for verified students; Termium, the terminal for coding agents; KeyKO, a typing fighting game; Glyph; iFlow, our internal workspace; and the official CSED VIT website."
+        title="Our Work: Products We've Built"
+        description="Products built by Imaginum: Unideals, the campus marketplace; Termium, the terminal for coding agents; Frog, a quiet Windows browser; iFlow, a team workspace; the games KeyKO and Breachpoint; Glyph; and the official CSED VIT website."
         schema={graph(breadcrumbs([{ name: "Work", path: "/work" }]), projectList())}
       />
       <PageHero label="Work" icon="briefcase" title="*Proof* of work." intro="In-house products we run ourselves and client work we've delivered. Open any project for the full story.">

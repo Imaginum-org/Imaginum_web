@@ -1,5 +1,4 @@
-import { SITE } from "@/data/site";
-import { FAQ } from "@/data/site";
+import { FAQ, SITE } from "@/data/site";
 import { PROJECTS, type Project } from "@/data/projects";
 import { SERVICES } from "@/data/services";
 import { TEAM } from "@/data/team";
@@ -12,16 +11,26 @@ const ORG_ID = `${SITE.url}/#organization`;
 
 export const abs = (path: string) => `${SITE.url}${path === "/" ? "/" : path}`;
 
+const personId = (slug: string) => `${SITE.url}/team#${slug}`;
+
 export const organization = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: SITE.name,
+  alternateName: "imaginum.in",
   url: abs("/"),
-  logo: abs("/imaginum-logo.png"),
+  logo: { "@type": "ImageObject", url: abs("/icon-512.png"), width: 512, height: 512 },
+  image: abs("/og.png"),
   email: SITE.email,
   description: SITE.description,
-  foundingLocation: "India",
-  sameAs: SITE.socials.filter((s) => s.label !== "Discord").map((s) => s.href),
+  // The name is shared with a film, so say plainly which Imaginum this is
+  disambiguatingDescription: "Software product studio from India. Not related to the 2005 animated film Imaginum.",
+  foundingLocation: { "@type": "Country", name: "India" },
+  areaServed: "Worldwide",
+  knowsAbout: SERVICES.map((s) => s.title),
+  founder: TEAM.filter((m) => m.role.startsWith("Co-founder")).map((m) => ({ "@type": "Person", "@id": personId(m.slug), name: m.name, url: abs("/team") })),
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email, url: abs("/contact") },
+  sameAs: [...SITE.socials.filter((s) => s.label !== "Discord").map((s) => s.href), "https://github.com/Imaginum-org"],
 };
 
 export const website = {
@@ -29,6 +38,8 @@ export const website = {
   "@id": `${SITE.url}/#website`,
   url: abs("/"),
   name: SITE.name,
+  alternateName: "imaginum.in",
+  description: SITE.description,
   publisher: { "@id": ORG_ID },
   inLanguage: "en",
 };
@@ -55,6 +66,7 @@ export const services = () =>
 export const people = () =>
   TEAM.map((m) => ({
     "@type": "Person",
+    "@id": personId(m.slug),
     name: m.name,
     jobTitle: m.role.replace(/ · /g, ", "),
     description: m.bio,
@@ -78,5 +90,5 @@ export const projectList = () => ({
   itemListElement: PROJECTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/work/${p.slug}`), name: p.name })),
 });
 
-/** Wraps blocks into one JSON-LD graph. */
-export const graph = (...blocks: object[]) => ({ "@context": "https://schema.org", "@graph": blocks.flat() });
+/** One JSON-LD graph per page: who we are, then whatever the page adds. */
+export const graph = (...blocks: object[]) => ({ "@context": "https://schema.org", "@graph": [organization, website, ...blocks.flat()] });

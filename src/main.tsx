@@ -5,10 +5,12 @@ import "./index.css";
 import App from "./App";
 import { installKeyPress, installPixelCursor } from "./lib/cursor";
 import { installAnimationPause } from "./lib/perf";
+import { startHeatmaps } from "./lib/analytics";
 
 installPixelCursor();
 installAnimationPause();
 installKeyPress();
+startHeatmaps();
 
 // The pre-rendered HTML (for crawlers) is replaced by the live app; its head
 // tags are dropped so React manages them from here.

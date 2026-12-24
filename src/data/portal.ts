@@ -55,7 +55,7 @@ export const PORTAL_PROJECTS: PortalProject[] = [
     client: "Imaginum (in-house)",
     status: "Live",
     phase: "Live",
-    summary: "The campus marketplace for verified students. Live at unideals.in.",
+    summary: "The campus marketplace for verified students. Live at app.unideals.in.",
     milestones: [
       { title: "Discovery & plan", state: "done" },
       { title: "Design", state: "done" },
@@ -64,11 +64,11 @@ export const PORTAL_PROJECTS: PortalProject[] = [
       { title: "Grow", state: "active" },
     ],
     updates: [
-      { title: "Live", body: "Unideals is live at unideals.in." },
+      { title: "Live", body: "Unideals is live at app.unideals.in." },
       { title: "Launch prep", body: "Product is feature-complete for launch. Final checks before going public." },
     ],
     links: [
-      { label: "unideals.in", href: "https://unideals.in" },
+      { label: "app.unideals.in", href: "https://app.unideals.in" },
       { label: "Case study", href: "/work/unideals" },
     ],
   },
@@ -92,12 +92,50 @@ export const PORTAL_PROJECTS: PortalProject[] = [
     ],
   },
   {
+    slug: "frog",
+    name: "Frog",
+    client: "Imaginum (in-house)",
+    status: "Live",
+    phase: "Live",
+    summary: "A quiet Chromium browser for Windows that puts idle tabs to sleep and blocks ads before they load.",
+    milestones: [
+      { title: "Discovery & plan", state: "done" },
+      { title: "Design", state: "done" },
+      { title: "Build", state: "done" },
+      { title: "Launch", state: "done" },
+    ],
+    updates: [{ title: "Live", body: "Frog is live at frog.imaginum.in." }],
+    links: [
+      { label: "frog.imaginum.in", href: "https://frog.imaginum.in" },
+      { label: "Case study", href: "/work/frog" },
+    ],
+  },
+  {
+    slug: "iflow",
+    name: "iFlow",
+    client: "Imaginum (in-house)",
+    status: "Live",
+    phase: "Live",
+    summary: "Boards, page tracking, meetings and a team wiki in one workspace. We run Imaginum on it.",
+    milestones: [
+      { title: "Discovery & plan", state: "done" },
+      { title: "Design", state: "done" },
+      { title: "Build", state: "done" },
+      { title: "Launch", state: "done" },
+    ],
+    updates: [{ title: "Live", body: "iFlow is live at iflow2.imaginum.in." }],
+    links: [
+      { label: "iflow2.imaginum.in", href: "https://iflow2.imaginum.in" },
+      { label: "Case study", href: "/work/iflow" },
+    ],
+  },
+  {
     slug: "keyko",
     name: "KeyKO",
     client: "Imaginum (in-house)",
     status: "Live",
     phase: "Live",
-    summary: "A hand-drawn stickman fighting game powered by your typing.",
+    summary: "A realistic 3D fighting game you play by typing.",
     milestones: [
       { title: "Discovery & plan", state: "done" },
       { title: "Design", state: "done" },
@@ -108,6 +146,25 @@ export const PORTAL_PROJECTS: PortalProject[] = [
     links: [
       { label: "keyko.imaginum.in", href: "https://keyko.imaginum.in" },
       { label: "Case study", href: "/work/keyko" },
+    ],
+  },
+  {
+    slug: "breachpoint",
+    name: "Breachpoint",
+    client: "Imaginum (in-house)",
+    status: "Live",
+    phase: "Live",
+    summary: "A round-based tactical shooter that runs right in the browser.",
+    milestones: [
+      { title: "Discovery & plan", state: "done" },
+      { title: "Design", state: "done" },
+      { title: "Build", state: "done" },
+      { title: "Launch", state: "done" },
+    ],
+    updates: [{ title: "Live", body: "Breachpoint is live at breachpoint.imaginum.in." }],
+    links: [
+      { label: "breachpoint.imaginum.in", href: "https://breachpoint.imaginum.in" },
+      { label: "Case study", href: "/work/breachpoint" },
     ],
   },
   {
@@ -126,30 +183,11 @@ export const PORTAL_PROJECTS: PortalProject[] = [
     links: [{ label: "Case study", href: "/work/glyph" }],
   },
   {
-    slug: "iflow",
-    name: "iFlow",
-    client: "Imaginum (internal tool)",
-    status: "Used internally",
-    phase: "Small-team version",
-    summary: "The workspace we run Imaginum on. Next: a version for small startups and teams.",
-    milestones: [
-      { title: "Internal build", state: "done" },
-      { title: "Used across the studio", state: "done" },
-      { title: "Version for small teams", state: "active" },
-      { title: "Public release", state: "next" },
-    ],
-    updates: [{ title: "Next version", body: "Building the version for small startups and teams on top of what we use internally." }],
-    links: [
-      { label: "iflow.unideals.in", href: "https://iflow.unideals.in" },
-      { label: "Case study", href: "/work/iflow" },
-    ],
-  },
-  {
     slug: "csed-vit",
     name: "CSED VIT",
     client: "CSED, VIT",
-    status: "Live",
-    phase: "Live",
+    status: "Delivered",
+    phase: "Delivered",
     summary: "The official website for the Centre for Social Entrepreneurship & Development at VIT.",
     milestones: [
       { title: "Discovery & plan", state: "done" },
@@ -157,7 +195,7 @@ export const PORTAL_PROJECTS: PortalProject[] = [
       { title: "Build", state: "done" },
       { title: "Launch", state: "done" },
     ],
-    updates: [{ title: "Live", body: "The site is live at csedvit.com." }],
+    updates: [{ title: "Delivered", body: "The site was delivered at csedvit.com. The deployment is currently paused." }],
     links: [
       { label: "csedvit.com", href: "https://csedvit.com" },
       { label: "Case study", href: "/work/csed-vit" },

@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a1a9c" />
     <meta name="author" content="Imaginum" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -19,33 +21,11 @@
       rel="stylesheet"
     />
 
-    <!-- Site-wide structured data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://imaginum.in/#organization",
-            "name": "Imaginum",
-            "url": "https://imaginum.in/",
-            "logo": "https://imaginum.in/imaginum-logo.png",
-            "email": "imaginum.org@gmail.com",
-            "description": "Product studio from India that designs, builds and launches MVPs, AI-powered products, web platforms and mobile apps.",
-            "sameAs": [
-              "https://www.linkedin.com/company/imaginumorgg/",
-              "https://www.instagram.com/ima.ginum/",
-              "https://x.com/Imaginum_org"
-            ]
-          },
-          { "@type": "WebSite", "@id": "https://imaginum.in/#website", "url": "https://imaginum.in/", "name": "Imaginum", "publisher": { "@id": "https://imaginum.in/#organization" } }
-        ]
-      }
-    </script>
-
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1NRDVMKDDE"></script>
     <script>
+      // Count real visits only, not localhost or previews
+      if (!/(^|\.)imaginum\.in$/.test(location.hostname)) window["ga-disable-G-1NRDVMKDDE"] = true;
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag("js", new Date());

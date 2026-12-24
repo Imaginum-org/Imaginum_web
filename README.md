@@ -34,6 +34,13 @@ Everything lives in `src/data/`, no UI code needed:
 | `roles.ts` | Open roles on /careers (empty = "no openings") |
 | `site.ts` | Email, socials, stats, FAQ, optional WhatsApp / calendar link |
 
+## Visitors and search
+
+- **Visits:** Google Analytics 4 (`G-1NRDVMKDDE`, in `index.html`). Only imaginum.in is counted, never localhost or previews.
+- **Heatmaps and recordings:** Microsoft Clarity. Create a free project at clarity.microsoft.com and put its ID in `clarityId` in `src/data/site.ts`. Client pages are masked.
+- **Canonical address:** `url` in `src/data/site.ts` must match the domain Vercel serves (www), not the one that redirects.
+- **After a deploy with new or changed pages:** `npm run indexnow` tells Bing and other IndexNow engines.
+
 ## Deploy
 
 Vercel: import the repo, framework preset **Vite**. `vercel.json` handles page routing.

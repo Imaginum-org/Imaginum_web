@@ -62,6 +62,55 @@ export function SantaHatArt({ tile = 4, rounded, onLight, className }: { tile?: 
   );
 }
 
+/** Snow settling along the top of a button. Goes inside any `.key`; `seed` shifts the drift so no two look alike. */
+export function SnowCap({ seed = 0 }: { seed?: number }) {
+  if (!useFestive()) return null;
+  return <span aria-hidden className="snow-cap" style={{ ["--snow-x" as string]: `${-3 * ((seed * 23) % 122)}px` }} />;
+}
+
+const BULBS = ["#ff5a5f", "#ffd166", "#ffffff", "#8ea2ff"];
+
+/** Pixel lights hung along an SVG path wherever it runs level: each bulb switches on in turn, then twinkles. */
+export function PixelLights({ d, ready, gap = 54 }: { d: string; ready: boolean; gap?: number }) {
+  const festive = useFestive();
+  if (!festive || !ready) return null;
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d);
+  const bulbs: { x: number; y: number }[] = [];
+  for (let at = gap / 2; at < path.getTotalLength(); at += gap) {
+    const p = path.getPointAtLength(at);
+    const q = path.getPointAtLength(at + 1);
+    if (q.x - p.x < 0.62) break; // too steep to hang from
+    bulbs.push({ x: Math.round(p.x), y: Math.round(p.y) });
+  }
+  return (
+    <g>
+      <defs>
+        {BULBS.map((c, i) => (
+          <radialGradient key={c} id={`bulb-${i}`}>
+            <stop offset="0" stopColor={c} stopOpacity={0.5} />
+            <stop offset="0.45" stopColor={c} stopOpacity={0.14} />
+            <stop offset="1" stopColor={c} stopOpacity={0} />
+          </radialGradient>
+        ))}
+      </defs>
+      {bulbs.map(({ x, y }, i) => {
+        const c = i % BULBS.length;
+        return (
+          <g key={i} transform={`translate(${x} ${y})`} shapeRendering="crispEdges">
+            <path d="M-2 0h4v4h-4z" fill="#c3ceff" />
+            <g className="animate-bulb" style={{ animationDelay: `${0.7 + (i / bulbs.length) * 1.7}s, ${3 + (i % 4) * 0.7}s` }}>
+              <circle cy={11} r={30} fill={`url(#bulb-${c})`} shapeRendering="auto" />
+              <path d="M-4 4h8v10h-8zM-2 14h4v2h-4z" fill={BULBS[c]} />
+              <path d="M-4 4h2v4h-2z" fill="#ffffff" opacity={0.8} />
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 /** 7×7 pixel snowflake, for use with <PixelArt />. */
 export const SNOWFLAKE = [
   "...X...",

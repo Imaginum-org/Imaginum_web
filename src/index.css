@@ -184,6 +184,43 @@ html.lenis, html.lenis body { height: auto; }
     background: #edf0fd;
     color: #0b1446;
   }
+  /*
+   * December: snow that settles on a key (see SnowCap in Festive.tsx). Three
+   * pixel tiles: a left end, a repeating middle and a right end. It builds up
+   * row by row from the bottom; pressing the key shakes it off and it starts
+   * again.
+   */
+  .snow-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -9px;
+    z-index: 1;
+    height: 15px;
+    padding: 0 12px;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2715%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23fff%27 d=%27M3 9h6v3h-6zM9 6h3v3h-3z%27/%3E%3Cpath fill=%27%23cdd6ff%27 d=%27M3 12h6v3h-6zM9 9h3v3h-3z%27/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2715%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 6h3v3h-3zM3 9h3v0h-3zM6 9h3v3h-3z%27/%3E%3Cpath fill=%27%23cdd6ff%27 d=%27M0 9h3v3h-3zM3 9h3v3h-3zM6 12h3v3h-3z%27/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27366%27 height=%2715%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 6h15v3h-15zM15 3h9v6h-9zM24 3h3v9h-3zM27 0h6v12h-6zM33 0h21v9h-21zM54 3h6v6h-6zM60 3h9v6h-9zM69 6h12v3h-12zM81 6h27v3h-27zM108 3h15v6h-15zM123 3h6v9h-6zM129 3h3v6h-3zM132 6h12v3h-12zM144 6h6v3h-6zM150 3h9v6h-9zM159 0h15v9h-15zM174 3h3v6h-3zM177 3h18v6h-18zM195 3h12v9h-12zM207 6h12v3h-12zM219 3h6v6h-6zM225 6h18v3h-18zM243 6h15v3h-15zM258 6h18v3h-18zM276 3h12v6h-12zM288 3h6v9h-6zM294 0h3v12h-3zM297 0h21v9h-21zM318 0h12v9h-12zM330 3h9v6h-9zM339 6h6v3h-6zM345 6h21v3h-21z%27/%3E%3Cpath fill=%27%23cdd6ff%27 d=%27M0 9h15v3h-15zM15 9h9v3h-9zM24 12h3v3h-3zM27 12h6v3h-6zM33 9h21v3h-21zM54 9h6v3h-6zM81 9h27v3h-27zM108 9h15v3h-15zM123 12h6v3h-6zM129 9h3v3h-3zM132 9h12v3h-12zM177 9h18v3h-18zM195 12h12v3h-12zM207 9h12v3h-12zM219 9h6v3h-6zM225 9h18v3h-18zM258 9h18v3h-18zM276 9h12v3h-12zM288 12h6v3h-6zM294 12h3v3h-3zM297 9h21v3h-21zM345 9h21v3h-21z%27/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, repeat-x;
+    background-position: left top, right top, var(--snow-x, 0) top;
+    background-origin: border-box, border-box, content-box;
+    background-clip: border-box, border-box, content-box;
+    animation: snow-settle 9s steps(5) 2s both;
+  }
+  .key:active .snow-cap {
+    animation: none;
+    clip-path: inset(100% 0 0 0);
+  }
+  @keyframes snow-settle {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
   /* Tiny corner legend, like the symbol printed on a real key */
   .key-legend {
     position: absolute;

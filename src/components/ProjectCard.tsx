@@ -9,8 +9,8 @@ import { ICONS, PixelArt } from "./Pixel";
 import { toast } from "./ui/toast";
 
 /**
- * The one "View site" key. Live projects open their site; anything not live
- * yet answers with a pixel toast instead.
+ * The one "View site" key. Live projects open their site; anything that
+ * can't be opened right now answers with a pixel toast instead.
  */
 export function SiteButton({ project, size = "md", light, className }: { project: Project; size?: "md" | "lg"; light?: boolean; className?: string }) {
   const cls = cn(
@@ -54,7 +54,7 @@ export function SiteButton({ project, size = "md", light, className }: { project
  * key doesn't open it yet (e.g. launching soon, but the domain is up).
  */
 export function SiteLink({ project, className }: { project: Project; className?: string }) {
-  if (!project.url || project.access !== "Public" || project.status === "Live") return null;
+  if (!project.url || project.access !== "Public" || project.status === "Live" || project.status === "Delivered") return null;
   return (
     <a
       href={project.url}
@@ -97,7 +97,7 @@ export default function ProjectCard({ project, reverse, index }: { project: Proj
               <span className="rounded-full bg-cobalt-soft px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-cobalt">{project.kind}</span>
               <AccessChip access={project.access} />
             </span>
-            {index !== undefined && <span className="font-mono text-[12px] text-muted">{String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</span>}
+            {index !== undefined && <span className="shrink-0 self-start whitespace-nowrap pt-1 font-mono text-[12px] text-muted">{String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</span>}
           </div>
 
           <Link to={`/work/${project.slug}`} className="mt-6 block">

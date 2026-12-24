@@ -20,7 +20,7 @@ export default function CaseStudy() {
       <Seo
         title={`${project.name} case study`}
         description={`${project.name}: ${project.tagline} ${project.summary}`}
-        image={project.image}
+        image={`/work/og/${project.slug}.jpg`}
         schema={graph(breadcrumbs([{ name: "Work", path: "/work" }, { name: project.name, path: `/work/${project.slug}` }]), projectSchema(project))}
       />
 
@@ -33,7 +33,10 @@ export default function CaseStudy() {
           </Reveal>
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <div>
-              <Words as="h1" text={`*${project.name.replace(/ /g, " ")}*`} className="text-[clamp(3.25rem,10vw,8.5rem)] leading-[0.85]" />
+              {/* Pixel type is wide: long names step down so they always fit the column and the phone */}
+              <div style={{ fontSize: `min(clamp(3.25rem, 10vw, 8.5rem), ${(68 / project.name.length).toFixed(2)}rem, calc((100vw - 2.5rem) / ${project.name.length}))` }}>
+                <Words as="h1" text={`*${project.name.replace(/ /g, " ")}*`} className="leading-[0.85]" />
+              </div>
               <Reveal delay={0.2}>
                 <p className="mt-6 max-w-xl text-[clamp(1.35rem,2.4vw,2rem)] leading-snug tracking-tight">{project.tagline}</p>
               </Reveal>

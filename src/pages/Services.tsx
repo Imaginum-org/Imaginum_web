@@ -14,8 +14,8 @@ export default function Services() {
   return (
     <>
       <Seo
-        title="Services"
-        description="MVPs in weeks, AI-powered products, web platforms and SaaS, mobile apps, automation and launch websites, built end to end by Imaginum. Fixed-scope projects, MVP sprints and monthly retainers."
+        title="MVP, AI, Web & Mobile App Development Services"
+        description="MVPs in weeks, AI-powered products, web platforms and SaaS, mobile apps, automation and launch websites, built end to end by Imaginum. Fixed-scope projects, MVP sprints and ongoing partnerships."
         schema={graph(breadcrumbs([{ name: "Services", path: "/services" }]), services(), faqPage(FAQ))}
       />
       <PageHero label="Services" icon="sparkle" title="We *build* products that ship." intro="One team from idea to launch. Pick what you need, or let us own it end to end.">
@@ -32,7 +32,7 @@ export default function Services() {
           index="01"
           label="Ways to work together"
           title="Pick the *model* that fits."
-          intro="Every project starts with a free call and a written scope. We quote per project once we understand what you need."
+          intro="Every project starts with a free call and a written scope. We shape the plan with you once we understand what you need."
         />
         <div className="swipe-row grid grid-cols-1 gap-5 lg:grid-cols-3">
           {ENGAGEMENTS.map((e, i) => (
@@ -60,7 +60,7 @@ export default function Services() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-10">
-                  <Button to="/contact#brief" variant={e.featured ? "light" : "dark"} size="lg" className="w-full" arrow>Get a quote</Button>
+                  <Button to="/contact#brief" variant={e.featured ? "light" : "dark"} size="lg" className="w-full" arrow>Tell us what you need</Button>
                 </div>
               </div>
             </Reveal>

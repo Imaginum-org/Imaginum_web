@@ -48,7 +48,8 @@ export default function Layout() {
         Skip to content
       </a>
       <Navbar />
-      <main id="main">
+      {/* Client pages are blanked out in heatmap recordings */}
+      <main id="main" {...(/^\/(login|portal)/.test(pathname) && { "data-clarity-mask": "true" })}>
         <Outlet />
       </main>
       <Footer />

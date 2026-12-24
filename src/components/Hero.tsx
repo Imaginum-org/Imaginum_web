@@ -1,18 +1,14 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { motion } from "framer-motion";
 import { EASE } from "./ui/motion";
 import { useIntroDone } from "@/lib/intro";
 import { Button } from "./ui/primitives";
-import { PixelSnow, SantaHatArt, useFestive } from "./Festive";
+import { PixelLights, PixelSnow } from "./Festive";
+import PixelGlobe from "./PixelGlobe";
 
 export default function Hero() {
   // Everything waits for the pixel loader, then plays in.
   const ready = useIntroDone();
-  const festive = useFestive();
-  // The vertical wordmark slides out and fades over the first scroll
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 320], [1, 0]);
-  const x = useTransform(scrollY, [0, 320], ["50%", "85%"]);
 
   return (
     <section data-tone="cobalt" data-anim className="dot-grid relative flex min-h-[100svh] flex-col overflow-hidden">
@@ -26,22 +22,17 @@ export default function Hero() {
       {/* Hairline with the rounded corner: draws itself in from the left on load */}
       <HeroLine />
 
-      {/* IMAGINUM, vertical, half past the right edge */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden items-center md:flex">
-        <motion.div style={{ x, opacity }} className="will-change-transform">
-          <motion.span
-            initial={{ y: 60, opacity: 0 }}
-            animate={ready ? { y: 0, opacity: 1 } : undefined}
-            transition={{ duration: 1.2, delay: 0.4, ease: EASE }}
-            className="block font-pixel font-bold uppercase leading-none text-white/90 [writing-mode:vertical-rl]"
-            style={{ fontSize: "clamp(5rem, 13.5svh, 9.5rem)" }}
-          >
-            Imaginum
-          </motion.span>
-        </motion.div>
-      </div>
+      {/* The world, spinning in pixels: "shipped" goes everywhere from here */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={ready ? { opacity: 1 } : undefined}
+        transition={{ duration: 0.8, delay: 0.3 }}
+        className="absolute bottom-[140px] right-[-84px] z-[1] w-[276px] [@media(max-width:639px)_and_(max-height:740px)]:right-[-64px] [@media(max-width:639px)_and_(max-height:740px)]:w-[190px] sm:right-[-60px] sm:w-[360px] md:bottom-auto md:right-[-40px] md:top-[13svh] md:w-[min(46vw,64svh)] lg:right-[max(56px,calc((100vw-1360px)/2-40px))] lg:top-[11svh] lg:w-[min(42vw,68svh)]"
+      >
+        <PixelGlobe ready={ready} className="w-full" />
+      </motion.div>
 
-      <div className="container-x relative z-[2] flex flex-1 flex-col pt-36 md:pt-0">
+      <div className="container-x pointer-events-none relative z-[2] flex flex-1 flex-col pt-36 md:pt-0 [&_a]:pointer-events-auto">
         <div className="relative grid flex-1 md:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -49,14 +40,8 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
             className="flex flex-col justify-center md:col-span-2 md:h-[54svh] md:pt-24"
           >
-            {festive && (
-              <span className="mb-6 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.08] py-1.5 pl-2.5 pr-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/90 backdrop-blur">
-                <SantaHatArt tile={2.2} className="-mt-0.5 -rotate-12" />
-                Happy holidays from Imaginum
-              </span>
-            )}
             <p className="max-w-[360px] text-[17px] leading-[1.45] text-white/95">
-              We're a product studio that takes ideas from first call to launched product, and we prove it by running our own, like Unideals and iFlow.
+              Imaginum is a product studio that takes ideas from first call to launched product. We prove it by running our own, like Unideals and iFlow.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button to="/contact" variant="light" size="lg" arrow legend="↵" className="w-full sm:w-[214px]">Start a project</Button>
@@ -68,7 +53,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : undefined}
             transition={{ duration: 1, delay: 0.8 }}
-            className="mt-14 font-mono text-[12.5px] uppercase leading-[1.7] tracking-[0.14em] text-white/90 lg:absolute lg:left-[56%] lg:top-[44svh] lg:mt-0"
+            className="mt-14 font-mono text-[12.5px] uppercase leading-[1.7] tracking-[0.14em] text-white/90 md:mb-10 md:mt-10 md:self-end"
           >
             We build for founders
             <br />
@@ -81,11 +66,14 @@ export default function Hero() {
             { t: "Ideas", cls: "font-pixel text-[clamp(4.25rem,10vw,9rem)] font-bold uppercase leading-[0.78]", d: 0.2 },
             { t: "Shipped.", cls: "text-[clamp(3.5rem,9.5vw,8.5rem)] font-normal leading-[0.82] tracking-[-0.035em]", d: 0.32 },
           ].map((w) => (
-            <span key={w.t} className="overflow-hidden pb-[0.06em]" aria-hidden>
-              <motion.span className={`block ${w.cls}`} initial={{ y: "105%" }} animate={ready ? { y: "0%" } : undefined} transition={{ duration: 1.1, delay: w.d, ease: EASE }}>
-                {w.t}
-              </motion.span>
-            </span>
+            <Fragment key={w.t}>
+              {" "}
+              <span className={`-mb-[0.2em] overflow-hidden pb-[0.26em] ${w.cls}`} aria-hidden>
+                <motion.span className="block" initial={{ y: "130%" }} animate={ready ? { y: "0%" } : undefined} transition={{ duration: 1.1, delay: w.d, ease: EASE }}>
+                  {w.t}
+                </motion.span>
+              </span>
+            </Fragment>
           ))}
         </h1>
       </div>
@@ -128,6 +116,7 @@ function HeroLine() {
             animate={ready ? { pathLength: 1 } : undefined}
             transition={{ duration: 2, ease: [0.65, 0, 0.35, 1], delay: 0.55 }}
           />
+          <PixelLights d={d} ready={ready} />
         </svg>
       )}
       {/* A pixel "pen tip" rides the line while it draws, then fades */}

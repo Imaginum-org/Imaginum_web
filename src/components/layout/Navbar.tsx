@@ -9,6 +9,7 @@ import { useAccount } from "@/lib/auth";
 import { Home, User } from "lucide-react";
 import { Button, type Tone } from "../ui/primitives";
 import { IM_MASK, PixelArt } from "../Pixel";
+import { SnowCap } from "../Festive";
 
 /** The pixelated iM mark, drawn in currentColor. */
 export function LogoMark({ className }: { className?: string }) {
@@ -168,6 +169,7 @@ export default function Navbar() {
             aria-label={acct.label}
             className={cn("key inline-flex h-10 items-center gap-2 px-3 text-[14px] font-medium xl:px-3.5", light ? "key-outline" : "key-ghost")}
           >
+            <SnowCap seed={3} />
             <acct.Icon className="relative size-4" strokeWidth={1.8} />
             <span className="relative hidden xl:inline">{acct.label}</span>
           </Link>

@@ -41,7 +41,8 @@ export default function TeamGrid() {
             <MemberCard member={m} i={i} onOpen={() => setIndex(i)} />
           </Reveal>
         ))}
-        <Reveal delay={(TEAM.length % 4) * 0.07}>
+        {/* The open seat stretches to finish its row, so the grid never ends in a hole */}
+        <Reveal delay={(TEAM.length % 4) * 0.07} className={cn(TEAM.length % 2 === 0 && "sm:col-span-2", TEAM.length % 4 === 2 ? "lg:col-span-2" : "lg:col-span-1")}>
           <OpenSeat n={TEAM.length} />
         </Reveal>
       </div>
@@ -127,37 +128,84 @@ function Portrait({ member: m, className, eager }: { member: Member; className?:
   );
 }
 
-/** The last card: the team is growing, and the next seat could be yours. */
+/** Seat pixels that haven't landed yet: they drift outside the figure until the card is hovered. */
+const SEAT = ICONS.person.flatMap((row, y) => [...row].flatMap((c, x) => (c === "X" ? [{ x, y }] : [])));
+const scatter = (i: number) => {
+  const r = (n: number) => {
+    const v = Math.sin((i + 1) * n) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  return r(12.9898) > 0.62 ? { x: (r(78.233) - 0.5) * 9, y: (r(37.719) - 0.75) * 7 } : { x: 0, y: 0 };
+};
+
+/**
+ * The last card is the odd one out on purpose: no photo, no white card, just
+ * a dashed frame someone has selected, a figure still being assembled and a
+ * "You" cursor. Hover it and the missing pixels fall into place.
+ */
 function OpenSeat({ n }: { n: number }) {
   return (
-    <Link to="/careers" className={cardCls} aria-label="This could be you: see open roles">
-      {/* Same panel as a member card, with an empty seat waiting to be filled */}
-      <div className="dot-grid relative aspect-[4/4.1] overflow-hidden rounded-[20px] bg-cobalt dot-grid-white">
-        <div aria-hidden className="absolute -right-24 -top-24 size-80 bg-[radial-gradient(closest-side,rgba(58,85,255,0.7),transparent)] opacity-80 transition-opacity duration-700 group-hover:opacity-100" />
-        <span
-          aria-hidden
-          className="absolute inset-x-0 top-[14%] select-none text-center font-pixel text-[clamp(1.75rem,2.35vw,2.2rem)] font-bold uppercase leading-none text-transparent [background-clip:text] [-webkit-background-clip:text] bg-[linear-gradient(100deg,rgba(255,255,255,0.2)_35%,rgba(255,255,255,0.65)_50%,rgba(255,255,255,0.1)_65%)] bg-[length:300%_100%] bg-[position:100%_0] transition-[background-position,letter-spacing] duration-[1100ms] ease-out group-hover:bg-[position:0%_0] group-hover:tracking-[0.06em]"
-        >
-          You?
+    <Link
+      to="/careers"
+      aria-label="This could be you: see open roles"
+      className="group relative flex h-full w-full flex-col rounded-[28px] bg-cobalt-soft/60 p-2.5 text-left transition-colors duration-500 hover:bg-cobalt-soft"
+    >
+      {/* Marching selection frame */}
+      <svg aria-hidden data-anim className="pointer-events-none absolute inset-0 size-full overflow-visible text-cobalt/45 transition-colors duration-500 group-hover:text-cobalt">
+        <rect x="1" y="1" rx="27" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="8 8" className="animate-[dash_1.1s_linear_infinite] [--dash:-16]" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
+      </svg>
+
+      <div className="dot-grid relative aspect-[4/4.1] overflow-hidden rounded-[20px] [container-type:inline-size] sm:aspect-[2/1] lg:aspect-auto lg:min-h-0 lg:flex-1">
+        <span aria-hidden className="absolute left-[6%] top-1/2 hidden -translate-y-1/2 select-none font-pixel text-[15cqw] font-bold uppercase leading-[0.85] text-cobalt/[0.13] transition-colors duration-700 group-hover:text-cobalt/25 sm:block">
+          Your
+          <br />
+          seat
         </span>
-        <div className="absolute inset-x-4 top-4 flex items-start justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-white/70">
+        <div className="absolute inset-x-4 top-4 flex items-start justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-cobalt/70">
           <span>IMG—{num(n)}</span>
-          <span className="bg-white px-2 py-1 font-pixel text-[10px] font-bold tracking-[0.04em] text-cobalt">
+          <span className="bg-cobalt px-2 py-1 font-pixel text-[10px] font-bold tracking-[0.04em] text-white">
             Open<span className="animate-blink">_</span>
           </span>
         </div>
-        <div className="absolute inset-x-0 bottom-0 flex h-[84%] items-end justify-center pb-[14px] text-white/25 transition-colors duration-500 group-hover:text-white/45">
-          <PixelArt mask={ICONS.person} tile={1} variant="solid" className="h-[56%] max-h-[230px] w-auto" />
-        </div>
-        <Dither className="absolute inset-x-0 bottom-0 text-white" />
+
+        {/* The figure, a few pixels short */}
+        <svg viewBox="-3 -5 17 16" className="absolute inset-x-0 bottom-0 mx-auto h-[82%] overflow-visible text-cobalt sm:left-[42%]" aria-hidden>
+          {SEAT.map(({ x, y }) => (
+            <rect key={`g-${x}-${y}`} x={x + 0.08} y={y + 0.08} width={0.84} height={0.84} fill="none" stroke="currentColor" strokeOpacity={0.28} strokeWidth={0.06} />
+          ))}
+          {SEAT.map(({ x, y }, i) => {
+            const d = scatter(i);
+            const loose = d.x !== 0;
+            return (
+              <rect
+                key={`p-${x}-${y}`}
+                x={x + 0.06}
+                y={y + 0.06}
+                width={0.88}
+                height={0.88}
+                fill="currentColor"
+                className={cn("transition-[transform,opacity] duration-700 ease-out group-hover:[transform:none] group-hover:opacity-100", loose ? "opacity-40" : "opacity-90")}
+                style={{ transform: loose ? `translate(${d.x.toFixed(2)}px, ${d.y.toFixed(2)}px)` : undefined, transitionDelay: `${(i % 9) * 25}ms` }}
+              />
+            );
+          })}
+        </svg>
+
+        {/* Someone is already on the canvas */}
+        <span className="absolute left-[58%] top-[34%] text-cobalt-light sm:left-[74%] transition-transform duration-700 ease-out group-hover:-translate-x-6 group-hover:translate-y-5">
+          <svg viewBox="0 0 16 16" className="size-5 drop-shadow" aria-hidden>
+            <path d="M1.5 1.5 L14 6.6 L8.4 8.4 L6.6 14 Z" fill="currentColor" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+          </svg>
+          <span className="absolute left-4 top-4 rounded-lg rounded-tl-none bg-cobalt-light px-2.5 py-1 text-[12.5px] font-medium text-white shadow-lg">You?</span>
+        </span>
       </div>
 
-      <div className="flex items-center justify-between gap-3 px-3 pb-2.5 pt-4">
+      <div className="mt-auto flex items-center justify-between gap-3 px-3 pb-2.5 pt-4">
         <div className="min-w-0">
           <p className="truncate text-[20px] font-medium tracking-tight">This could be you</p>
           <p className="mt-0.5 truncate text-[13.5px] text-muted">Open seat · See roles</p>
         </div>
-        <span className="key key-white grid size-10 shrink-0 place-items-center !rounded-[10px] text-cobalt">
+        <span className="key key-blue grid size-10 shrink-0 place-items-center !rounded-[10px]">
           <ArrowRight className="relative size-4 transition-transform duration-500 group-hover:translate-x-0.5" strokeWidth={2.2} />
         </span>
       </div>

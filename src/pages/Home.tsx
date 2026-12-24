@@ -11,20 +11,20 @@ import { ICONS, PixelArt } from "@/components/Pixel";
 import { Counter, Reveal, Words } from "@/components/ui/motion";
 import { ArrowLink, Section, SectionHead, Seo } from "@/components/ui/primitives";
 import { PROJECTS } from "@/data/projects";
-import { faqPage, graph, organization, website } from "@/lib/seo";
+import { faqPage, graph } from "@/lib/seo";
 import { FAQ, SITE, STATS } from "@/data/site";
 
 const WHY = [
   { n: "01", title: "We think like founders", body: "We run our own products, so we care about users and growth, not just finishing tickets." },
   { n: "02", title: "One team, start to finish", body: "No hand-offs between agencies. The people on your first call are the people who build it." },
   { n: "03", title: "A working link every week", body: "You see real progress on a live link every week, never a slide deck." },
-  { n: "04", title: "We stay after launch", body: "Fixes, improvements and a retainer if you want us to keep shipping." },
+  { n: "04", title: "We stay after launch", body: "Fixes, improvements and an ongoing partnership if you want us to keep shipping." },
 ];
 
 export default function Home() {
   return (
     <>
-      <Seo title="Imaginum" description={SITE.description} schema={graph(organization, website, faqPage(FAQ))} />
+      <Seo title="Imaginum" description={SITE.description} schema={graph(faqPage(FAQ))} />
       <Hero />
       <Marquee />
 
@@ -78,7 +78,7 @@ export default function Home() {
           label="Services"
           title="What we *build* for you."
           intro="From a launch site to a full product with AI built in. One team takes you from idea to launch."
-          action={<ArrowLink to="/services">Services & pricing</ArrowLink>}
+          action={<ArrowLink to="/services">All services</ArrowLink>}
         />
         <ServiceGrid />
       </Section>

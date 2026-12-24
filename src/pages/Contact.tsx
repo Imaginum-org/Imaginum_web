@@ -9,7 +9,6 @@ import { breadcrumbs, graph } from "@/lib/seo";
 import { telUrl } from "@/lib/forms";
 import { SERVICES } from "@/data/services";
 
-const BUDGETS = ["Under ₹50k", "₹50k – ₹2L", "₹2L – ₹5L", "₹5L+", "Not sure yet"];
 const TIMELINES = ["As soon as possible", "Within a month", "1–3 months", "Just exploring"];
 
 export default function Contact() {
@@ -27,7 +26,7 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact"
+        title="Contact: Book a Free Call"
         description="Book a free 30-minute call with the Imaginum team, or send a project brief. We reply within 24 hours."
         schema={graph(breadcrumbs([{ name: "Contact", path: "/contact" }]), { "@type": "ContactPage", url: `${SITE.url}/contact`, about: { "@id": `${SITE.url}/#organization` } })}
       />
@@ -48,7 +47,7 @@ export default function Contact() {
               <ul className="mt-10 space-y-5">
                 {[
                   "Talk directly with the team about your idea",
-                  "Get honest advice on scope, timeline and budget",
+                  "Get honest advice on scope, timeline and approach",
                   "Leave with clear next steps, whether or not we work together",
                 ].map((t, i) => (
                   <li key={t} className="flex items-start gap-4 text-[17px]">
@@ -105,13 +104,7 @@ export default function Contact() {
                     <option>Something else</option>
                   </select>
                 </Field>
-                <Field label="Budget">
-                  <select name="budget" required defaultValue="" className="field">
-                    <option value="" disabled>Choose a range</option>
-                    {BUDGETS.map((b) => <option key={b}>{b}</option>)}
-                  </select>
-                </Field>
-                <Field label="Timeline">
+                <Field label="Timeline" full>
                   <select name="timeline" required defaultValue="" className="field">
                     <option value="" disabled>When do you want to start?</option>
                     {TIMELINES.map((t) => <option key={t}>{t}</option>)}

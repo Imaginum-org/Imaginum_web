@@ -132,7 +132,7 @@ export const ICONS = {
     "X.......X",
     ".XXXXXXX.",
   ],
-  /** Step: scope & quote */
+  /** Step: scope & plan */
   document: [
     "XXXXXXX..",
     "X.....XX.",
@@ -383,19 +383,3 @@ export const IM_MASK: string[] = [
   "XXXX........oXXX",
   "XXXX........oXXX",
 ];
-
-/** 5×7 pixel letters, used to build words out of tiles. */
-const GLYPHS: Record<string, string[]> = {
-  I: ["XXXXX", "..X..", "..X..", "..X..", "..X..", "..X..", "XXXXX"],
-  M: ["X...X", "XX.XX", "X.X.X", "X.X.X", "X...X", "X...X", "X...X"],
-  A: [".XXX.", "X...X", "X...X", "XXXXX", "X...X", "X...X", "X...X"],
-  G: [".XXXX", "X....", "X....", "X..XX", "X...X", "X...X", ".XXX."],
-  N: ["X...X", "XX..X", "X.X.X", "X..XX", "X...X", "X...X", "X...X"],
-  U: ["X...X", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
-};
-
-export function wordMask(word: string): string[] {
-  return Array.from({ length: 7 }, (_, y) =>
-    [...word.toUpperCase()].map((ch) => (GLYPHS[ch] ?? GLYPHS.I)[y]).join("."),
-  );
-}

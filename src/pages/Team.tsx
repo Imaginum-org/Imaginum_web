@@ -14,7 +14,7 @@ const STORY = [
 export default function Team() {
   return (
     <>
-      <Seo title="Team" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh, Aditya Narayan, Ashutosh Dash and Utkarsh Raj." schema={graph(breadcrumbs([{ name: "Team", path: "/team" }]), people())} />
+      <Seo title="Team & Founders" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh, Aditya Narayan, Ashutosh Dash and Utkarsh Raj." schema={graph(breadcrumbs([{ name: "Team", path: "/team" }]), people())} />
       <PageHero
         label="Team"
         icon="people"

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import type { ProjectStatus } from "@/data/projects";
 import { Reveal, Words } from "./motion";
 import { HERO_ICONS, PixelArt, type IconName } from "../Pixel";
+import { SnowCap } from "../Festive";
 
 /* ---------- Buttons ---------- */
 
@@ -43,6 +44,7 @@ export function Button({ to, href, variant = "light", size = "md", className, ch
   );
   const inner = (
     <>
+      <SnowCap seed={typeof children === "string" ? children.length : 0} />
       {legend && <span className="key-legend">{legend}</span>}
       <span className="relative">{children}</span>
       {arrow && <ArrowRight className="relative size-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />}
@@ -65,6 +67,7 @@ export function ArrowLink({ to, href, children, className }: { to?: string; href
   const Icon = href ? ArrowUpRight : ArrowRight;
   const inner = (
     <>
+      <SnowCap seed={typeof children === "string" ? children.length : 0} />
       <span className="relative">{children}</span>
       <Icon className="relative size-4 transition-transform duration-300 group-hover/al:translate-x-0.5" strokeWidth={1.8} />
     </>
@@ -166,6 +169,7 @@ const statusColor: Record<ProjectStatus, string> = {
   "Launching soon": "bg-amber-400",
   "In progress": "bg-sky-400",
   "Used internally": "bg-violet-400",
+  Delivered: "bg-cobalt-light",
 };
 
 export function Status({ status, className }: { status: ProjectStatus; className?: string }) {

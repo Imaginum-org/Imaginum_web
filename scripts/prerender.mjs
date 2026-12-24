@@ -47,6 +47,10 @@ function write(file, content) {
 for (const route of routes) {
   write(route === "/" ? "index.html" : `${route.slice(1)}.html`, await page(route));
 }
+// Private pages: just the app shell, kept out of search results
+for (const [file, title] of [["login", "Client login"], ["portal", "Client portal"]]) {
+  write(`${file}.html`, template.replace("</head>", `    <title data-pre="">${title} | ${SITE.name}</title>\n    <meta data-pre="" name="robots" content="noindex, nofollow" />\n  </head>`));
+}
 // Fallback for unknown URLs (and GitHub Pages)
 write("404.html", await page("/404"));
 
@@ -70,7 +74,7 @@ write(
 
 > ${SITE.description}
 
-Imaginum is a small product studio from India, founded by a team that started building together in college. We take products from first call to launch for founders and teams, and we run our own products. Contact: ${SITE.email}.
+Imaginum (imaginum.in) is a small product studio from India, co-founded by Sarthak Krishak and Kamal Sinha with a team that started building together in college. It is a software company and is not related to the 2005 animated film of the same name. We take products from first call to launch for founders and teams, and we run our own products. Contact: ${SITE.email}.
 
 ## Pages
 

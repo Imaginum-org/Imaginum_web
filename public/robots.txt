@@ -1,8 +1,6 @@
 # Imaginum: search engines and AI assistants are welcome to read this site.
 User-agent: *
 Allow: /
-Disallow: /login
-Disallow: /portal
 
 # AI crawlers and assistants (explicitly allowed)
 User-agent: GPTBot
@@ -23,7 +21,5 @@ User-agent: cohere-ai
 User-agent: DuckAssistBot
 User-agent: YouBot
 Allow: /
-Disallow: /login
-Disallow: /portal
 
-Sitemap: https://imaginum.in/sitemap.xml
+Sitemap: https://www.imaginum.in/sitemap.xml
