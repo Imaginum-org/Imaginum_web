@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { ProjectStatus } from "@/data/projects";
 import { Reveal, Words } from "./motion";
-import Keypad, { type PadKey } from "../Keypad";
+import Voxels from "../Voxels";
+import type { Model } from "@/data/voxels";
 import { PixelSnow, SnowCap } from "../Festive";
 
 /* ---------- Buttons ---------- */
@@ -134,7 +135,7 @@ export function SectionHead({ index, label, title, intro, action, className }: {
 }
 
 /** Interior page hero: text on the left, the page's own macro pad on the right. */
-export function PageHero({ label, title, intro, children, pad, cols = 3, beat }: { label: string; title: string; intro: string; children?: ReactNode; pad?: readonly PadKey[]; cols?: number; beat?: number }) {
+export function PageHero({ label, title, intro, children, models }: { label: string; title: string; intro: string; children?: ReactNode; models?: readonly Model[] }) {
   return (
     <header data-tone="cobalt" data-anim className="dot-grid relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-20 size-[760px] bg-[radial-gradient(closest-side,rgba(58,85,255,0.45),transparent)]" />
@@ -150,7 +151,7 @@ export function PageHero({ label, title, intro, children, pad, cols = 3, beat }:
             {children && <div className="mt-10 flex flex-wrap gap-4">{children}</div>}
           </Reveal>
         </div>
-        {pad && <Keypad keys={pad} cols={cols} beat={beat} title={label} className="hidden w-full max-w-[540px] justify-self-end lg:block" />}
+        {models && <Voxels models={models} title={label} className="hidden w-full max-w-[430px] justify-self-end lg:-my-10 lg:block" />}
       </div>
     </header>
   );

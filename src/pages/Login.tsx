@@ -3,9 +3,9 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, useAnimationControls } from "framer-motion";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { ICONS, PixelArt } from "@/components/Pixel";
-import Keypad from "@/components/Keypad";
+import Voxels from "@/components/Voxels";
 import { PixelSnow } from "@/components/Festive";
-import { LOGIN_PAD } from "@/data/pads";
+import { LOGIN } from "@/data/voxels";
 import { Reveal, Words } from "@/components/ui/motion";
 import { Field } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
@@ -58,7 +58,7 @@ export default function Login() {
                 Milestones, weekly updates and every link you need, in one place. Log in with the details your Imaginum contact shared with you.
               </p>
             </Reveal>
-            <Keypad keys={LOGIN_PAD} cols={3} beat={620} title="Keypad" className="-mb-10 mt-4 hidden w-[min(420px,56svh)] lg:block" />
+            <Voxels models={LOGIN} title="Client portal" className="mt-10 hidden w-[min(300px,38svh)] lg:block" />
           </div>
 
           <Reveal delay={0.15}>

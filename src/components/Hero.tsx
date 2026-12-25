@@ -4,8 +4,8 @@ import { EASE } from "./ui/motion";
 import { useIntroDone } from "@/lib/intro";
 import { Button } from "./ui/primitives";
 import { PixelLights, PixelSnow } from "./Festive";
-import Keypad from "./Keypad";
-import { HOME_PAD } from "@/data/pads";
+import Voxels from "./Voxels";
+import { HOME } from "@/data/voxels";
 
 export default function Hero() {
   // Everything waits for the pixel loader, then plays in.
@@ -40,12 +40,12 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Everything we've shipped, one key each, and a ninth for the visitor's idea */}
-          <Keypad
-            keys={HOME_PAD}
-            cols={3}
-            title="Our products, as keys"
-            className="mx-auto mt-1 w-full max-w-[350px] md:absolute md:right-[-24px] md:top-[15svh] md:mt-0 md:w-[min(48vw,74svh)] md:max-w-none lg:right-[-8px] lg:top-[13svh] lg:w-[min(45vw,82svh,660px)] lg:[@media(max-height:740px)]:w-[min(40vw,66svh)]"
+          {/* The headline, acted out: an idea becomes a product, and the product ships */}
+          <Voxels
+            models={HOME}
+            title="An idea being built and shipped"
+            className="mx-auto mt-2 w-full max-w-[264px] [@media(max-width:767px)_and_(max-height:740px)]:max-w-[200px] md:absolute md:inset-y-0 md:right-[-12px] md:mt-0 md:w-[min(37vw,49svh)] md:max-w-none md:pt-[13svh] lg:right-[-28px] lg:w-[min(35vw,53svh)] lg:[@media(max-height:820px)]:w-[min(35vw,47svh)]"
+            captionClassName="lg:absolute lg:bottom-[42px] lg:right-[28px]"
           />
 
           <motion.p

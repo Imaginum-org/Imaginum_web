@@ -1,6 +1,6 @@
 import { ICONS, PixelArt, type IconName } from "@/components/Pixel";
 import { SnowCap } from "@/components/Festive";
-import { CAREERS_PAD } from "@/data/pads";
+import { CAREERS } from "@/data/voxels";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import ApplyForm from "@/components/ApplyForm";
@@ -40,8 +40,7 @@ export default function Careers() {
       />
       <PageHero
         label="Careers"
-        pad={CAREERS_PAD}
-        cols={2}
+        models={CAREERS}
         title="*Build* with us."
         intro="We're a young studio shipping real products. If you'd rather ship than just study, we'd love to hear from you."
       >

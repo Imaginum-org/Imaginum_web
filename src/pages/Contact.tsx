@@ -1,4 +1,4 @@
-import { CONTACT_PAD } from "@/data/pads";
+import { CONTACT } from "@/data/voxels";
 import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, CalendarDays, Mail, MessageCircle, Phone } from "lucide-react";
 import BookCall from "@/components/BookCall";
@@ -33,7 +33,7 @@ export default function Contact() {
       />
       <PageHero
         label="Contact"
-        pad={CONTACT_PAD}
+        models={CONTACT}
         title="Let's *talk.*"
         intro="We're taking on our first founding clients, so you'll talk to the people who build, not a sales team. Book a call, or send a brief if you prefer writing."
       />

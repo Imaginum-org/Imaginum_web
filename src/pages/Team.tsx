@@ -1,4 +1,4 @@
-import { TEAM_PAD } from "@/data/pads";
+import { TEAM_SET } from "@/data/voxels";
 import TeamGrid from "@/components/TeamGrid";
 import { Reveal, Words } from "@/components/ui/motion";
 import { breadcrumbs, graph, people } from "@/lib/seo";
@@ -18,7 +18,7 @@ export default function Team() {
       <Seo title="Team & Founders" description="Meet the team behind Imaginum: co-founders Sarthak Krishak and Kamal Sinha, with Anurag Adarsh, Aditya Narayan, Ashutosh Dash and Utkarsh Raj." schema={graph(breadcrumbs([{ name: "Team", path: "/team" }]), people())} />
       <PageHero
         label="Team"
-        pad={TEAM_PAD}
+        models={TEAM_SET}
         title="The *people* behind it."
         intro="A small team that started building together in college and never stopped. Two co-founders, a growing core team, and room for more."
       />
