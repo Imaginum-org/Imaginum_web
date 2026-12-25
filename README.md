@@ -13,12 +13,18 @@ npm run dev
 
 ## Forms
 
-Contact (call booking + project brief) and Careers forms send to `imaginum.org@gmail.com`.
+Contact (call booking + project brief) and Careers forms are saved to the studio database and show up at admin.imaginum.in (code in `../Imaginum_admin`). Booking times that are taken or blocked there can't be picked on the site.
+
+To also get an email for each one at `imaginum.org@gmail.com`:
 
 1. Get a free access key at [web3forms.com](https://web3forms.com) using that email.
 2. Copy `.env.example` to `.env` and set `VITE_WEB3FORMS_KEY` (on Vercel, add it under Project → Settings → Environment Variables).
 
-Without a key (or if Web3Forms is down), the form shows a "One last step" panel instead: the message is already written and the visitor sends it with Gmail, their email app or copy-paste. Nothing is lost to a mail app that never opened.
+If the database and the email copy both fail, the form shows a "One last step" panel instead: the message is already written and the visitor sends it with Gmail, their email app or copy-paste.
+
+## Client portal
+
+Logins, projects and updates at `/portal` come from the same database. Manage them at admin.imaginum.in, no redeploy needed.
 
 To let visitors call or WhatsApp you, set `phone` and `whatsapp` in `src/data/site.ts`. "Call us" and WhatsApp buttons then appear on Contact and in that panel.
 

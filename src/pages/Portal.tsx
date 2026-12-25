@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CalendarDays, Check, LogOut, Mail } from "lucide-react";
 import { Reveal, Words, EASE } from "@/components/ui/motion";
 import { Section, Seo, Status } from "@/components/ui/primitives";
-import { PORTAL_PROJECTS, type MilestoneState, type PortalProject } from "@/data/portal";
+import type { MilestoneState, PortalProject } from "@/data/portal";
 import { TEAM } from "@/data/team";
 import { SITE } from "@/data/site";
-import { logout, useAccount } from "@/lib/auth";
+import { logout, refreshAccount, useAccount } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 const SEGMENTS = 20;
@@ -16,8 +16,12 @@ export default function Portal() {
   const account = useAccount();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const projects = account ? PORTAL_PROJECTS.filter((p) => account.projects === "all" || account.projects.includes(p.slug)) : [];
+  const projects = account?.projects ?? [];
   const [slug, setSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    void refreshAccount();
+  }, []);
 
   if (!account) return <Navigate to={`/login?next=${encodeURIComponent(pathname)}`} replace />;
 
@@ -35,13 +39,13 @@ export default function Portal() {
             <div>
               <Reveal y={10}>
                 <p className="eyebrow mb-6">
-                  Client portal <span className="ml-2 bg-white px-2 py-0.5 font-pixel text-[10px] font-bold text-cobalt">{account.kind === "team" ? "Team" : "Client"}</span>
+                  Client portal <span className="ml-2 bg-white px-2 py-0.5 font-pixel text-[10px] font-bold text-cobalt">{account.kind === "client" ? "Client" : "Team"}</span>
                 </p>
               </Reveal>
               <Words as="h1" text={`Welcome back, *${first}.*`} className="text-[clamp(2.75rem,6vw,5rem)] font-normal leading-[0.95] tracking-[-0.035em]" />
               <Reveal delay={0.2}>
                 <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-muted">
-                  {account.kind === "team" ? "Every project we're running, in one place. Edit data/portal.ts to post updates." : "Everything about your project: where it stands, what's next and every link you need."}
+                  {account.kind === "client" ? "Everything about your project: where it stands, what's next and every link you need." : "Every project we're running, in one place. Post updates from admin.imaginum.in."}
                 </p>
               </Reveal>
             </div>
@@ -101,7 +105,7 @@ const panel = "rounded-[24px] bg-white p-6 shadow-[0_1px_0_rgba(10,26,156,0.05),
 function ProjectBoard({ project: p }: { project: PortalProject }) {
   const done = p.milestones.filter((m) => m.state === "done").length;
   const active = p.milestones.some((m) => m.state === "active") ? 0.5 : 0;
-  const pct = Math.round(((done + active) / p.milestones.length) * 100);
+  const pct = Math.round(((done + active) / (p.milestones.length || 1)) * 100);
   const lit = Math.round((pct / 100) * SEGMENTS);
   const nextUp = p.milestones.find((m) => m.state === "active") ?? p.milestones.find((m) => m.state === "next");
 
@@ -166,8 +170,9 @@ function ProjectBoard({ project: p }: { project: PortalProject }) {
         <div className={panel}>
           <p className="eyebrow mb-6">Latest updates</p>
           <div className="divide-y divide-line">
-            {p.updates.map((u) => (
-              <div key={u.title} className="grid gap-2 py-5 first:pt-0 last:pb-0 md:grid-cols-[110px_1fr] md:gap-6">
+            {!p.updates.length && <p className="text-[15px] text-muted">Nothing posted yet. Your first update will show up here.</p>}
+            {p.updates.map((u, i) => (
+              <div key={i} className="grid gap-2 py-5 first:pt-0 last:pb-0 md:grid-cols-[110px_1fr] md:gap-6">
                 <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">{u.date ?? "Latest"}</p>
                 <div>
                   <p className="text-[17px] tracking-tight">{u.title}</p>

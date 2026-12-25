@@ -1,5 +1,6 @@
 import { SITE } from "@/data/site";
 import { track } from "./analytics";
+import { DbError, rpc } from "./db";
 
 const KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
@@ -9,22 +10,39 @@ export interface Draft {
   body: string;
 }
 
-export type SubmitResult =
-  | { ok: true; via: "api" }
-  | { ok: true; via: "draft"; draft: Draft }
-  | { ok: false; error: string; draft: Draft };
+export type SubmitResult = { ok: true } | { ok: false; reason: "slot_taken" | "failed"; draft: Draft };
+
+/** Where each form lands in admin.imaginum.in. */
+const KIND = { contact_submit: "lead", call_request: "call", career_apply: "application" } as const;
+export type FormEventName = keyof typeof KIND;
+
+/** Optional email copy to SITE.email, on when VITE_WEB3FORMS_KEY is set. */
+async function emailCopy(subject: string, fields: Record<string, string>) {
+  if (!KEY) return false;
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: KEY, subject, from_name: "Imaginum website", ...fields }),
+      keepalive: true,
+    });
+    return !!(await res.json()).success;
+  } catch {
+    return false;
+  }
+}
 
 /**
- * Sends a form to the team inbox (SITE.email).
+ * Saves a form to the database, where the team sees it at admin.imaginum.in,
+ * and sends an email copy when a Web3Forms key is set. If neither works, it
+ * returns a draft and the form shows the visitor ways to send it themselves
+ * (Gmail, their email app, WhatsApp, copy), so nothing is ever lost.
  *
- * With VITE_WEB3FORMS_KEY set it posts to Web3Forms and lands in the inbox
- * directly. Without a key, or if that service fails, it returns a draft and
- * the form shows the visitor ways to send it themselves (Gmail, their email
- * app, WhatsApp, copy). We never rely on a mail app silently opening.
+ * `extra` is saved with the form but left out of the email and draft.
  */
-export async function submitForm(subject: string, data: Record<string, string>, event: string): Promise<SubmitResult> {
+export async function submitForm(subject: string, data: Record<string, string>, event: FormEventName, extra: Record<string, string> = {}): Promise<SubmitResult> {
   // Honeypot: real people never fill this hidden field.
-  if (data.botcheck) return { ok: true, via: "api" };
+  if (data.botcheck) return { ok: true };
   const fields = Object.fromEntries(Object.entries(data).filter(([k, v]) => k !== "botcheck" && v));
   const draft: Draft = {
     subject,
@@ -33,24 +51,18 @@ export async function submitForm(subject: string, data: Record<string, string>, 
       .join("\n"),
   };
 
-  if (KEY) {
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: KEY, subject, from_name: "Imaginum website", ...fields }),
-      });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.message || "Submission failed");
-      track(event, { via: "api" });
-      return { ok: true, via: "api" };
-    } catch (e) {
-      return { ok: false, error: e instanceof Error ? e.message : "Something went wrong", draft };
+  try {
+    await rpc("submit_form", { kind: KIND[event], data: { ...fields, ...extra } });
+    void emailCopy(subject, fields);
+  } catch (e) {
+    if (e instanceof DbError && e.message === "slot_taken") return { ok: false, reason: "slot_taken", draft };
+    if (!(await emailCopy(subject, fields))) {
+      track(event, { via: "draft" });
+      return { ok: false, reason: "failed", draft };
     }
   }
-
-  track(event, { via: "draft" });
-  return { ok: true, via: "draft", draft };
+  track(event, { via: "api" });
+  return { ok: true };
 }
 
 /* Ways to send a draft by hand ------------------------------------------- */

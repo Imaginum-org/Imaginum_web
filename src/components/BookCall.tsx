@@ -1,12 +1,14 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Phone, Video } from "lucide-react";
+import { rpc } from "@/lib/db";
 import { submitForm, formToObject, telUrl, type Draft } from "@/lib/forms";
 import { SITE } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { Field, SendDraft, Success, type SendState } from "./ui/form";
 import { Button } from "./ui/primitives";
 
+/** Also listed in the database (private.slots) and the admin (src/lib.ts). */
 const SLOTS = ["11:00 AM", "1:00 PM", "4:00 PM", "6:00 PM", "8:00 PM"];
 
 /** Next 8 days, skipping Sundays. */
@@ -21,9 +23,12 @@ function upcomingDays() {
   return days;
 }
 
+const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
 /**
- * Pick a day, time and format; the request goes to the team inbox and
- * we confirm with a calendar invite.
+ * Pick a day, time and format; the request goes to admin.imaginum.in and we
+ * confirm with a calendar invite. Times already booked or blocked there can't
+ * be picked.
  */
 export default function BookCall() {
   const days = useMemo(upcomingDays, []);
@@ -33,8 +38,17 @@ export default function BookCall() {
   const [state, setState] = useState<SendState>("idle");
   const [draft, setDraft] = useState<{ draft: Draft; note?: string } | null>(null);
   const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState<string[]>([]);
+  const [taken, setTaken] = useState(false);
 
-  const ready = day && slot;
+  useEffect(() => {
+    // If this fails every time stays open, and the database still refuses a double booking
+    rpc<string[]>("busy_slots").then(setBusy).catch(() => {});
+  }, []);
+  const isBusy = (d: Date, s: string) => busy.includes(`${ymd(d)}|${s}`);
+
+  // Stays open after "that time was just booked", so nothing typed is lost
+  const ready = day && (slot || taken);
   const dayLabel = (d: Date) => d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -43,15 +57,17 @@ export default function BookCall() {
     setState("sending");
     const data: Record<string, string> = { ...formToObject(e.currentTarget), date: dayLabel(day), time: `${slot} IST`, format: mode };
     setEmail(data.email);
-    const res = await submitForm(`Call request: ${data.date}, ${data.time} (${mode}) with ${data.name}`, data, "call_request");
-    if (res.ok && res.via === "api") setState("sent");
-    else {
-      setDraft({
-        draft: res.draft,
-        note: res.ok
-          ? `Your request for ${data.date} at ${data.time} is written up. Send it and we'll confirm with a ${mode === "Google Meet" ? "Google Meet invite" : "call"}, usually within a few hours.`
-          : "Our form didn't go through just now, so send your request directly. Everything is already filled in.",
-      });
+    const res = await submitForm(`Call request: ${data.date}, ${data.time} (${mode}) with ${data.name}`, data, "call_request", { day: ymd(day), slot });
+    if (res.ok) {
+      setBusy((b) => [...b, `${ymd(day)}|${slot}`]);
+      setState("sent");
+    } else if (res.reason === "slot_taken") {
+      setBusy((b) => [...b, `${ymd(day)}|${slot}`]);
+      setSlot(null);
+      setTaken(true);
+      setState("idle");
+    } else {
+      setDraft({ draft: res.draft, note: "Our form didn't go through just now, so send your request directly. Everything is already filled in." });
       setState("draft");
     }
   }
@@ -64,6 +80,7 @@ export default function BookCall() {
         onReset={() => {
           setState("idle");
           setSlot(null);
+          setTaken(false);
         }}
       />
     );
@@ -78,13 +95,18 @@ export default function BookCall() {
       <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
         {days.map((d) => {
           const active = day?.toDateString() === d.toDateString();
+          const full = SLOTS.every((s) => isBusy(d, s));
           return (
             <button
               type="button"
               key={d.toISOString()}
-              onClick={() => setDay(d)}
+              disabled={full}
+              onClick={() => {
+                setDay(d);
+                if (slot && isBusy(d, slot)) setSlot(null);
+              }}
               className={cn(
-                "key my-1 flex w-[68px] shrink-0 flex-col items-center !rounded-2xl py-3",
+                "key my-1 flex w-[68px] shrink-0 flex-col items-center !rounded-2xl py-3 disabled:cursor-not-allowed disabled:opacity-40",
                 active ? "key-blue" : "key-white",
               )}
             >
@@ -104,8 +126,11 @@ export default function BookCall() {
           <button
             type="button"
             key={s}
-            disabled={!day}
-            onClick={() => setSlot(s)}
+            disabled={!day || isBusy(day, s)}
+            onClick={() => {
+              setSlot(s);
+              setTaken(false);
+            }}
             className={cn(
               "key px-4 py-2.5 text-[14px] disabled:cursor-not-allowed disabled:opacity-40",
               slot === s ? "key-blue" : "key-white",
@@ -115,6 +140,8 @@ export default function BookCall() {
           </button>
         ))}
       </div>
+
+      {taken && <p role="alert" className="mt-4 text-[14px] text-red-700">Someone just booked that time. Please pick another one, your details are still here.</p>}
 
       <AnimatePresence initial={false}>
         {ready && (
@@ -149,8 +176,8 @@ export default function BookCall() {
               </Field>
             </div>
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
-            <Button type="submit" variant="primary" size="lg" className="mt-6 w-full" disabled={state === "sending"} arrow={state !== "sending"}>
-              {state === "sending" ? <Loader2 className="size-4 animate-spin" /> : `Request ${dayLabel(day!)}, ${slot}`}
+            <Button type="submit" variant="primary" size="lg" className="mt-6 w-full" disabled={state === "sending" || !slot} arrow={state !== "sending"}>
+              {state === "sending" ? <Loader2 className="size-4 animate-spin" /> : slot ? `Request ${dayLabel(day!)}, ${slot}` : "Pick another time"}
             </Button>
           </motion.div>
         )}

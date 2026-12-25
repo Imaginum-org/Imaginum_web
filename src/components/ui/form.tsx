@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check, Copy, Loader2, Mail, MessageCircle, Phone } from "lucide-react";
-import { formToObject, gmailUrl, mailtoUrl, submitForm, telUrl, whatsappUrl, type Draft } from "@/lib/forms";
+import { formToObject, gmailUrl, mailtoUrl, submitForm, telUrl, whatsappUrl, type Draft, type FormEventName } from "@/lib/forms";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/data/site";
@@ -43,8 +43,8 @@ export type SendState = "idle" | "sending" | "sent" | "draft";
 
 /**
  * "One last step": the message is written, the visitor picks how to send it.
- * Shown when forms can't deliver on their own (no form key, or the service
- * is down), so a request is never lost to a mail app that didn't open.
+ * Shown when a form couldn't be saved (no connection, or the service is
+ * down), so a request is never lost to a mail app that didn't open.
  */
 export function SendDraft({ draft, note, event, onBack }: { draft: Draft; note?: string; event: string; onBack: () => void }) {
   const [copied, setCopied] = useState<"" | "message" | "email">("");
@@ -128,14 +128,14 @@ export function SmartForm({
   children,
 }: {
   subject: (data: Record<string, string>) => string;
-  event: string;
+  event: FormEventName;
   submitLabel: string;
   successTitle: string;
   successBody: string;
   children: ReactNode;
 }) {
   const [state, setState] = useState<SendState>("idle");
-  const [draft, setDraft] = useState<{ draft: Draft; note?: string } | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -143,11 +143,11 @@ export function SmartForm({
     setState("sending");
     const data = formToObject(form);
     const res = await submitForm(subject(data), data, event);
-    if (res.ok && res.via === "api") {
+    if (res.ok) {
       form.reset();
       setState("sent");
     } else {
-      setDraft({ draft: res.draft, note: res.ok ? undefined : "Our form didn't go through just now, so send it directly. Everything you entered is already filled in." });
+      setDraft(res.draft);
       setState("draft");
     }
   }
@@ -157,7 +157,7 @@ export function SmartForm({
   return (
     <form onSubmit={onSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
       {/* Kept mounted (hidden) while choosing how to send, so "Edit details" keeps what was typed */}
-      {state === "draft" && draft && <SendDraft draft={draft.draft} note={draft.note} event={event} onBack={() => setState("idle")} />}
+      {state === "draft" && draft && <SendDraft draft={draft} note="Our form didn't go through just now, so send it directly. Everything you entered is already filled in." event={event} onBack={() => setState("idle")} />}
       <div className={cn("contents", state === "draft" && "hidden")}>
       {children}
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />

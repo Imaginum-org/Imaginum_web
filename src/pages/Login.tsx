@@ -19,7 +19,7 @@ export default function Login() {
   const next = params.get("next")?.startsWith("/portal") ? params.get("next")! : "/portal";
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   const shake = useAnimationControls();
 
   if (account) return <Navigate to={next} replace />;
@@ -28,14 +28,19 @@ export default function Login() {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     setBusy(true);
-    setError(false);
-    const ok = await login(String(form.get("username") ?? ""), String(form.get("password") ?? ""));
-    setBusy(false);
-    if (ok) {
-      navigate(next, { replace: true });
+    setError("");
+    try {
+      if (await login(String(form.get("username") ?? ""), String(form.get("password") ?? ""))) {
+        navigate(next, { replace: true });
+        return;
+      }
+    } catch {
+      setError("We couldn't check your login just now. Try again in a minute.");
       return;
+    } finally {
+      setBusy(false);
     }
-    setError(true);
+    setError("Wrong username or password.");
     shake.start({ x: [0, -10, 10, -6, 6, 0], transition: { duration: 0.4 } });
     toast({ title: "Access denied", body: "That username and password don't match. Check with your Imaginum contact.", icon: "lock" });
   }
@@ -81,11 +86,11 @@ export default function Login() {
 
               <div className="mt-8 space-y-5">
                 <Field label="Username">
-                  <input name="username" required autoComplete="username" autoCapitalize="none" spellCheck={false} className="field" aria-invalid={error} />
+                  <input name="username" required autoComplete="username" autoCapitalize="none" spellCheck={false} className="field" aria-invalid={!!error} />
                 </Field>
                 <Field label="Password">
                   <div className="relative">
-                    <input name="password" type={show ? "text" : "password"} required autoComplete="current-password" className="field pr-14" aria-invalid={error} />
+                    <input name="password" type={show ? "text" : "password"} required autoComplete="current-password" className="field pr-14" aria-invalid={!!error} />
                     <span className="absolute inset-y-0 right-2 flex items-center">
                       <button
                         type="button"
@@ -100,7 +105,7 @@ export default function Login() {
                 </Field>
               </div>
 
-              {error && <p className="mt-4 font-mono text-[12px] text-red-600">Wrong username or password.</p>}
+              {error && <p role="alert" className="mt-4 font-mono text-[12px] text-red-600">{error}</p>}
 
               <button type="submit" disabled={busy} className="key key-blue mt-8 inline-flex h-14 w-full items-center justify-center gap-2 text-[16px] font-medium disabled:opacity-60">
                 <span className="key-legend">↵</span>

@@ -1,74 +1,88 @@
 import { useSyncExternalStore } from "react";
-import { ACCOUNTS, type Account } from "@/data/portal";
+import type { PortalProject } from "@/data/portal";
+import { DbError, post, rpc } from "./db";
 
 /**
- * Client-side portal session. There is no backend: credentials are checked
- * against hashes in data/portal.ts and the session lives in localStorage.
- * This keeps casual visitors out; it is not real security.
+ * Client portal login. Accounts, passwords and project data live in the
+ * database, managed from admin.imaginum.in; a client only ever receives their
+ * own projects. The last copy is kept in this browser so the portal opens
+ * instantly, then refreshes.
  */
-const KEY = "imaginum.session";
-const DAYS = 7;
+const STORE = "imaginum.portal";
 
-interface Session {
+export interface Account {
   username: string;
-  exp: number;
+  name: string;
+  kind: "admin" | "team" | "client";
+  projects: PortalProject[];
+}
+interface Tokens {
+  access_token: string;
+  refresh_token: string;
+  expires_at: number;
+}
+interface Session extends Tokens {
+  account: Account;
 }
 
 const subs = new Set<() => void>();
-const notify = () => subs.forEach((f) => f());
+let cached: { raw: string | null; session: Session | null } = { raw: null, session: null };
 
 function read(): Session | null {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const s = JSON.parse(raw) as Session;
-    return s.exp > Date.now() ? s : null;
+    const raw = localStorage.getItem(STORE);
+    if (raw !== cached.raw) cached = { raw, session: raw ? (JSON.parse(raw) as Session) : null };
   } catch {
-    return null;
+    /* storage blocked or damaged: keep what we have in memory */
   }
+  return cached.session;
 }
 
-let cached: { raw: string | null; account: Account | null } = { raw: null, account: null };
-function snapshot(): Account | null {
-  let raw: string | null = null;
+function write(session: Session | null) {
+  const raw = session && JSON.stringify(session);
+  cached = { raw, session };
   try {
-    raw = localStorage.getItem(KEY);
+    if (raw) localStorage.setItem(STORE, raw);
+    else localStorage.removeItem(STORE);
   } catch {
-    /* storage blocked */
+    /* storage blocked: the login lasts until the page is closed */
   }
-  if (raw === cached.raw) return cached.account;
-  const s = read();
-  cached = { raw, account: s ? (ACCOUNTS.find((a) => a.username === s.username) ?? null) : null };
-  return cached.account;
+  subs.forEach((f) => f());
 }
 
-async function sha256(text: string) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-export async function login(username: string, password: string): Promise<Account | null> {
-  const user = username.trim().toLowerCase();
-  const hash = await sha256(`imaginum:${user}:${password}`);
-  const account = ACCOUNTS.find((a) => a.username === user && a.hash === hash) ?? null;
-  if (!account) return null;
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ username: account.username, exp: Date.now() + DAYS * 864e5 } satisfies Session));
-  } catch {
-    /* storage blocked: the session will not persist */
-  }
-  notify();
+async function open(t: Tokens): Promise<Account | null> {
+  const { me, projects } = await rpc<{ me: Omit<Account, "projects"> | null; projects: PortalProject[] }>("portal_load", {}, t.access_token);
+  if (!me) return null;
+  const account = { ...me, projects };
+  write({ access_token: t.access_token, refresh_token: t.refresh_token, expires_at: t.expires_at, account });
   return account;
 }
 
-export function logout() {
+/** Null when the username or password is wrong. Throws when the login couldn't be checked. */
+export async function login(username: string, password: string): Promise<Account | null> {
   try {
-    localStorage.removeItem(KEY);
-  } catch {
-    /* ignore */
+    const email = `${username.trim().toLowerCase()}@users.imaginum.in`;
+    return await open(await post<Tokens>("/auth/v1/token?grant_type=password", { email, password }));
+  } catch (e) {
+    if (e instanceof DbError && e.status === 400) return null;
+    throw e;
   }
-  notify();
 }
+
+/** Fetches the newest project data, and logs out if this login no longer works. */
+export async function refreshAccount() {
+  const s = read();
+  if (!s) return;
+  try {
+    const fresh = s.expires_at * 1000 - Date.now() > 60_000 ? s : await post<Tokens>("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh_token });
+    // Logged out while this was loading: stay logged out
+    if (read() && !(await open(fresh))) logout();
+  } catch (e) {
+    if (e instanceof DbError && e.status >= 400 && e.status < 500 && e.status !== 429) logout();
+  }
+}
+
+export const logout = () => write(null);
 
 export function useAccount() {
   return useSyncExternalStore(
@@ -80,7 +94,7 @@ export function useAccount() {
         window.removeEventListener("storage", cb);
       };
     },
-    snapshot,
+    () => read()?.account ?? null,
     () => null,
   );
 }
