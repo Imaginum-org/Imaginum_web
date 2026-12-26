@@ -10,7 +10,7 @@ export const SITE = {
     "Imaginum is a product studio from India. We design, build and launch MVPs, AI products, web platforms and mobile apps, and run products of our own.",
   email: "imaginum.org@gmail.com",
   /** Optional: Microsoft Clarity project ID (free heatmaps and session recordings, clarity.microsoft.com). On when set. */
-  clarityId: "" as string,
+  clarityId: "zz4a5rjj22" as string,
   /** Optional: a Cal.com / Calendly / Google appointment link. Shown on Contact when set. */
   calendarUrl: "" as string,
   /** Optional: phone number for "Call us" buttons, with country code (e.g. "+91 98765 43210"). Shown when set. */
