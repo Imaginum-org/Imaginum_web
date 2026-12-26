@@ -4,7 +4,14 @@ import { SITE } from "@/data/site";
 type Gtag = (...args: unknown[]) => void;
 const gtag = (): Gtag | undefined => (window as unknown as { gtag?: Gtag }).gtag;
 
+let firstPage = true;
+
+/** Reports a page change. Google's tag counts the page a visit opens on by itself, so the first call is skipped. */
 export function pageview(path: string) {
+  if (firstPage) {
+    firstPage = false;
+    return;
+  }
   gtag()?.("event", "page_view", { page_path: path, page_location: window.location.href });
 }
 
