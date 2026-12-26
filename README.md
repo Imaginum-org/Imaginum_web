@@ -42,7 +42,7 @@ Everything lives in `src/data/`, no UI code needed:
 
 ## Visitors and search
 
-- **Visits:** Google Analytics 4 (`G-1NRDVMKDDE`, in `index.html`). Only imaginum.in is counted, never localhost or previews.
+- **Visits:** Google Analytics 4 (`G-1JSGYKXMBH`, in `index.html`). Only imaginum.in is counted, never localhost or previews.
 - **Heatmaps and recordings:** Microsoft Clarity, project "Imaginum" at clarity.microsoft.com. Its ID is `clarityId` in `src/data/site.ts`. Client pages are masked.
 - **Google Search Console:** verified by the `google-site-verification` tag in `index.html`. Keep the tag, or the site loses its verification.
 - **Canonical address:** `url` in `src/data/site.ts` must match the domain Vercel serves (www), not the one that redirects.
