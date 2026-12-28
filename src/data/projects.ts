@@ -40,7 +40,7 @@ export interface Project {
   built?: { title: string; body: string }[];
 }
 
-/** Display order: Unideals → Termium → Frog → iFlow → KeyKO → Breachpoint → Glyph → CSED. Each gets a page at /work/<slug>. */
+/** Display order: Unideals → Termium → Frog → iFlow → Kagami → KeyKO → Breachpoint → Glyph → CSED. Each gets a page at /work/<slug>. */
 export const PROJECTS: Project[] = [
   {
     slug: "unideals",
@@ -130,6 +130,29 @@ export const PROJECTS: Project[] = [
       { title: "Boards for the day-to-day", body: "Tickets, priorities, due dates and WIP limits that flag overloaded columns." },
       { title: "Meetings that track themselves", body: "Invites go out through Google Calendar, and attendance is read from Google Meet." },
       { title: "A wiki that stays current", body: "Everyone edits together live, right next to the work the page describes." },
+    ],
+  },
+  {
+    slug: "kagami",
+    name: "Kagami",
+    kind: "In-house product",
+    tagline: "Your phone, on your PC.",
+    summary:
+      "Kagami opens your Android phone in a window on Windows. Tap, type, answer calls and move files without picking it up. It's one small file, with no account and nothing to install on the phone.",
+    url: "https://kagami.imaginum.in",
+    status: "Live",
+    access: "Public",
+    platform: "Windows",
+    screen: { file: "kagami", width: 1440, height: 3200, stops: [0, 872, 2349], bar: "light" },
+    backdrop: "radial-gradient(95% 75% at 50% 112%, #ffc08a 0%, transparent 65%), linear-gradient(180deg, #1d1424 0%, #7a1f2b 48%, #f0643c 100%)",
+    chip: { title: "Maya is calling", body: "Answer on this PC", dot: "#f03c1a" },
+    problem:
+      "Your phone buzzes while you're working, so you pick it up, reply with your thumbs and lose your place. Getting one photo onto the PC often means sending it to yourself first.",
+    built: [
+      { title: "Your whole phone in a window", body: "Tap and swipe with the mouse, type with your keyboard, and copy and paste between the two." },
+      { title: "Calls and notifications on your PC", body: "New messages pop up in the corner of your screen. On Android 13 and up, phones that allow it can take calls through the PC too." },
+      { title: "Files go both ways", body: "Drop files on the window to send them over, or pick photos on the phone and they land in your Downloads." },
+      { title: "Private by design", body: "Everything goes straight between your phone and PC, by cable or Wi-Fi. There's no server in between, and the code is public." },
     ],
   },
   {

@@ -220,6 +220,8 @@ const PRODUCT_ICONS: Record<string, readonly string[]> = {
   frog: [".XXX.XXX.", ".X.X.X.X.", ".XXXXXXX.", "XXXXXXXXX", "X.XXXXX.X", "XX.....XX", "XXXXXXXXX", ".XXXXXXX."],
   /** A page, ticked off */
   iflow: ["XXXXXXXXXXX", "X.........X", "X.......X.X", "X......XX.X", "X.X...XX..X", "X.XX.XX...X", "X..XXX....X", "X...X.....X", "X.........X", "XXXXXXXXXXX"],
+  /** A phone on a PC screen */
+  kagami: ["XXXXXXXXXXX", "X.........X", "X...XXX...X", "X...XXX...X", "X...XXX...X", "X...XXX...X", "X.........X", "XXXXXXXXXXX", "....XXX....", "..XXXXXXX.."],
   /** Knockout */
   keyko: ["X...X..XXX.", "X..X..X...X", "X.X...X...X", "XX....X...X", "X.X...X...X", "X..X..X...X", "X...X..XXX."],
   /** A crosshair */
