@@ -222,6 +222,10 @@ const PRODUCT_ICONS: Record<string, readonly string[]> = {
   iflow: ["XXXXXXXXXXX", "X.........X", "X.......X.X", "X......XX.X", "X.X...XX..X", "X.XX.XX...X", "X..XXX....X", "X...X.....X", "X.........X", "XXXXXXXXXXX"],
   /** A phone on a PC screen */
   kagami: ["XXXXXXXXXXX", "X.........X", "X...XXX...X", "X...XXX...X", "X...XXX...X", "X...XXX...X", "X.........X", "XXXXXXXXXXX", "....XXX....", "..XXXXXXX.."],
+  /** A fountain pen nib */
+  nib: ["..XXXXX..", "..XXXXX..", ".XXXXXXX.", "XXXXXXXXX", "XXX...XXX", "XXX...XXX", "XXXX.XXXX", ".XXX.XXX.", ".XXX.XXX.", "..XX.XX..", "...X.X...", "....X...."],
+  /** A page with a line drawn across it */
+  unlined: ["XXXXXXXX...", "XXXXXXXXX..", "XXXXXXXXXX.", "XXXXXXXXXXX", "XXX..XXX.XX", "XX.XX.X.XXX", "X.XXXX.XXXX", "XXXXXXXXXXX", "XXXXXXXXXXX", "XXXXXXXXXXX"],
   /** Knockout */
   keyko: ["X...X..XXX.", "X..X..X...X", "X.X...X...X", "XX....X...X", "X.X...X...X", "X..X..X...X", "X...X..XXX."],
   /** A crosshair */

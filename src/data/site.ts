@@ -1,3 +1,5 @@
+import { PROJECTS } from "./projects";
+
 export const SITE = {
   name: "Imaginum",
   /**
@@ -34,8 +36,8 @@ export const NAV = [
 ] as const;
 
 export const STATS = [
-  { value: 8, label: "Products built & building" },
-  { value: 7, label: "In-house products" },
+  { value: PROJECTS.length, label: "Products built & building" },
+  { value: PROJECTS.filter((p) => p.kind === "In-house product").length, label: "In-house products" },
   { value: 2, label: "Co-founders on every call" },
   { value: 30, suffix: "min", label: "Free first call" },
 ];

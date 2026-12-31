@@ -40,7 +40,7 @@ export interface Project {
   built?: { title: string; body: string }[];
 }
 
-/** Display order: Unideals → Termium → Frog → iFlow → Kagami → KeyKO → Breachpoint → Glyph → CSED. Each gets a page at /work/<slug>. */
+/** Display order: Unideals → Termium → Frog → iFlow → Kagami → Nib → Unlined → KeyKO → Breachpoint → Glyph → CSED. Each gets a page at /work/<slug>. */
 export const PROJECTS: Project[] = [
   {
     slug: "unideals",
@@ -153,6 +153,51 @@ export const PROJECTS: Project[] = [
       { title: "Calls and notifications on your PC", body: "New messages pop up in the corner of your screen. On Android 13 and up, phones that allow it can take calls through the PC too." },
       { title: "Files go both ways", body: "Drop files on the window to send them over, or pick photos on the phone and they land in your Downloads." },
       { title: "Private by design", body: "Everything goes straight between your phone and PC, by cable or Wi-Fi. There's no server in between, and the code is public." },
+    ],
+  },
+  {
+    slug: "nib",
+    name: "Nib",
+    kind: "In-house product",
+    tagline: "Draw on anything on your screen.",
+    summary:
+      "Nib puts a pen on top of Windows. Circle the bug, underline the number or sketch over the slide, then press Esc and carry on working. It's a 5 MB download, with no account.",
+    url: "https://nib.imaginum.in",
+    status: "Live",
+    access: "Public",
+    platform: "Windows",
+    screen: { file: "nib", width: 1440, height: 3830, stops: [0, 995, 1905, 2990], bar: "light" },
+    backdrop: "radial-gradient(75% 80% at 100% 100%, #ff8a1f 0%, transparent 62%), linear-gradient(125deg, #0a6cff 0%, #7a3cff 42%, #e02fc4 72%, #ff3d5a 100%)",
+    chip: { title: "You're drawing", body: "Press Esc to stop", dot: "#7a3cff" },
+    problem:
+      "To point at something on your screen, you usually take a screenshot, open it in another app, draw on it and send it back. On a call or in a class, that's long enough for everyone to lose the thread.",
+    built: [
+      { title: "Draw over any app", body: "Your ink sits on top of whatever you have open, across every monitor you plug in." },
+      { title: "One key back to work", body: "Press Esc and your clicks go through to your apps again, with the ink still in place." },
+      { title: "Ink you can change", body: "Move, resize, recolour or undo anything you've drawn for as long as it's on screen." },
+      { title: "More than a pen", body: "Highlighter, arrows, shapes, sticky notes, a laser pointer, a whiteboard and screenshots. Nothing you draw leaves your PC." },
+    ],
+  },
+  {
+    slug: "unlined",
+    name: "Unlined",
+    kind: "In-house product",
+    tagline: "Write, draw and diagram on one page.",
+    summary:
+      "Unlined puts a document, a canvas and diagrams made from code on the same page. Make as many pages as you like, with no account. They're stored in your own browser, not on a server.",
+    url: "https://unlined.imaginum.in",
+    status: "Live",
+    access: "Public",
+    screen: { file: "unlined", width: 1440, height: 840, more: ["unlined-code", "unlined-data"], bar: "dark" },
+    backdrop: "radial-gradient(85% 75% at 50% 0%, #a3a9b8 0%, transparent 65%), linear-gradient(170deg, #5d6373 0%, #2a2d36 55%, #0b0c0f 100%)",
+    chip: { title: "Saved in this browser", body: "Nothing is uploaded", dot: "#3b82f6" },
+    problem:
+      "The words live in one app and the diagrams in another, so the picture is out of date by the time anyone reads the page. Most tools also want an account before you can draw a single box.",
+    built: [
+      { title: "Words next to the drawing", body: "Every page has a document and a canvas side by side. Put a diagram in the text and it updates when you change it." },
+      { title: "Diagrams from a few lines of code", body: "Type what connects to what and Unlined draws it: flowcharts, cloud architecture, data models, sequences and processes." },
+      { title: "Your pages stay with you", body: "Nothing is uploaded. Keep a copy in a folder on your computer, or download every page as one backup file." },
+      { title: "Works without internet", body: "After your first visit it opens and saves offline, with equations in documents and on the canvas." },
     ],
   },
   {
